@@ -3,7 +3,7 @@ Contributors: lassejellum
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.3
+Stable tag: 2.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,11 @@ Kaupang Attribute Suite transforms standard attribute taxonomy pages into rich c
 4. Edit an attribute term to access its rich content page
 
 == Changelog ==
+
+= 2.5.0 – 2026-12-04 =
+
+**Added**
+* Filter `kaupang/attribute-suite/origin_modal_slugs`: a site's own bundle product can name the origins its links open in the origin modal, as Mix and Match products do.
 
 = 2.4.3 – 2026-11-27 =
 
