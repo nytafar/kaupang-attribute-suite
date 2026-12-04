@@ -24,5 +24,9 @@ return [
         // kaupang-trace batch URL (/01/…): `gtin` + `sheet` + the origin card template; the card's stylesheet. The origin
         // struct's status counts the origin's products, which loads `archived` (its posts_where).
         'trace'            => ['files' => 11, 'handles' => ['wc-ras-origin-modal']],
+        // Origin page (/opprinnelser/<slug>/, kaupang-assets#1): `sheet` (template-loader, frontend-hooks, origin-render,
+        // origin-status, origin-frontend) + templates/single-attribute_page.php = 9 measured on staging; + `archived` (10)
+        // when the product strip's query passes kaupang_attribute_suite_active_term. Its stylesheet.
+        'origin'           => ['files' => 10, 'handles' => ['wc-ras-origin']],
     ],
 ];

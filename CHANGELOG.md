@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `tools/check-origin-schema.php` reads the product's node when a theme turns a variable product into a `ProductGroup` (myrvann's JSON-LD module, priority 30); the three variable-product cases failed on that, not on WooCommerce 11.3. The schema module was right and is unchanged (#8).
+
+### Changed
+- `tools/load-budget.php` budgets the new `origin` page type of `wp kaupang-assets audit` (kaupang-assets#1).
+
 ## [2.5.0] - 2026-12-04
 
 ### Added

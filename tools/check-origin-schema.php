@@ -36,8 +36,10 @@ if (!$tax_id) {
 $woo = function ($product) {
     $sd = new WC_Structured_Data(); // fresh instance: its data accumulates
     $sd->generate_product_data($product);
+    // The product's node, Product or ProductGroup: a theme may turn a variable product's parent node into a
+    // ProductGroup on `woocommerce_structured_data_product` (myrvann does, at priority 30, keeping countryOfOrigin).
     foreach ($sd->get_data() as $node) {
-        if ('Product' === $node['@type']) {
+        if (in_array($node['@type'], array('Product', 'ProductGroup'), true)) {
             return $node;
         }
     }
