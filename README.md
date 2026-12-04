@@ -203,6 +203,7 @@ from the current post); a country set by hand in Rank Math wins. Check (staging,
 | `kaupang/attribute-suite/origin_single_after_content` (action, `$origin`) | After the blocks; kaupang-trace lists the origin's batches here |
 | `kaupang/attribute-suite/origin_struct` (filter) | The origin struct, now with `status` (`state`, `active_products`, `first_sold`, `last_sold`) |
 | `kaupang/attribute-suite/origin_index` (filter) | The `/opprinnelser/` index entries (`active`, `former`) before they render |
+| `kaupang/attribute-suite/origin_modal_slugs` (filter) | Origin slugs the modal opens on a product without a variations form, e.g. a site's own bundle; its links carry `data-open-origin-modal` and `data-origin-slug` |
 | `kaupang/attribute-suite/origin_index_title` (filter) | The index's public title (default «Opprinnelser») |
 | `kaupang/attribute-suite/origin_sale_statuses` (filter) | Order statuses that count as a sale for the sold period (default: Woo's paid statuses) |
 | `kaupang/attribute-suite/purge_origin_urls` (action, `$urls`, `$slugs`) | Origin URLs to purge after a change, for a page cache other than Nginx Helper |

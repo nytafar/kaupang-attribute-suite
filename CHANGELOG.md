@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Filter `kaupang/attribute-suite/origin_modal_slugs`: a site's own bundle product can name the origins its links open in the origin modal, as Mix and Match products do.
+
 ## [2.4.3] - 2026-11-27
 
 ### Fixed

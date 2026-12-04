@@ -104,10 +104,39 @@ function kaupang_attribute_suite_origin_mnm_origins($product) {
 }
 
 /**
+ * The origins a product page lists without a variations form: a Mix and Match product's children, or what a site's
+ * own bundle offers through the filter. Their CTAs carry data-open-origin-modal and data-origin-slug.
+ *
+ * @param WC_Product $product
+ * @return array[] wc_ras_origin structs (may be empty).
+ */
+function kaupang_attribute_suite_origin_list($product) {
+    if ($product->is_type('variable')) {
+        return array();
+    }
+    if ($product->is_type('mix-and-match')) {
+        return kaupang_attribute_suite_origin_mnm_origins($product);
+    }
+    static $memo = array();
+    if (isset($memo[$product->get_id()])) {
+        return $memo[$product->get_id()];
+    }
+    $out = array();
+    foreach (kaupang_attribute_suite_origin_modal_slugs($product) as $slug) {
+        $page = kaupang_attribute_suite_get_cached_attribute_page($slug);
+        if ($page) {
+            $out[] = kaupang_attribute_suite_build_origin_struct($page);
+        }
+    }
+    return $memo[$product->get_id()] = array_values(array_filter($out));
+}
+
+/**
  * Product-page guard used by both modal enqueue and modal render.
  *
  * Returns the WC_Product when the current request is a product page for a
- * variable product whose variations include the `pa_opprinnelse` attribute.
+ * variable product whose variations include the `pa_opprinnelse` attribute,
+ * or for a product with an origin list (kaupang_attribute_suite_origin_list()).
  * Returns null otherwise, letting callers bail cheaply.
  *
  * @return WC_Product|null
@@ -118,11 +147,11 @@ function kaupang_attribute_suite_origin_modal_product() {
     }
     global $product;
     $candidate = $product instanceof WC_Product ? $product : wc_get_product(get_the_ID());
-    if ($candidate && $candidate->is_type('mix-and-match')) {
-        return kaupang_attribute_suite_origin_mnm_origins($candidate) ? $candidate : null;
-    }
-    if (!$candidate || !$candidate->is_type('variable')) {
+    if (!$candidate) {
         return null;
+    }
+    if (!$candidate->is_type('variable')) {
+        return kaupang_attribute_suite_origin_list($candidate) ? $candidate : null;
     }
     $attrs = $candidate->get_variation_attributes();
     if (empty($attrs['pa_opprinnelse'])) {
@@ -150,9 +179,9 @@ function kaupang_attribute_suite_origin_modal_product() {
  * @return array|null wc_ras_origin struct or null.
  */
 function kaupang_attribute_suite_origin_modal_initial_origin($product) {
-    if ($product->is_type('mix-and-match')) {
-        $origins = kaupang_attribute_suite_origin_mnm_origins($product);
-        return $origins ? $origins[0] : null;
+    $origins = kaupang_attribute_suite_origin_list($product);
+    if ($origins) {
+        return $origins[0];
     }
 
     $default_attrs = method_exists($product, 'get_default_attributes')
@@ -227,7 +256,7 @@ function kaupang_attribute_suite_origin_enqueue_modal_assets() {
     if (!$product) {
         return;
     }
-    $is_mnm = $product->is_type('mix-and-match');
+    $origins = kaupang_attribute_suite_origin_list($product);
 
     kaupang_attribute_suite_enqueue_origin_sheet_assets();
 
@@ -243,7 +272,7 @@ function kaupang_attribute_suite_origin_enqueue_modal_assets() {
     wp_enqueue_script(
         'wc-ras-origin-modal',
         $opener,
-        $is_mnm ? array('jquery') : array('jquery', 'wc-add-to-cart-variation'),
+        $origins ? array('jquery') : array('jquery', 'wc-add-to-cart-variation'),
         $opener_ver,
         array('in_footer' => true, 'strategy' => 'defer')
     );
@@ -253,7 +282,7 @@ function kaupang_attribute_suite_origin_enqueue_modal_assets() {
         wp_json_encode(array_merge(array(
             'modal' => add_query_arg('ver', $modal_ver, $modal),
             'radar' => add_query_arg('ver', $radar_ver, $radar),
-        ), $is_mnm ? array('origins' => kaupang_attribute_suite_origin_mnm_origins($product)) : array()))
+        ), $origins ? array('origins' => $origins) : array()))
     ), 'before');
 }
 add_action('wp_enqueue_scripts', 'kaupang_attribute_suite_origin_enqueue_modal_assets', 20);

@@ -71,13 +71,14 @@ function kaupang_attribute_suite_is_variable_product_page() {
  * Storefront: decide once the main query is known, before wp_enqueue_scripts and template_redirect.
  */
 function kaupang_attribute_suite_route_front() {
+    $product = is_product() ? wc_get_product(get_queried_object_id()) : null;
     if (kaupang_attribute_suite_is_variable_product_page()) {
         kaupang_attribute_suite_load('variations', 'gallery');
         $attributes = wc_get_product(get_queried_object_id())->get_variation_attributes();
         if (!empty($attributes['pa_opprinnelse'])) {
             kaupang_attribute_suite_load('sheet'); // origin modal
         }
-    } elseif (is_product() && wc_get_product(get_queried_object_id()) instanceof WC_Product && wc_get_product(get_queried_object_id())->is_type('mix-and-match')) {
+    } elseif ($product instanceof WC_Product && ($product->is_type('mix-and-match') || kaupang_attribute_suite_origin_modal_slugs($product))) {
         // Mix and Match rows whose child is an origin variation open the same modal (origin-frontend.php decides).
         kaupang_attribute_suite_load('sheet');
     } elseif (is_singular('attribute_page') || is_post_type_archive('attribute_page') || is_tax(array('origin_country', 'certification'))) {
@@ -89,6 +90,17 @@ function kaupang_attribute_suite_route_front() {
     }
 }
 add_action('wp', 'kaupang_attribute_suite_route_front');
+
+/**
+ * Origins (pa_opprinnelse slugs) the origin modal can open on a product that has no variations form of its own: a
+ * site's bundle of origins. Its links carry data-open-origin-modal and data-origin-slug.
+ *
+ * @param WC_Product $product Product.
+ * @return string[]
+ */
+function kaupang_attribute_suite_origin_modal_slugs($product) {
+    return array_unique(array_filter((array) apply_filters('kaupang/attribute-suite/origin_modal_slugs', array(), $product)));
+}
 
 /**
  * One canonical URL per origin: the term archive 301s to the origin's published page, or to /opprinnelser/ for a
