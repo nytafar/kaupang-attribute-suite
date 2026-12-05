@@ -25,6 +25,11 @@ Kaupang Attribute Suite transforms standard attribute taxonomy pages into rich c
 - **Inline Variation Description**: Render descriptions directly in the variations table, eliminating CLS and DOM manipulation issues
 - **Attribute Term Archives follow WooCommerce**: an attribute's term archives (e.g. `/opprinnelse/<slug>/`) exist only when "Enable archives" is ticked on it (Products → Attributes); with it off there are no rewrite rules and no links to them. Rewrite rules are rebuilt on the next request after activation, deactivation or an attribute change; after a version bump, on the request after the next wp-admin page load. Check: `tools/check-attribute-archives.php`
 - **Origin status, one URL, term-driven index** (`pa_opprinnelse`): every origin is `active` (≥ 1 active product), `former` (none, sold before) or `unsold`, derived by `kaupang_attribute_suite_origin_status()` from the products and one cached aggregate of order lines (renamed slugs fold in through term meta `previous_slugs`); the origin struct carries it as `status`. The term archive 301s to the origin's published page, or to `/opprinnelser/` for a former origin without one. `/opprinnelser/` lists active origins as cards («I sortimentet», with or without a page) and former ones with the period they sold («Tidligere»). An origin page shows a product strip (active) or a status line (former) between its header and its blocks. Cached pages purge when an origin's products change. Design: kaupang-docs `kaupang-attribute-suite/origins-architecture-2026-11-20.md`. Check: `tools/check.php`
+- **Origin card and modal** (`pa_opprinnelse` with attribute pages): the product page's origin control opens the origin's card (metadata, certifications, an 8-axis taste radar, also drawn on the server) as a dialog on desktop and a bottom sheet on mobile, stepping through the product's origins. It opens from Mix and Match rows too, and from a site's own bundle product through `kaupang/attribute-suite/origin_modal_slugs`. `kaupang_attribute_suite_render_origin_sheet()` renders the same card inline
+- **Origin taxonomies**: `origin_country` (`/opprinnelser/land/<country>/`, with flags under `assets/flags/`) and `certification` (`/opprinnelser/sertifiseringer/<slug>/`, icon per term) on attribute pages
+- **Archived variations**: a disabled (private) variation is archived: its options leave the storefront and the admin Variations list (with a "Vis arkiverte (N)" toggle), its order history stays. Check: `tools/check-archived-variations.php`
+- **Variation image crossfade**: switching variation fades from the image on screen to the variation's image; it skips the fade when that image is already showing
+- **GS1 Digital Link** for label QR codes: `/01/<GTIN>[/10/<lot>][/21/<serial>]` 307-redirects to the product with the variation preselected (GTIN = WooCommerce's "GTIN, UPC, EAN or ISBN" field); a bad GTIN gives 400, an unknown one 404. Check: `tools/check-gtin-links.php`
 - **Term List Enhancements**: Description and Rich Content columns in attribute term list tables
 - **Quick Edit Description**: Edit term descriptions directly from the term list using Quick Edit
 
@@ -49,7 +54,7 @@ Kaupang Attribute Suite transforms standard attribute taxonomy pages into rich c
 ## 📋 Requirements
 
 - WordPress 6.5 or newer (block editor enabled; `Requires Plugins` enforces WooCommerce)
-- WooCommerce 6.0 or newer
+- WooCommerce 6.0 or newer (the GS1 `/01/<GTIN>` links need 9.2 or newer, for the GTIN field)
 - PHP 7.4+ (recommended 8.x)
 - Object cache (optional, but performance boost)
 
@@ -175,23 +180,24 @@ from the current post); a country set by hand in Rank Math wins. Check (staging,
 
 | Hook | Description |
 |------|-------------|
-| `kaupang_attribute_suite_register_attribute_page_meta_fields` | Register additional meta fields for attribute pages |
-| `kaupang_attribute_suite_attribute_page_meta_box_fields` | Add fields to the attribute page meta box |
-| `kaupang_attribute_suite_save_attribute_page_meta` | Process additional meta fields when saving |
+| `kaupang/attribute-suite/register_attribute_page_meta_fields` | Register additional meta fields for attribute pages |
+| `kaupang/attribute-suite/attribute_page_meta_box_fields` | Add fields to the attribute page meta box |
+| `kaupang/attribute-suite/save_attribute_page_meta` | Process additional meta fields when saving |
 
 ### Variation Improvement Hooks
 
 | Hook | Description |
 |------|-------------|
-| `kaupang_attribute_suite_enable_variation_improvements` | Master toggle for all variation improvements (default: true) |
-| `kaupang_attribute_suite_enable_variation_description_fallback` | Enable/disable description fallback feature (default: true) |
-| `kaupang_attribute_suite_enable_mnm_description_support` | Enable/disable Mix and Match support (default: true) |
-| `kaupang_attribute_suite_show_variation_description_links` | Show/hide "Learn more" links in descriptions (default: true) |
-| `kaupang_attribute_suite_combine_all_term_descriptions` | Combine multiple term descriptions instead of using just the first one (default: false) |
-| `kaupang_attribute_suite_enable_variation_meta_display` | Enable/disable display of variation meta (region, smak) in the product summary (default: false) |
-| `kaupang_attribute_suite_enable_inline_variation_description` | Enable inline description rendering in variations table (default: false, must be enabled by theme) |
-| `kaupang_attribute_suite_inline_variation_description_config` | Configure inline description behavior (target_attribute, auto_detect) |
-| `kaupang_attribute_suite_inline_description_animation_duration` | Animation duration in ms for showing/hiding inline description (default: 200) |
+| `kaupang/attribute-suite/enable_variation_improvements` | Master toggle for all variation improvements (default: true) |
+| `kaupang/attribute-suite/enable_variation_description_fallback` | Enable/disable description fallback feature (default: true) |
+| `kaupang/attribute-suite/enable_mnm_description_support` | Enable/disable Mix and Match support (default: true) |
+| `kaupang/attribute-suite/show_variation_description_links` | Show/hide "Learn more" links in descriptions (default: true) |
+| `kaupang/attribute-suite/combine_all_term_descriptions` | Combine multiple term descriptions instead of using just the first one (default: false) |
+| `kaupang/attribute-suite/enable_variation_meta_display` | Enable/disable display of variation meta (region, smak) in the product summary (default: false) |
+| `kaupang/attribute-suite/enable_inline_variation_description` | Enable inline description rendering in variations table (default: false, must be enabled by theme) |
+| `kaupang/attribute-suite/inline_variation_description_config` | Configure inline description behavior (target_attribute, auto_detect) |
+| `kaupang/attribute-suite/inline_description_animation_duration` | Animation duration in ms for showing/hiding inline description (default: 200) |
+| `kaupang/attribute-suite/enable_variation_gallery_transition` | Crossfade the gallery image when the variation changes (default: true) |
 | `kaupang/attribute-suite/enable_archived_variations` | Treat disabled (private) variations as archived: hide their options on the storefront and from the admin Variations list, with a "Vis arkiverte (N)" toggle (default: true). Check: `tools/check-archived-variations.php` |
 | `kaupang/attribute-suite/enable_origin_schema` | Add `countryOfOrigin` to the Product JSON-LD node (Woo and Rank Math), only when every offered origin resolves to a country (default: false, must be enabled by theme). Check: `tools/check-origin-schema.php` |
 
@@ -207,6 +213,10 @@ from the current post); a country set by hand in Rank Math wins. Check (staging,
 | `kaupang/attribute-suite/origin_index_title` (filter) | The index's public title (default «Opprinnelser») |
 | `kaupang/attribute-suite/origin_sale_statuses` (filter) | Order statuses that count as a sale for the sold period (default: Woo's paid statuses) |
 | `kaupang/attribute-suite/purge_origin_urls` (action, `$urls`, `$slugs`) | Origin URLs to purge after a change, for a page cache other than Nginx Helper |
+| `kaupang/attribute-suite/taste_axes` (filter) | The taste radar's axes (default 8: syre, sødme, bitter, kropp, frukt, blomst, jord, krydder); no migration needed to change them |
+| `kaupang/attribute-suite/producer_types` (filter) | The producer-type choices on an origin |
+| `kaupang/attribute-suite/fermentation_types` (filter) | The fermentation-method choices on an origin |
+| `kaupang/attribute-suite/country_flag_map` (filter) | `origin_country` slug → flag image URL, ahead of the bundled `assets/flags/<slug>.svg` (default: empty) |
 
 ## Load map
 
