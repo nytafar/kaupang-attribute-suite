@@ -54,7 +54,7 @@ Kaupang Attribute Suite transforms standard attribute taxonomy pages into rich c
 ## 📋 Requirements
 
 - WordPress 6.5 or newer (block editor enabled; `Requires Plugins` enforces WooCommerce)
-- WooCommerce 6.0 or newer (the GS1 `/01/<GTIN>` links need 9.2 or newer, for the GTIN field)
+- WooCommerce 9.2 or newer (the GS1 `/01/<GTIN>` links look products up with `wc_get_product_id_by_global_unique_id()`, new in 9.2)
 - PHP 7.4+ (recommended 8.x)
 - Object cache (optional, but performance boost)
 
