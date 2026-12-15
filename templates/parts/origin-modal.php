@@ -76,12 +76,12 @@ $hidden_attr = function ($cond) {
             class="wc-ras-origin-modal__handle"
             data-origin-modal-handle
             data-origin-modal-close
-            aria-label="<?php esc_attr_e('Lukk', 'kaupang-attribute-suite'); ?>"><span aria-hidden="true"></span></button>
+            aria-label="<?php esc_attr_e('Close', 'kaupang-attribute-suite'); ?>"><span aria-hidden="true"></span></button>
 
     <button type="button"
             class="wc-ras-origin-modal__close"
             data-origin-modal-close
-            aria-label="<?php esc_attr_e('Lukk', 'kaupang-attribute-suite'); ?>">
+            aria-label="<?php esc_attr_e('Close', 'kaupang-attribute-suite'); ?>">
         <span aria-hidden="true">×</span>
     </button>
 <?php endif; ?>
@@ -127,17 +127,17 @@ $hidden_attr = function ($cond) {
             </div>
 
             <div class="wc-ras-origin-modal__fact" data-field-group="variety"<?php echo $hidden_attr($variety !== ''); ?>>
-                <dt><?php esc_html_e('Varietet', 'kaupang-attribute-suite'); ?></dt>
+                <dt><?php /* translators: origin modal, field label */ echo esc_html_x('Variety', 'origin field label', 'kaupang-attribute-suite'); ?></dt>
                 <dd data-field="variety"<?php echo $hidden_attr($variety !== ''); ?>><?php echo esc_html($variety); ?></dd>
             </div>
 
             <div class="wc-ras-origin-modal__fact" data-field-group="altitude"<?php echo $hidden_attr($alt_str !== ''); ?>>
-                <dt><?php esc_html_e('Høyde', 'kaupang-attribute-suite'); ?></dt>
+                <dt><?php esc_html_e('Altitude', 'kaupang-attribute-suite'); ?></dt>
                 <dd data-field="altitude"<?php echo $hidden_attr($alt_str !== ''); ?>><?php echo esc_html($alt_str); ?></dd>
             </div>
 
             <div class="wc-ras-origin-modal__fact" data-field-group="producers"<?php echo $hidden_attr($producer_type !== ''); ?>>
-                <dt><?php esc_html_e('Produsenter', 'kaupang-attribute-suite'); ?></dt>
+                <dt><?php esc_html_e('Producers', 'kaupang-attribute-suite'); ?></dt>
                 <dd>
                     <span data-field="producer-type"<?php echo $hidden_attr($producer_type !== ''); ?>><?php echo esc_html($producer_type); ?></span>
                     <span class="wc-ras-origin-modal__more" data-field="producer-count"<?php echo $hidden_attr($producer_cnt !== ''); ?>><?php echo esc_html($producer_cnt); ?></span>
@@ -145,7 +145,7 @@ $hidden_attr = function ($cond) {
             </div>
 
             <div class="wc-ras-origin-modal__fact" data-field-group="fermentation"<?php echo $hidden_attr($ferm_value !== ''); ?>>
-                <dt><?php esc_html_e('Fermentering', 'kaupang-attribute-suite'); ?></dt>
+                <dt><?php esc_html_e('Fermentation', 'kaupang-attribute-suite'); ?></dt>
                 <dd>
                     <span data-field="fermentation-value"<?php echo $hidden_attr($ferm_value !== ''); ?>><?php echo esc_html($ferm_value); ?></span>
                     <span class="wc-ras-origin-modal__more freetext" data-field="fermentation-method"<?php echo $hidden_attr($ferm_method !== ''); ?>><?php echo esc_html($ferm_method); ?></span>
@@ -153,14 +153,14 @@ $hidden_attr = function ($cond) {
             </div>
 
             <div class="wc-ras-origin-modal__fact wc-ras-origin-modal__fact--more" data-field-group="drying"<?php echo $hidden_attr($drying !== ''); ?>>
-                <dt><?php esc_html_e('Tørking', 'kaupang-attribute-suite'); ?></dt>
+                <dt><?php esc_html_e('Drying', 'kaupang-attribute-suite'); ?></dt>
                 <dd data-field="drying-method"<?php echo $hidden_attr($drying !== ''); ?>><?php echo esc_html($drying); ?></dd>
             </div>
         </dl>
 
         <p class="wc-ras-origin-modal__flavour-label"
            data-field="flavour-label"
-           <?php echo $hidden_attr($radar_svg !== ''); ?>><?php esc_html_e('Smaksprofil', 'kaupang-attribute-suite'); ?></p>
+           <?php echo $hidden_attr($radar_svg !== ''); ?>><?php esc_html_e('Taste profile', 'kaupang-attribute-suite'); ?></p>
 
         <div class="wc-ras-origin-modal__radar"
              data-field="radar"
@@ -178,7 +178,7 @@ $hidden_attr = function ($cond) {
             <a data-field="permalink"
                href="<?php echo esc_url($permalink); ?>"
                class="term-page-link">
-                <?php esc_html_e('Se hele siden →', 'kaupang-attribute-suite'); ?>
+                <?php esc_html_e('See the full page →', 'kaupang-attribute-suite'); ?>
             </a>
         </p>
 
@@ -190,7 +190,7 @@ $hidden_attr = function ($cond) {
 
     <nav class="wc-ras-origin-modal__strip wc-ras-origin-modal__tabs"
          data-origin-modal-strip
-         aria-label="<?php esc_attr_e('Opprinnelser', 'kaupang-attribute-suite'); ?>"
+         aria-label="<?php esc_attr_e('Origins', 'kaupang-attribute-suite'); ?>"
          hidden></nav>
 </dialog>
 <?php endif; ?>

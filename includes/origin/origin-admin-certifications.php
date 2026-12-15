@@ -39,11 +39,11 @@ function kaupang_attribute_suite_origin_enqueue_cert_picker($hook) {
         true
     );
     wp_localize_script('kaupang-attribute-suite-admin-cert-picker', 'wcRasCertPicker', array(
-        'frameTitle'   => __('Velg sertifiserings-ikon', 'kaupang-attribute-suite'),
-        'frameButton'  => __('Bruk dette ikonet', 'kaupang-attribute-suite'),
-        'chooseLabel'  => __('Velg ikon', 'kaupang-attribute-suite'),
-        'replaceLabel' => __('Bytt ikon', 'kaupang-attribute-suite'),
-        'removeLabel'  => __('Fjern ikon', 'kaupang-attribute-suite'),
+        'frameTitle'   => __('Choose certification icon', 'kaupang-attribute-suite'),
+        'frameButton'  => __('Use this icon', 'kaupang-attribute-suite'),
+        'chooseLabel'  => __('Choose icon', 'kaupang-attribute-suite'),
+        'replaceLabel' => __('Change icon', 'kaupang-attribute-suite'),
+        'removeLabel'  => __('Remove icon', 'kaupang-attribute-suite'),
         'mimeTypes'    => array('image/svg+xml', 'image/png', 'image/webp'),
     ));
 }
@@ -55,17 +55,17 @@ add_action('admin_enqueue_scripts', 'kaupang_attribute_suite_origin_enqueue_cert
 function kaupang_attribute_suite_origin_cert_add_fields() {
     ?>
     <div class="form-field wc-ras-cert-icon-field" data-wc-ras-cert-icon>
-        <label><?php esc_html_e('Ikon', 'kaupang-attribute-suite'); ?></label>
+        <label><?php esc_html_e('Icon', 'kaupang-attribute-suite'); ?></label>
         <div class="wc-ras-cert-icon-preview" data-wc-ras-cert-preview></div>
         <input type="hidden" name="kaupang_attribute_suite_icon_svg_id" value="" data-wc-ras-cert-input />
         <button type="button" class="button" data-wc-ras-cert-choose>
-            <?php esc_html_e('Velg ikon', 'kaupang-attribute-suite'); ?>
+            <?php esc_html_e('Choose icon', 'kaupang-attribute-suite'); ?>
         </button>
         <button type="button" class="button-link" data-wc-ras-cert-remove hidden>
-            <?php esc_html_e('Fjern ikon', 'kaupang-attribute-suite'); ?>
+            <?php esc_html_e('Remove icon', 'kaupang-attribute-suite'); ?>
         </button>
         <p class="description">
-            <?php esc_html_e('SVG anbefales. Ikonet vises på modal, CPT-side og arkivkort — ikke på produktkort.', 'kaupang-attribute-suite'); ?>
+            <?php esc_html_e('SVG recommended. The icon shows in the modal, on the CPT page and on archive cards — not on product cards.', 'kaupang-attribute-suite'); ?>
         </p>
     </div>
     <?php
@@ -83,7 +83,7 @@ function kaupang_attribute_suite_origin_cert_edit_fields($term) {
     ?>
     <tr class="form-field wc-ras-cert-icon-field" data-wc-ras-cert-icon>
         <th scope="row">
-            <label><?php esc_html_e('Ikon', 'kaupang-attribute-suite'); ?></label>
+            <label><?php esc_html_e('Icon', 'kaupang-attribute-suite'); ?></label>
         </th>
         <td>
             <div class="wc-ras-cert-icon-preview" data-wc-ras-cert-preview>
@@ -96,14 +96,14 @@ function kaupang_attribute_suite_origin_cert_edit_fields($term) {
                    data-wc-ras-cert-input />
             <button type="button" class="button" data-wc-ras-cert-choose>
                 <?php echo $icon_id
-                    ? esc_html__('Bytt ikon', 'kaupang-attribute-suite')
-                    : esc_html__('Velg ikon', 'kaupang-attribute-suite'); ?>
+                    ? esc_html__('Change icon', 'kaupang-attribute-suite')
+                    : esc_html__('Choose icon', 'kaupang-attribute-suite'); ?>
             </button>
             <button type="button" class="button-link" data-wc-ras-cert-remove<?php echo $icon_id ? '' : ' hidden'; ?>>
-                <?php esc_html_e('Fjern ikon', 'kaupang-attribute-suite'); ?>
+                <?php esc_html_e('Remove icon', 'kaupang-attribute-suite'); ?>
             </button>
             <p class="description">
-                <?php esc_html_e('SVG anbefales. Ikonet vises på modal, CPT-side og arkivkort — ikke på produktkort.', 'kaupang-attribute-suite'); ?>
+                <?php esc_html_e('SVG recommended. The icon shows in the modal, on the CPT page and on archive cards — not on product cards.', 'kaupang-attribute-suite'); ?>
             </p>
         </td>
     </tr>

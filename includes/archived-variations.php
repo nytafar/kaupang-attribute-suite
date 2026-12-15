@@ -411,8 +411,8 @@ class Kaupang_Attribute_Suite_Archived_Variations {
         printf(
             '<label class="kaupang-attribute-suite-variation-enabled"><input type="checkbox"%1$s> %2$s</label><span class="kaupang-attribute-suite-archived-badge">%3$s</span>',
             checked('private' !== $variation->post_status, true, false),
-            esc_html__('Aktivert', 'kaupang-attribute-suite'),
-            esc_html__('Arkivert', 'kaupang-attribute-suite')
+            esc_html__('Enabled', 'kaupang-attribute-suite'),
+            esc_html__('Archived', 'kaupang-attribute-suite')
         );
     }
 
@@ -426,9 +426,9 @@ class Kaupang_Attribute_Suite_Archived_Variations {
     private function toggle_label($showing, $count) {
         return $showing
             /* translators: %d: number of archived (disabled) variations */
-            ? sprintf(__('Skjul arkiverte (%d)', 'kaupang-attribute-suite'), $count)
+            ? sprintf(__('Hide archived (%d)', 'kaupang-attribute-suite'), $count)
             /* translators: %d: number of archived (disabled) variations */
-            : sprintf(__('Vis arkiverte (%d)', 'kaupang-attribute-suite'), $count);
+            : sprintf(__('Show archived (%d)', 'kaupang-attribute-suite'), $count);
     }
 
     /**
@@ -530,9 +530,9 @@ class Kaupang_Attribute_Suite_Archived_Variations {
             'param'  => self::SHOW_PARAM,
             'header' => self::COUNT_HEADER,
             /* translators: %d: number of archived (disabled) variations */
-            'show'   => __('Vis arkiverte (%d)', 'kaupang-attribute-suite'),
+            'show'   => __('Show archived (%d)', 'kaupang-attribute-suite'),
             /* translators: %d: number of archived (disabled) variations */
-            'hide'   => __('Skjul arkiverte (%d)', 'kaupang-attribute-suite'),
+            'hide'   => __('Hide archived (%d)', 'kaupang-attribute-suite'),
         ));
         wp_add_inline_style('woocommerce_admin_styles', '
             .kaupang-attribute-suite-variation-enabled { margin: 0 8px; font-weight: 400; vertical-align: middle; }

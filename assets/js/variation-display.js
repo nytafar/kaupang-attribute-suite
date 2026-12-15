@@ -19,9 +19,10 @@
 (function () {
     'use strict';
 
-    const LABELS = {
+    // From PHP (wp_localize_script, in the site's language); the English sources when it is missing.
+    const LABELS = ( window.wcRasVariationDisplay && window.wcRasVariationDisplay.labels ) || {
         region:      'Region',
-        taste_notes: 'Smak'
+        taste_notes: 'Taste'
     };
 
     function displayMeta(type, value) {

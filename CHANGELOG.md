@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- English source strings, the Norwegian from the `nb_NO` catalogue in `languages/` (kaupang-docs#50): the origin pages, modal and cards, the taste axes and fermentation types, the product page's «Lær mer», the admin's archived-variations toggle, certification icon picker, origin meta boxes and the origin starter pattern. The altitude suffix «moh» is a translation of «m a.s.l.»; the legacy variation-meta script (opt-in) gets its labels from PHP. Under `nb_NO` everything reads as before; `tools/check.php` holds every string to the before-list.
+
 ### Fixed
 - `tools/check-origin-schema.php` reads the product's node when a theme turns a variable product into a `ProductGroup` (myrvann's JSON-LD module, priority 30); the three variable-product cases failed on that, not on WooCommerce 11.3. The schema module was right and is unchanged (#8).
 

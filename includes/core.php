@@ -533,14 +533,14 @@ add_action('deleted_post', 'kaupang_attribute_suite_invalidate_attribute_page_ca
  */
 function kaupang_attribute_suite_taste_axes() {
     $axes = array(
-        'acidity'    => __('Syre', 'kaupang-attribute-suite'),
-        'sweetness'  => __('Sødme', 'kaupang-attribute-suite'),
-        'bitterness' => __('Bitter', 'kaupang-attribute-suite'),
-        'body'       => __('Kropp', 'kaupang-attribute-suite'),
-        'fruit'      => __('Frukt', 'kaupang-attribute-suite'),
-        'floral'     => __('Blomst', 'kaupang-attribute-suite'),
-        'earth'      => __('Jord', 'kaupang-attribute-suite'),
-        'spice'      => __('Krydder', 'kaupang-attribute-suite'),
+        'acidity'    => __('Acidity', 'kaupang-attribute-suite'),
+        'sweetness'  => __('Sweetness', 'kaupang-attribute-suite'),
+        'bitterness' => __('Bitterness', 'kaupang-attribute-suite'),
+        'body'       => __('Body', 'kaupang-attribute-suite'),
+        'fruit'      => __('Fruit', 'kaupang-attribute-suite'),
+        'floral'     => __('Floral', 'kaupang-attribute-suite'),
+        'earth'      => __('Earth', 'kaupang-attribute-suite'),
+        'spice'      => __('Spice', 'kaupang-attribute-suite'),
     );
 
     return apply_filters('kaupang/attribute-suite/taste_axes', $axes);
@@ -570,9 +570,9 @@ function kaupang_attribute_suite_producer_types() {
  */
 function kaupang_attribute_suite_fermentation_types() {
     $types = array(
-        'centralized'   => __('Sentralisert', 'kaupang-attribute-suite'),
-        'decentralized' => __('Desentralisert', 'kaupang-attribute-suite'),
-        'mixed'         => __('Blandet', 'kaupang-attribute-suite'),
+        'centralized'   => __('Centralised', 'kaupang-attribute-suite'),
+        'decentralized' => __('Decentralised', 'kaupang-attribute-suite'),
+        'mixed'         => __('Mixed', 'kaupang-attribute-suite'),
     );
 
     return apply_filters('kaupang/attribute-suite/fermentation_types', $types);
@@ -1138,8 +1138,8 @@ function kaupang_attribute_suite_origin_register_block_patterns() {
         'label' => __('Kaupang Attribute Suite', 'kaupang-attribute-suite'),
     ));
     register_block_pattern('kaupang-attribute-suite/origin-starter', array(
-        'title'       => __('Opprinnelse — 3-kolonne-start', 'kaupang-attribute-suite'),
-        'description' => __('Startmal for opprinnelsesside: produsenter, sted, håndverk. Rediger fritt.', 'kaupang-attribute-suite'),
+        'title'       => __('Origin — 3-column start', 'kaupang-attribute-suite'),
+        'description' => __('Starter template for an origin page: producers, place, craft. Edit freely.', 'kaupang-attribute-suite'),
         'categories'  => array('kaupang-attribute-suite'),
         'keywords'    => array('opprinnelse', 'origin', 'columns'),
         'filePath'    => KAUPANG_ATTRIBUTE_SUITE_DIR . 'includes/origin/pattern-origin-starter.php',

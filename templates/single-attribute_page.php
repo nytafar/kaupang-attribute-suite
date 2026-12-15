@@ -111,7 +111,7 @@ while (have_posts()) :
             if ($show_producer_line || $show_count_line || $show_variety) :
                 ?>
                 <div class="section producers">
-                    <h2><?php esc_html_e('Produsenter og dyrking', 'kaupang-attribute-suite'); ?></h2>
+                    <h2><?php esc_html_e('Producers and cultivation', 'kaupang-attribute-suite'); ?></h2>
 
                     <?php if ($show_producer_line) : ?>
                         <p class="producer-line">
@@ -125,7 +125,7 @@ while (have_posts()) :
                             <?php
                             printf(
                                 /* translators: %d: number of producers */
-                                esc_html(_n('%d produsent', '%d produsenter', (int) $origin['producer_count'], 'kaupang-attribute-suite')),
+                                esc_html(_n('%d producer', '%d producers', (int) $origin['producer_count'], 'kaupang-attribute-suite')),
                                 (int) $origin['producer_count']
                             );
                             ?>
@@ -134,7 +134,7 @@ while (have_posts()) :
 
                     <?php if ($show_variety) : ?>
                         <p class="variety">
-                            <strong><?php esc_html_e('Varietet:', 'kaupang-attribute-suite'); ?></strong>
+                            <strong><?php esc_html_e('Variety:', 'kaupang-attribute-suite'); ?></strong>
                             <?php echo esc_html($origin['variety']); ?>
                         </p>
                     <?php endif; ?>
@@ -149,13 +149,13 @@ while (have_posts()) :
             );
             $ferm_item = kaupang_attribute_suite_render_postharvest_item(
                 'fermentation',
-                __('Fermentering', 'kaupang-attribute-suite'),
+                __('Fermentation', 'kaupang-attribute-suite'),
                 $fermentation_value,
                 (string) ($origin['fermentation_method'] ?? '')
             );
             $dry_item = kaupang_attribute_suite_render_postharvest_item(
                 'drying',
-                __('Tørking', 'kaupang-attribute-suite'),
+                __('Drying', 'kaupang-attribute-suite'),
                 '',
                 (string) ($origin['drying_method'] ?? '')
             );
@@ -163,7 +163,7 @@ while (have_posts()) :
             if ($ferm_item || $dry_item) :
                 ?>
                 <div class="section postharvest">
-                    <h2><?php esc_html_e('Etter innhøsting', 'kaupang-attribute-suite'); ?></h2>
+                    <h2><?php esc_html_e('After harvest', 'kaupang-attribute-suite'); ?></h2>
                     <?php
                     echo $ferm_item; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped inside helper
                     echo $dry_item;  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped inside helper
@@ -184,7 +184,7 @@ while (have_posts()) :
                     <?php endif; ?>
                     <?php if ($has_notes) : ?>
                         <div class="notes">
-                            <h2><?php esc_html_e('Smaksnotater', 'kaupang-attribute-suite'); ?></h2>
+                            <h2><?php esc_html_e('Tasting notes', 'kaupang-attribute-suite'); ?></h2>
                             <p><?php echo esc_html($origin['taste_notes']); ?></p>
                         </div>
                     <?php endif; ?>

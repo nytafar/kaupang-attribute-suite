@@ -31,7 +31,7 @@ $link  = is_wp_error($link) ? '' : (string) $link;
                 <?php
                 printf(
                     /* translators: %d: number of chocolates/products using this origin */
-                    esc_html(_n('Brukes i %d sjokolade', 'Brukes i %d sjokolader', $count, 'kaupang-attribute-suite')),
+                    esc_html(_n('Used in %d chocolate', 'Used in %d chocolates', $count, 'kaupang-attribute-suite')),
                     (int) $count
                 );
                 ?>

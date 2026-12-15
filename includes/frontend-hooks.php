@@ -168,7 +168,7 @@ function kaupang_attribute_suite_build_origin_struct($page) {
     $producer_count_label = ($producer_count_value !== null)
         ? sprintf(
             /* translators: %d: number of producers */
-            _n('%d produsent', '%d produsenter', $producer_count_value, 'kaupang-attribute-suite'),
+            _n('%d producer', '%d producers', $producer_count_value, 'kaupang-attribute-suite'),
             $producer_count_value
         )
         : '';

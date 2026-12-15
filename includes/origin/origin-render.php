@@ -57,7 +57,7 @@ function kaupang_attribute_suite_get_origin_url($slug) {
  * Format an altitude struct as a human-readable string.
  *
  * @param array|null $altitude { min, max, unit } or null.
- * @return string Empty string if input invalid, else "1200 moh" / "1200–1450 moh".
+ * @return string Empty string if input invalid, else "1200 m a.s.l." / "1200–1450 m a.s.l." (Norwegian: «moh»).
  */
 function kaupang_attribute_suite_format_altitude($altitude) {
     if (!is_array($altitude)) {
@@ -67,8 +67,9 @@ function kaupang_attribute_suite_format_altitude($altitude) {
     $max  = isset($altitude['max']) && $altitude['max'] !== '' ? (int) $altitude['max'] : null;
     $unit = !empty($altitude['unit']) ? $altitude['unit'] : 'm';
 
-    // Norwegian conventional suffix for metres above sea level; keep literal "ft" for imperial.
-    $suffix = ($unit === 'ft') ? ' ft' : ' moh';
+    // Metres above sea level (Norwegian «moh»); keep literal "ft" for imperial.
+    /* translators: after an altitude in metres: metres above sea level */
+    $suffix = ($unit === 'ft') ? ' ft' : ' ' . __('m a.s.l.', 'kaupang-attribute-suite');
 
     if ($min !== null && $max !== null && $min !== $max) {
         return $min . '–' . $max . $suffix;
@@ -232,7 +233,8 @@ function kaupang_attribute_suite_format_fermentation_value($type, $days) {
     }
     if ($days) {
         $parts[] = sprintf(
-            _n('%d dag', '%d dager', (int) $days, 'kaupang-attribute-suite'),
+            /* translators: %d: fermentation days */
+            _n('%d day', '%d days', (int) $days, 'kaupang-attribute-suite'),
             (int) $days
         );
     }

@@ -34,8 +34,8 @@
                 e.preventDefault();
                 if (!frame) {
                     frame = wp.media({
-                        title: l10n.frameTitle || 'Velg ikon',
-                        button: { text: l10n.frameButton || 'Bruk' },
+                        title: l10n.frameTitle || 'Choose icon',
+                        button: { text: l10n.frameButton || 'Use this icon' },
                         library: { type: l10n.mimeTypes || 'image' },
                         multiple: false
                     });

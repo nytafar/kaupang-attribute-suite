@@ -91,7 +91,7 @@ function kaupang_attribute_suite_add_attribute_page_columns($columns) {
             $new_columns['attribute_taxonomy'] = __('Attribute Type', 'kaupang-attribute-suite');
             $new_columns['attribute_term'] = __('Attribute Term', 'kaupang-attribute-suite');
             $new_columns['region'] = __('Region', 'kaupang-attribute-suite');
-            $new_columns['smak'] = __('Smak', 'kaupang-attribute-suite');
+            $new_columns['smak'] = __('Taste', 'kaupang-attribute-suite');
             $new_columns['producer_type'] = __('Producer', 'kaupang-attribute-suite');
         }
     }
@@ -196,7 +196,7 @@ function kaupang_attribute_suite_render_attribute_page_meta_box($post) {
         </tr>
         <tr>
             <th scope="row">
-                <label for="kaupang_attribute_suite_smak"><?php _e('Smak', 'kaupang-attribute-suite'); ?></label>
+                <label for="kaupang_attribute_suite_smak"><?php _e('Taste', 'kaupang-attribute-suite'); ?></label>
             </th>
             <td>
                 <input type="text" id="kaupang_attribute_suite_smak" name="kaupang_attribute_suite_smak" value="<?php echo esc_attr($smak); ?>" class="regular-text" />

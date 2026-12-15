@@ -56,9 +56,11 @@ msgstr "Rediger rikt innhold"
 msgid "Edit the rich content page for this attribute term using the block editor."
 msgstr "Rediger siden med rikt innhold for denne attributtermen ved hjelp av blokkredigereren."
 
-#: includes/variation-improvements.php:239
-#: includes/variation-improvements.php:246
-#: includes/variation-improvements.php:261
+#: includes/variation-improvements.php:163
+#: includes/variation-improvements.php:245
+#: includes/variation-improvements.php:252
+#: includes/variation-improvements.php:267
+#: templates/parts/variation-description.php:36
 msgid "Learn more"
 msgstr "Lær mer"
 
@@ -114,6 +116,7 @@ msgstr "Attributtside"
 
 #: includes/admin-hooks.php:93
 #: includes/admin-hooks.php:190
+#: includes/variation-improvements.php:75
 #: templates/parts/origin-modal.php:125
 msgid "Region"
 msgstr "Region"
@@ -131,11 +134,6 @@ msgstr "Rikt innhold"
 #: includes/core.php:306
 msgid "Search Attribute Pages"
 msgstr "Søk etter attributtsider"
-
-#: includes/admin-hooks.php:94
-#: includes/admin-hooks.php:199
-msgid "Smak"
-msgstr "Smak"
 
 #: includes/core.php:356
 msgid "Taste profile for the attribute"
@@ -208,106 +206,6 @@ msgstr ""
 msgid "All Pages"
 msgstr ""
 
-#. translators: %d: number of producers
-#: includes/frontend-hooks.php:171
-#: templates/single-attribute_page.php:128
-#, php-format
-msgid "%d produsent"
-msgid_plural "%d produsenter"
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/core.php:1141
-msgid "Opprinnelse — 3-kolonne-start"
-msgstr ""
-
-#: includes/core.php:1142
-msgid "Startmal for opprinnelsesside: produsenter, sted, håndverk. Rediger fritt."
-msgstr ""
-
-#: includes/origin/pattern-origin-starter.php:13
-msgid "Produsentene"
-msgstr ""
-
-#: includes/origin/pattern-origin-starter.php:14
-msgid "Stedet"
-msgstr ""
-
-#: includes/origin/pattern-origin-starter.php:15
-msgid "Håndverket"
-msgstr ""
-
-#: includes/origin/pattern-origin-starter.php:17
-msgid "Hvem dyrker kakaoen? Kooperativet, familien, den sosiale virksomheten. Skriv om menneskene bak bønnene."
-msgstr ""
-
-#: includes/origin/pattern-origin-starter.php:18
-msgid "Hvor ligger opprinnelsen? Klima, jordsmonn, landskap, høyde. Det stedet smaken kommer fra."
-msgstr ""
-
-#: includes/origin/pattern-origin-starter.php:19
-msgid "Hvordan behandles bønnene? Fermentering, tørking, lokal tradisjon. Det som gjør akkurat denne opprinnelsen distinkt."
-msgstr ""
-
-#: includes/origin/origin-admin-certifications.php:42
-msgid "Velg sertifiserings-ikon"
-msgstr ""
-
-#: includes/origin/origin-admin-certifications.php:43
-msgid "Bruk dette ikonet"
-msgstr ""
-
-#: includes/origin/origin-admin-certifications.php:44
-#: includes/origin/origin-admin-certifications.php:62
-#: includes/origin/origin-admin-certifications.php:100
-msgid "Velg ikon"
-msgstr ""
-
-#: includes/origin/origin-admin-certifications.php:45
-#: includes/origin/origin-admin-certifications.php:99
-msgid "Bytt ikon"
-msgstr ""
-
-#: includes/origin/origin-admin-certifications.php:46
-#: includes/origin/origin-admin-certifications.php:65
-#: includes/origin/origin-admin-certifications.php:103
-msgid "Fjern ikon"
-msgstr ""
-
-#: includes/origin/origin-admin-certifications.php:58
-#: includes/origin/origin-admin-certifications.php:86
-msgid "Ikon"
-msgstr ""
-
-#: includes/origin/origin-admin-certifications.php:68
-#: includes/origin/origin-admin-certifications.php:106
-msgid "SVG anbefales. Ikonet vises på modal, CPT-side og arkivkort — ikke på produktkort."
-msgstr ""
-
-#: includes/origin/origin-admin.php:20
-msgid "Opprinnelse: Cultivation"
-msgstr ""
-
-#: includes/origin/origin-admin.php:29
-msgid "Opprinnelse: People & Producers"
-msgstr ""
-
-#: includes/origin/origin-admin.php:38
-msgid "Opprinnelse: Post-harvest"
-msgstr ""
-
-#: includes/origin/origin-admin.php:47
-msgid "Opprinnelse: Flavour"
-msgstr ""
-
-#: includes/origin/origin-admin.php:56
-msgid "Opprinnelse: Fremtidig"
-msgstr ""
-
-#: includes/origin/origin-admin.php:65
-msgid "Opprinnelse: Referanser"
-msgstr ""
-
 #: includes/origin/origin-admin.php:98
 msgid "Variety"
 msgstr ""
@@ -357,14 +255,6 @@ msgstr ""
 msgid "Short free-text description (e.g., \"Sun-dried on raised beds\")."
 msgstr ""
 
-#: includes/origin/origin-admin.php:240
-msgid "0–10, blank = ikke vurdert"
-msgstr ""
-
-#: includes/origin/origin-admin.php:247
-msgid "Frihåndsnotater redigeres i feltet \"Smak\" i hovedboksen ovenfor."
-msgstr ""
-
 #: includes/origin/origin-admin.php:266
 msgid "Altitude min"
 msgstr ""
@@ -390,38 +280,6 @@ msgstr ""
 msgid "External archive identifier (e.g., Silva GT-047)."
 msgstr ""
 
-#: includes/core.php:536
-msgid "Syre"
-msgstr ""
-
-#: includes/core.php:537
-msgid "Sødme"
-msgstr ""
-
-#: includes/core.php:538
-msgid "Bitter"
-msgstr ""
-
-#: includes/core.php:539
-msgid "Kropp"
-msgstr ""
-
-#: includes/core.php:540
-msgid "Frukt"
-msgstr ""
-
-#: includes/core.php:541
-msgid "Blomst"
-msgstr ""
-
-#: includes/core.php:542
-msgid "Jord"
-msgstr ""
-
-#: includes/core.php:543
-msgid "Krydder"
-msgstr ""
-
 #: includes/core.php:556
 msgid "Single estate"
 msgstr ""
@@ -440,18 +298,6 @@ msgstr ""
 
 #: includes/core.php:560
 msgid "Smallholders"
-msgstr ""
-
-#: includes/core.php:573
-msgid "Sentralisert"
-msgstr ""
-
-#: includes/core.php:574
-msgid "Desentralisert"
-msgstr ""
-
-#: includes/core.php:575
-msgid "Blandet"
 msgstr ""
 
 #: includes/core.php:610
@@ -489,13 +335,6 @@ msgstr ""
 #: includes/core.php:687
 msgid "Altitude range {min, max, unit}."
 msgstr ""
-
-#: includes/origin/origin-render.php:235
-#, php-format
-msgid "%d dag"
-msgid_plural "%d dager"
-msgstr[0] ""
-msgstr[1] ""
 
 #: includes/core.php:842
 msgctxt "Taxonomy general name"
@@ -601,111 +440,8 @@ msgstr ""
 msgid "External URL (certification body or programme page)."
 msgstr ""
 
-#: includes/variation-improvements.php:157
-#: templates/parts/variation-description.php:36
-msgid "Lær mer"
-msgstr ""
-
-#: templates/archive-attribute_page.php:83
-msgid "Ingen opprinnelser publisert enda."
-msgstr ""
-
-#. translators: %d: number of chocolates/products using this origin
-#: templates/parts/origin-card-plain.php:34
-#: templates/parts/origin-card.php:93
-#: templates/parts/origin-products.php:46
-#, php-format
-msgid "Brukes i %d sjokolade"
-msgid_plural "Brukes i %d sjokolader"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/parts/origin-modal.php:79
-#: templates/parts/origin-modal.php:84
-msgid "Lukk"
-msgstr ""
-
-#: templates/parts/origin-modal.php:130
-msgid "Varietet"
-msgstr ""
-
-#: templates/parts/origin-modal.php:135
-msgid "Høyde"
-msgstr ""
-
-#: templates/parts/origin-modal.php:140
-msgid "Produsenter"
-msgstr ""
-
-#: templates/parts/origin-modal.php:148
-#: templates/single-attribute_page.php:152
-msgid "Fermentering"
-msgstr ""
-
-#: templates/parts/origin-modal.php:156
-#: templates/single-attribute_page.php:158
-msgid "Tørking"
-msgstr ""
-
-#: templates/parts/origin-modal.php:163
-msgid "Smaksprofil"
-msgstr ""
-
-#: templates/parts/origin-modal.php:181
-msgid "Se hele siden →"
-msgstr ""
-
-#: includes/origin/origin-frontend.php:455
-#: templates/parts/origin-modal.php:193
-msgid "Opprinnelser"
-msgstr ""
-
-#: templates/single-attribute_page.php:114
-msgid "Produsenter og dyrking"
-msgstr ""
-
-#: templates/single-attribute_page.php:137
-msgid "Varietet:"
-msgstr ""
-
-#: templates/single-attribute_page.php:166
-msgid "Etter innhøsting"
-msgstr ""
-
-#: templates/single-attribute_page.php:187
-msgid "Smaksnotater"
-msgstr ""
-
-#: includes/archived-variations.php:414
-msgid "Aktivert"
-msgstr ""
-
-#: includes/archived-variations.php:415
-msgid "Arkivert"
-msgstr ""
-
-#. translators: %d: number of archived (disabled) variations
-#: includes/archived-variations.php:429
-#: includes/archived-variations.php:535
-#, php-format
-msgid "Skjul arkiverte (%d)"
-msgstr ""
-
-#. translators: %d: number of archived (disabled) variations
-#: includes/archived-variations.php:431
-#: includes/archived-variations.php:533
-#, php-format
-msgid "Vis arkiverte (%d)"
-msgstr ""
-
 #: includes/core.php:1083
 msgid "Slugs this origin had before (order lines keep the old one)."
-msgstr ""
-
-#. translators: %s: lowest price
-#: includes/origin/origin-frontend.php:406
-#, php-format
-msgid "fra %s"
 msgstr ""
 
 #. translators: month + year in a sold period, PHP date format
@@ -714,20 +450,291 @@ msgctxt "sold period month"
 msgid "M Y"
 msgstr ""
 
+#: includes/admin-hooks.php:94
+#: includes/admin-hooks.php:199
+#: includes/variation-improvements.php:76
+msgid "Taste"
+msgstr "Smak"
+
+#: includes/archived-variations.php:414
+msgid "Enabled"
+msgstr "Aktivert"
+
+#: includes/archived-variations.php:415
+msgid "Archived"
+msgstr "Arkivert"
+
+#. translators: %d: number of archived (disabled) variations
+#: includes/archived-variations.php:429
+#: includes/archived-variations.php:535
+#, php-format
+msgid "Hide archived (%d)"
+msgstr "Skjul arkiverte (%d)"
+
+#. translators: %d: number of archived (disabled) variations
+#: includes/archived-variations.php:431
+#: includes/archived-variations.php:533
+#, php-format
+msgid "Show archived (%d)"
+msgstr "Vis arkiverte (%d)"
+
+#: includes/core.php:536
+msgid "Acidity"
+msgstr "Syre"
+
+#: includes/core.php:537
+msgid "Sweetness"
+msgstr "Sødme"
+
+#: includes/core.php:538
+msgid "Bitterness"
+msgstr "Bitter"
+
+#: includes/core.php:539
+msgid "Body"
+msgstr "Kropp"
+
+#: includes/core.php:540
+msgid "Fruit"
+msgstr "Frukt"
+
+#: includes/core.php:541
+msgid "Floral"
+msgstr "Blomst"
+
+#: includes/core.php:542
+msgid "Earth"
+msgstr "Jord"
+
+#: includes/core.php:543
+msgid "Spice"
+msgstr "Krydder"
+
+#: includes/core.php:573
+msgid "Centralised"
+msgstr "Sentralisert"
+
+#: includes/core.php:574
+msgid "Decentralised"
+msgstr "Desentralisert"
+
+#: includes/core.php:575
+msgid "Mixed"
+msgstr "Blandet"
+
+#: includes/core.php:1141
+msgid "Origin — 3-column start"
+msgstr "Opprinnelse — 3-kolonne-start"
+
+#: includes/core.php:1142
+msgid "Starter template for an origin page: producers, place, craft. Edit freely."
+msgstr "Startmal for opprinnelsesside: produsenter, sted, håndverk. Rediger fritt."
+
+#. translators: %d: number of producers
+#: includes/frontend-hooks.php:171
+#: templates/single-attribute_page.php:128
+#, php-format
+msgid "%d producer"
+msgid_plural "%d producers"
+msgstr[0] "%d produsent"
+msgstr[1] "%d produsenter"
+
+#: includes/origin/origin-admin-certifications.php:42
+msgid "Choose certification icon"
+msgstr "Velg sertifiserings-ikon"
+
+#: includes/origin/origin-admin-certifications.php:43
+msgid "Use this icon"
+msgstr "Bruk dette ikonet"
+
+#: includes/origin/origin-admin-certifications.php:44
+#: includes/origin/origin-admin-certifications.php:62
+#: includes/origin/origin-admin-certifications.php:100
+msgid "Choose icon"
+msgstr "Velg ikon"
+
+#: includes/origin/origin-admin-certifications.php:45
+#: includes/origin/origin-admin-certifications.php:99
+msgid "Change icon"
+msgstr "Bytt ikon"
+
+#: includes/origin/origin-admin-certifications.php:46
+#: includes/origin/origin-admin-certifications.php:65
+#: includes/origin/origin-admin-certifications.php:103
+msgid "Remove icon"
+msgstr "Fjern ikon"
+
+#: includes/origin/origin-admin-certifications.php:58
+#: includes/origin/origin-admin-certifications.php:86
+msgid "Icon"
+msgstr "Ikon"
+
+#: includes/origin/origin-admin-certifications.php:68
+#: includes/origin/origin-admin-certifications.php:106
+msgid "SVG recommended. The icon shows in the modal, on the CPT page and on archive cards — not on product cards."
+msgstr "SVG anbefales. Ikonet vises på modal, CPT-side og arkivkort — ikke på produktkort."
+
+#: includes/origin/origin-admin.php:20
+msgid "Origin: Cultivation"
+msgstr "Opprinnelse: Cultivation"
+
+#: includes/origin/origin-admin.php:29
+msgid "Origin: People & Producers"
+msgstr "Opprinnelse: People & Producers"
+
+#: includes/origin/origin-admin.php:38
+msgid "Origin: Post-harvest"
+msgstr "Opprinnelse: Post-harvest"
+
+#: includes/origin/origin-admin.php:47
+msgid "Origin: Flavour"
+msgstr "Opprinnelse: Flavour"
+
+#: includes/origin/origin-admin.php:56
+msgid "Origin: Future"
+msgstr "Opprinnelse: Fremtidig"
+
+#: includes/origin/origin-admin.php:65
+msgid "Origin: References"
+msgstr "Opprinnelse: Referanser"
+
+#: includes/origin/origin-admin.php:240
+msgid "0–10, blank = not rated"
+msgstr "0–10, blank = ikke vurdert"
+
+#: includes/origin/origin-admin.php:247
+msgid "Free-text notes are edited in the \"Taste\" field in the main box above."
+msgstr "Frihåndsnotater redigeres i feltet \"Smak\" i hovedboksen ovenfor."
+
+#. translators: %s: lowest price
+#: includes/origin/origin-frontend.php:406
+#, php-format
+msgid "from %s"
+msgstr "fra %s"
+
+#: includes/origin/origin-frontend.php:455
+#: templates/parts/origin-modal.php:193
+msgid "Origins"
+msgstr "Opprinnelser"
+
+#. translators: after an altitude in metres: metres above sea level
+#: includes/origin/origin-render.php:72
+msgid "m a.s.l."
+msgstr "moh"
+
+#. translators: %d: fermentation days
+#: includes/origin/origin-render.php:237
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d dag"
+msgstr[1] "%d dager"
+
+#: includes/origin/pattern-origin-starter.php:13
+msgid "The producers"
+msgstr "Produsentene"
+
+#: includes/origin/pattern-origin-starter.php:14
+msgid "The place"
+msgstr "Stedet"
+
+#: includes/origin/pattern-origin-starter.php:15
+msgid "The craft"
+msgstr "Håndverket"
+
+#: includes/origin/pattern-origin-starter.php:17
+msgid "Who grows the cacao? The cooperative, the family, the social enterprise. Write about the people behind the beans."
+msgstr "Hvem dyrker kakaoen? Kooperativet, familien, den sosiale virksomheten. Skriv om menneskene bak bønnene."
+
+#: includes/origin/pattern-origin-starter.php:18
+msgid "Where is the origin? Climate, soil, landscape, altitude. The place the flavour comes from."
+msgstr "Hvor ligger opprinnelsen? Klima, jordsmonn, landskap, høyde. Det stedet smaken kommer fra."
+
+#: includes/origin/pattern-origin-starter.php:19
+msgid "How are the beans processed? Fermentation, drying, local tradition. What makes this very origin distinct."
+msgstr "Hvordan behandles bønnene? Fermentering, tørking, lokal tradisjon. Det som gjør akkurat denne opprinnelsen distinkt."
+
 #: templates/archive-attribute_page.php:37
-msgid "I sortimentet"
-msgstr ""
+msgid "In the range"
+msgstr "I sortimentet"
 
 #: templates/archive-attribute_page.php:55
-msgid "Tidligere"
-msgstr ""
+msgid "Earlier"
+msgstr "Tidligere"
+
+#: templates/archive-attribute_page.php:83
+msgid "No origins published yet."
+msgstr "Ingen opprinnelser publisert enda."
+
+#. translators: %d: number of chocolates/products using this origin
+#: templates/parts/origin-card-plain.php:34
+#: templates/parts/origin-card.php:93
+#: templates/parts/origin-products.php:46
+#, php-format
+msgid "Used in %d chocolate"
+msgid_plural "Used in %d chocolates"
+msgstr[0] "Brukes i %d sjokolade"
+msgstr[1] "Brukes i %d sjokolader"
+
+#: templates/parts/origin-modal.php:79
+#: templates/parts/origin-modal.php:84
+msgid "Close"
+msgstr "Lukk"
+
+#. translators: origin modal, field label
+#: templates/parts/origin-modal.php:130
+msgctxt "origin field label"
+msgid "Variety"
+msgstr "Varietet"
+
+#: templates/parts/origin-modal.php:135
+msgid "Altitude"
+msgstr "Høyde"
+
+#: templates/parts/origin-modal.php:140
+msgid "Producers"
+msgstr "Produsenter"
+
+#: templates/parts/origin-modal.php:148
+#: templates/single-attribute_page.php:152
+msgid "Fermentation"
+msgstr "Fermentering"
+
+#: templates/parts/origin-modal.php:156
+#: templates/single-attribute_page.php:158
+msgid "Drying"
+msgstr "Tørking"
+
+#: templates/parts/origin-modal.php:163
+msgid "Taste profile"
+msgstr "Smaksprofil"
+
+#: templates/parts/origin-modal.php:181
+msgid "See the full page →"
+msgstr "Se hele siden →"
 
 #. translators: %s: period the origin was sold, e.g. "jul 2025 – feb 2026"
 #: templates/parts/origin-products.php:28
 #, php-format
-msgid "Ikke i sortimentet nå · solgt %s"
-msgstr ""
+msgid "Not in the range now · sold %s"
+msgstr "Ikke i sortimentet nå · solgt %s"
 
 #: templates/parts/origin-products.php:29
-msgid "Ikke i sortimentet nå"
-msgstr ""
+msgid "Not in the range now"
+msgstr "Ikke i sortimentet nå"
+
+#: templates/single-attribute_page.php:114
+msgid "Producers and cultivation"
+msgstr "Produsenter og dyrking"
+
+#: templates/single-attribute_page.php:137
+msgid "Variety:"
+msgstr "Varietet:"
+
+#: templates/single-attribute_page.php:166
+msgid "After harvest"
+msgstr "Etter innhøsting"
+
+#: templates/single-attribute_page.php:187
+msgid "Tasting notes"
+msgstr "Smaksnotater"

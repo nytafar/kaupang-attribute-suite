@@ -33,7 +33,7 @@ defined('ABSPATH') || exit;
 $origin = isset($origin) && is_array($origin) ? $origin : null;
 $description_text = isset($description_text) ? (string) $description_text : '';
 $cta_url   = isset($cta_url)   ? (string) $cta_url   : '';
-$cta_label = isset($cta_label) ? (string) $cta_label : __('Lær mer', 'kaupang-attribute-suite');
+$cta_label = isset($cta_label) ? (string) $cta_label : __('Learn more', 'kaupang-attribute-suite');
 
 // ── Meta line ───────────────────────────────────────────────────
 $country  = (string) ($origin['country']  ?? '');

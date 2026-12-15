@@ -403,7 +403,7 @@ function kaupang_attribute_suite_origin_strip_items($slug) {
                 $price_html = $product->get_price_html();
             } elseif (count($prices) > 1) {
                 /* translators: %s: lowest price */
-                $price_html = sprintf(__('fra %s', 'kaupang-attribute-suite'), wc_price($prices[0]));
+                $price_html = sprintf(__('from %s', 'kaupang-attribute-suite'), wc_price($prices[0]));
             } else {
                 $price_html = wc_price($prices[0]);
             }
@@ -452,6 +452,6 @@ function kaupang_attribute_suite_origin_index_title($title, $post_type = '') {
      *
      * @param string $title Default «Opprinnelser».
      */
-    return (string) apply_filters('kaupang/attribute-suite/origin_index_title', __('Opprinnelser', 'kaupang-attribute-suite'));
+    return (string) apply_filters('kaupang/attribute-suite/origin_index_title', __('Origins', 'kaupang-attribute-suite'));
 }
 add_filter('post_type_archive_title', 'kaupang_attribute_suite_origin_index_title', 10, 2);

@@ -25,8 +25,8 @@ if ('former' === $status['state']) {
         <?php
         echo esc_html($period !== ''
             /* translators: %s: period the origin was sold, e.g. "jul 2025 – feb 2026" */
-            ? sprintf(__('Ikke i sortimentet nå · solgt %s', 'kaupang-attribute-suite'), $period)
-            : __('Ikke i sortimentet nå', 'kaupang-attribute-suite'));
+            ? sprintf(__('Not in the range now · sold %s', 'kaupang-attribute-suite'), $period)
+            : __('Not in the range now', 'kaupang-attribute-suite'));
         ?>
     </p>
     <?php
@@ -43,7 +43,7 @@ $count = count($items);
         <?php
         printf(
             /* translators: %d: number of chocolates/products using this origin */
-            esc_html(_n('Brukes i %d sjokolade', 'Brukes i %d sjokolader', $count, 'kaupang-attribute-suite')),
+            esc_html(_n('Used in %d chocolate', 'Used in %d chocolates', $count, 'kaupang-attribute-suite')),
             (int) $count
         );
         ?>

@@ -34,7 +34,7 @@ get_header();
 
     <?php if ($index['active']) : ?>
         <section class="active" aria-labelledby="wc-ras-origins-active">
-            <h2 id="wc-ras-origins-active"><?php esc_html_e('I sortimentet', 'kaupang-attribute-suite'); ?></h2>
+            <h2 id="wc-ras-origins-active"><?php esc_html_e('In the range', 'kaupang-attribute-suite'); ?></h2>
             <div class="grid">
                 <?php
                 foreach ($index['active'] as $entry) {
@@ -52,7 +52,7 @@ get_header();
 
     <?php if ($index['former']) : ?>
         <section class="former" aria-labelledby="wc-ras-origins-former">
-            <h2 id="wc-ras-origins-former"><?php esc_html_e('Tidligere', 'kaupang-attribute-suite'); ?></h2>
+            <h2 id="wc-ras-origins-former"><?php esc_html_e('Earlier', 'kaupang-attribute-suite'); ?></h2>
             <ul class="list">
                 <?php foreach ($index['former'] as $entry) : ?>
                     <?php
@@ -80,7 +80,7 @@ get_header();
 
     <?php if (!$index['active'] && !$index['former']) : ?>
         <p class="empty">
-            <?php esc_html_e('Ingen opprinnelser publisert enda.', 'kaupang-attribute-suite'); ?>
+            <?php esc_html_e('No origins published yet.', 'kaupang-attribute-suite'); ?>
         </p>
     <?php endif; ?>
 </main>

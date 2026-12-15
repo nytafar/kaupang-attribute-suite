@@ -70,6 +70,12 @@ class Kaupang_Attribute_Suite_Variation_Improvements {
         }
         
         wp_enqueue_script('wc-ras-variation-display');
+        wp_localize_script('wc-ras-variation-display', 'wcRasVariationDisplay', array(
+            'labels' => array(
+                'region'      => __('Region', 'kaupang-attribute-suite'),
+                'taste_notes' => __('Taste', 'kaupang-attribute-suite'),
+            ),
+        ));
     }
     
     /**
@@ -154,7 +160,7 @@ class Kaupang_Attribute_Suite_Variation_Improvements {
             'origin'           => $origin,
             'description_text' => $description_text,
             'cta_url'          => $cta_url,
-            'cta_label'        => __('Lær mer', 'kaupang-attribute-suite'),
+            'cta_label'        => __('Learn more', 'kaupang-attribute-suite'),
         ));
 
         if ($html !== '') {

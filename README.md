@@ -210,7 +210,7 @@ from the current post); a country set by hand in Rank Math wins. Check (staging,
 | `kaupang/attribute-suite/origin_struct` (filter) | The origin struct, now with `status` (`state`, `active_products`, `first_sold`, `last_sold`) |
 | `kaupang/attribute-suite/origin_index` (filter) | The `/opprinnelser/` index entries (`active`, `former`) before they render |
 | `kaupang/attribute-suite/origin_modal_slugs` (filter) | Origin slugs the modal opens on a product without a variations form, e.g. a site's own bundle; its links carry `data-open-origin-modal` and `data-origin-slug` |
-| `kaupang/attribute-suite/origin_index_title` (filter) | The index's public title (default «Opprinnelser») |
+| `kaupang/attribute-suite/origin_index_title` (filter) | The index's public title (default «Origins», «Opprinnelser» in `nb_NO`) |
 | `kaupang/attribute-suite/origin_sale_statuses` (filter) | Order statuses that count as a sale for the sold period (default: Woo's paid statuses) |
 | `kaupang/attribute-suite/purge_origin_urls` (action, `$urls`, `$slugs`) | Origin URLs to purge after a change, for a page cache other than Nginx Helper |
 | `kaupang/attribute-suite/taste_axes` (filter) | The taste radar's axes (default 8: syre, sødme, bitter, kropp, frukt, blomst, jord, krydder); no migration needed to change them |
@@ -253,6 +253,15 @@ user: `sudo -u <sysuser> wp --path=/var/www/<site>/htdocs eval-file wp-content/p
 - **Multilingual Plugins**: Compatible with WPML and Polylang
 - **Cache Plugins**: Works with object cache implementations (Redis, Memcached)
 - **Theme Compatibility**: Works with any WooCommerce-compatible theme
+
+## Translations
+
+The source strings are English; the Norwegian is in `languages/kaupang-attribute-suite-nb_NO.po`, compiled to `.mo`
+and `.l10n.php` (`wp i18n make-pot`, `update-po`, `make-mo`, `make-php`). The JS gets its strings from PHP
+(`wp_localize_script`); its fallbacks are the English sources. The origin modal's «Varietet» is `_x('Variety', 'origin
+field label')`, apart from the admin's «Variety», which has no translation and shows in English. A new string also goes
+in the table in `tools/check.php`, which fails when a string under `nb_NO` is not what the table says or when Norwegian
+is left in the PHP or the JS.
 
 ## 📝 Changelog
 

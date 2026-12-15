@@ -17,7 +17,7 @@ defined('ABSPATH') || exit;
 function kaupang_attribute_suite_origin_register_meta_boxes() {
     add_meta_box(
         'kaupang_attribute_suite_origin_cultivation',
-        __('Opprinnelse: Cultivation', 'kaupang-attribute-suite'),
+        __('Origin: Cultivation', 'kaupang-attribute-suite'),
         'kaupang_attribute_suite_origin_render_cultivation_box',
         'attribute_page',
         'normal',
@@ -26,7 +26,7 @@ function kaupang_attribute_suite_origin_register_meta_boxes() {
 
     add_meta_box(
         'kaupang_attribute_suite_origin_people',
-        __('Opprinnelse: People & Producers', 'kaupang-attribute-suite'),
+        __('Origin: People & Producers', 'kaupang-attribute-suite'),
         'kaupang_attribute_suite_origin_render_people_box',
         'attribute_page',
         'normal',
@@ -35,7 +35,7 @@ function kaupang_attribute_suite_origin_register_meta_boxes() {
 
     add_meta_box(
         'kaupang_attribute_suite_origin_postharvest',
-        __('Opprinnelse: Post-harvest', 'kaupang-attribute-suite'),
+        __('Origin: Post-harvest', 'kaupang-attribute-suite'),
         'kaupang_attribute_suite_origin_render_postharvest_box',
         'attribute_page',
         'normal',
@@ -44,7 +44,7 @@ function kaupang_attribute_suite_origin_register_meta_boxes() {
 
     add_meta_box(
         'kaupang_attribute_suite_origin_flavour',
-        __('Opprinnelse: Flavour', 'kaupang-attribute-suite'),
+        __('Origin: Flavour', 'kaupang-attribute-suite'),
         'kaupang_attribute_suite_origin_render_flavour_box',
         'attribute_page',
         'normal',
@@ -53,7 +53,7 @@ function kaupang_attribute_suite_origin_register_meta_boxes() {
 
     add_meta_box(
         'kaupang_attribute_suite_origin_future',
-        __('Opprinnelse: Fremtidig', 'kaupang-attribute-suite'),
+        __('Origin: Future', 'kaupang-attribute-suite'),
         'kaupang_attribute_suite_origin_render_future_box',
         'attribute_page',
         'side',
@@ -62,7 +62,7 @@ function kaupang_attribute_suite_origin_register_meta_boxes() {
 
     add_meta_box(
         'kaupang_attribute_suite_origin_refs',
-        __('Opprinnelse: Referanser', 'kaupang-attribute-suite'),
+        __('Origin: References', 'kaupang-attribute-suite'),
         'kaupang_attribute_suite_origin_render_refs_box',
         'attribute_page',
         'side',
@@ -237,14 +237,14 @@ function kaupang_attribute_suite_origin_render_flavour_box($post) {
                            name="kaupang_attribute_suite_origin[taste_profile][<?php echo esc_attr($key); ?>]"
                            value="<?php echo esc_attr($value); ?>"
                            min="0" max="10" step="1" class="small-text" />
-                    <span class="description"><?php esc_html_e('0–10, blank = ikke vurdert', 'kaupang-attribute-suite'); ?></span>
+                    <span class="description"><?php esc_html_e('0–10, blank = not rated', 'kaupang-attribute-suite'); ?></span>
                 </td>
             </tr>
         <?php endforeach; ?>
         </tbody>
     </table>
     <p class="description">
-        <?php esc_html_e('Frihåndsnotater redigeres i feltet "Smak" i hovedboksen ovenfor.', 'kaupang-attribute-suite'); ?>
+        <?php esc_html_e('Free-text notes are edited in the "Taste" field in the main box above.', 'kaupang-attribute-suite'); ?>
     </p>
     <?php
 }

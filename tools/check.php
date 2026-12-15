@@ -10,6 +10,9 @@
  * Feature checks stay separate: tools/check-attribute-archives.php, check-gtin-links.php, check-archived-variations.php, check-origin-schema.php
  * (staging only, writes a fixture product).
  *
+ * i18n (kaupang-docs#50): the source is English and the Norwegian comes from languages/; under nb_NO every string
+ * comes out as it did before the source became English, under en_US none of it is Norwegian.
+ *
  * No declare(strict_types=1): `wp eval-file` evals the source. $GLOBALS, not `global`: eval-file runs inside a method.
  */
 
@@ -250,7 +253,7 @@ if (taxonomy_exists('pa_opprinnelse')) {
     rsort($kas_sorted);
     kas_check('index «Tidligere» = the former origins, newest last sale first (' . count($kas_index['former']) . ')', $kas_fs === $kas_fw && $kas_last === $kas_sorted);
     kas_check('index never lists an unsold origin', !array_intersect($kas_bySlug($kas_by['unsold']), array_merge($kas_slugs($kas_index['active']), $kas_fs)));
-    kas_check('index title is «Opprinnelser» (filterable)', apply_filters('post_type_archive_title', 'x', 'attribute_page') === __('Opprinnelser', 'kaupang-attribute-suite'));
+    kas_check('index title is the plugin\'s «Origins» (filterable)', apply_filters('post_type_archive_title', 'x', 'attribute_page') === __('Origins', 'kaupang-attribute-suite'));
 
     // Strip: exactly the counted products, each linking with the origin preselected on variable products.
     if ($kas_by['active']) {
@@ -343,6 +346,303 @@ $nonce = ob_get_clean();
 unset($_GET['taxonomy']);
 kas_check('description nonce prints on the pa_* term list', strpos($nonce, 'wcRasDescNonce') !== false);
 kas_check('term-description AJAX handler registered with the admin module', has_action('wp_ajax_kaupang_attribute_suite_save_term_description') !== false);
+
+// ── i18n (kaupang-docs#50): English in the code, the Norwegian from languages/ ───────────────────────────────────
+// The before-list: every string the plugin showed in Norwegian before its source became English, English source
+// (plural: the singular; with a context: "context\x04source") => the Norwegian as it was (kaupang-docs
+// kaupang-languages/research/before-list-2026-12-15.md), and the English sources the catalogue translated already.
+// Under nb_NO each must come out exactly so; under en_US as its English source, with no Norwegian left. A new string
+// goes in this table and in languages/ (README, "Translations").
+$kas_before = array(
+    'Taste'                                                                                                             => 'Smak',
+    'Enabled'                                                                                                           => 'Aktivert',
+    'Archived'                                                                                                          => 'Arkivert',
+    'Hide archived (%d)'                                                                                                => 'Skjul arkiverte (%d)',
+    'Show archived (%d)'                                                                                                => 'Vis arkiverte (%d)',
+    'Acidity'                                                                                                           => 'Syre',
+    'Sweetness'                                                                                                         => 'Sødme',
+    'Bitterness'                                                                                                        => 'Bitter',
+    'Body'                                                                                                              => 'Kropp',
+    'Fruit'                                                                                                             => 'Frukt',
+    'Floral'                                                                                                            => 'Blomst',
+    'Earth'                                                                                                             => 'Jord',
+    'Spice'                                                                                                             => 'Krydder',
+    'Centralised'                                                                                                       => 'Sentralisert',
+    'Decentralised'                                                                                                     => 'Desentralisert',
+    'Mixed'                                                                                                             => 'Blandet',
+    'Origin — 3-column start'                                                                                           => 'Opprinnelse — 3-kolonne-start',
+    'Starter template for an origin page: producers, place, craft. Edit freely.'                                        => 'Startmal for opprinnelsesside: produsenter, sted, håndverk. Rediger fritt.',
+    'Choose certification icon'                                                                                         => 'Velg sertifiserings-ikon',
+    'Use this icon'                                                                                                     => 'Bruk dette ikonet',
+    'Choose icon'                                                                                                       => 'Velg ikon',
+    'Change icon'                                                                                                       => 'Bytt ikon',
+    'Remove icon'                                                                                                       => 'Fjern ikon',
+    'Icon'                                                                                                              => 'Ikon',
+    'SVG recommended. The icon shows in the modal, on the CPT page and on archive cards — not on product cards.'        => 'SVG anbefales. Ikonet vises på modal, CPT-side og arkivkort — ikke på produktkort.',
+    'Origin: Cultivation'                                                                                               => 'Opprinnelse: Cultivation',
+    'Origin: People & Producers'                                                                                        => 'Opprinnelse: People & Producers',
+    'Origin: Post-harvest'                                                                                              => 'Opprinnelse: Post-harvest',
+    'Origin: Flavour'                                                                                                   => 'Opprinnelse: Flavour',
+    'Origin: Future'                                                                                                    => 'Opprinnelse: Fremtidig',
+    'Origin: References'                                                                                                => 'Opprinnelse: Referanser',
+    '0–10, blank = not rated'                                                                                           => '0–10, blank = ikke vurdert',
+    'Free-text notes are edited in the "Taste" field in the main box above.'                                            => 'Frihåndsnotater redigeres i feltet "Smak" i hovedboksen ovenfor.',
+    'from %s'                                                                                                           => 'fra %s',
+    'Origins'                                                                                                           => 'Opprinnelser',
+    'The producers'                                                                                                     => 'Produsentene',
+    'The place'                                                                                                         => 'Stedet',
+    'The craft'                                                                                                         => 'Håndverket',
+    'Who grows the cacao? The cooperative, the family, the social enterprise. Write about the people behind the beans.' => 'Hvem dyrker kakaoen? Kooperativet, familien, den sosiale virksomheten. Skriv om menneskene bak bønnene.',
+    'Where is the origin? Climate, soil, landscape, altitude. The place the flavour comes from.'                        => 'Hvor ligger opprinnelsen? Klima, jordsmonn, landskap, høyde. Det stedet smaken kommer fra.',
+    'How are the beans processed? Fermentation, drying, local tradition. What makes this very origin distinct.'         => 'Hvordan behandles bønnene? Fermentering, tørking, lokal tradisjon. Det som gjør akkurat denne opprinnelsen distinkt.',
+    'Learn more'                                                                                                        => 'Lær mer',
+    'In the range'                                                                                                      => 'I sortimentet',
+    'Earlier'                                                                                                           => 'Tidligere',
+    'No origins published yet.'                                                                                         => 'Ingen opprinnelser publisert enda.',
+    'Close'                                                                                                             => 'Lukk',
+    'Altitude'                                                                                                          => 'Høyde',
+    'Producers'                                                                                                         => 'Produsenter',
+    'Fermentation'                                                                                                      => 'Fermentering',
+    'Drying'                                                                                                            => 'Tørking',
+    'Taste profile'                                                                                                     => 'Smaksprofil',
+    'See the full page →'                                                                                               => 'Se hele siden →',
+    'Not in the range now · sold %s'                                                                                    => 'Ikke i sortimentet nå · solgt %s',
+    'Not in the range now'                                                                                              => 'Ikke i sortimentet nå',
+    'Producers and cultivation'                                                                                         => 'Produsenter og dyrking',
+    'Variety:'                                                                                                          => 'Varietet:',
+    'After harvest'                                                                                                     => 'Etter innhøsting',
+    'Tasting notes'                                                                                                     => 'Smaksnotater',
+    '%d producer'                                                                                                       => [ '%d produsent', '%d produsenter' ],
+    '%d day'                                                                                                            => [ '%d dag', '%d dager' ],
+    'Used in %d chocolate'                                                                                              => [ 'Brukes i %d sjokolade', 'Brukes i %d sjokolader' ],
+    'origin field label' . "\x04" . 'Variety'                                                                           => 'Varietet',
+    'm a.s.l.'                                                                                                          => 'moh',
+    'Add New'                                                                                                           => 'Legg til ny',
+    'Add New Attribute Page'                                                                                            => 'Legg til ny attributtside',
+    'Add New on Toolbar' . "\x04" . 'Attribute Page'                                                                    => 'Attributtside',
+    'Attribute Properties'                                                                                              => 'Attributtegenskaper',
+    'Attribute Term'                                                                                                    => 'Attributtbegrep',
+    'Attribute Type'                                                                                                    => 'Attributttype',
+    'Create Rich Content Page'                                                                                          => 'Lag en side med rikt innhold',
+    'Edit Attribute Page'                                                                                               => 'Rediger attributtside',
+    'Edit Rich Content'                                                                                                 => 'Rediger rikt innhold',
+    'Edit the rich content page for this attribute term using the block editor.'                                        => 'Rediger siden med rikt innhold for denne attributtermen ved hjelp av blokkredigereren.',
+    'New Attribute Page'                                                                                                => 'Ny attributtside',
+    'No attribute pages found in Trash.'                                                                                => 'Ingen attributtsider funnet i papirkurven.',
+    'No attribute pages found.'                                                                                         => 'Ingen attributtsider funnet.',
+    'No rich content page exists for this attribute term. Click to create one.'                                         => 'Det finnes ingen innholdsrik side for dette attributtermen. Klikk for å opprette en.',
+    'Overrides the "Featured Image" phrase' . "\x04" . 'Attribute Image'                                                => 'Attributtbilde',
+    'Overrides the "Remove featured image" phrase' . "\x04" . 'Remove attribute image'                                  => 'Fjern attributtbilde',
+    'Overrides the "Set featured image" phrase' . "\x04" . 'Set attribute image'                                        => 'Angi attributtbilde',
+    'Overrides the "Use as featured image" phrase' . "\x04" . 'Use as attribute image'                                  => 'Bruk som attributtbilde',
+    'Parent Attribute Pages:'                                                                                           => 'Overordnede attributtsider:',
+    'Post type general name' . "\x04" . 'Attribute Pages'                                                               => 'Attributtsider',
+    'Post type singular name' . "\x04" . 'Attribute Page'                                                               => 'Attributtside',
+    'Region'                                                                                                            => 'Region',
+    'Region information for the attribute'                                                                              => 'Regioninformasjon for attributtet',
+    'Rich Content'                                                                                                      => 'Rikt innhold',
+    'Search Attribute Pages'                                                                                            => 'Søk etter attributtsider',
+    'Taste profile for the attribute'                                                                                   => 'Smaksprofil for attributtet',
+    'The region for this attribute (e.g., geographical location)'                                                       => 'Regionen for dette attributtet (f.eks. geografisk plassering)',
+    'The taste profile for this attribute'                                                                              => 'Smaksprofilen for denne egenskapen',
+    'View Attribute Page'                                                                                               => 'Vis attributtside',
+);
+// English that shows in English under nb_NO too (admin labels and REST descriptions without a translation): not in the
+// table, and not translated.
+$kas_english = array(
+    'Kaupang Attribute Suite',
+    '8-axis taste profile, values 0–10 per axis.',
+    'Add new certification',
+    'Add new country',
+    'Admin Menu text' . "\x04" . 'Attribute Suite',
+    'All Pages',
+    'All certifications',
+    'All countries',
+    'Altitude max',
+    'Altitude min',
+    'Altitude range {min, max, unit}.',
+    'Archive ID',
+    'Attachment ID of the certification icon SVG.',
+    'Cacao variety (e.g., Chuncho, Criollo).',
+    'Cacao variety, e.g. Chuncho, Criollo, Trinitario.',
+    'Certifications',
+    'Cooperative',
+    'Countries',
+    'Create',
+    'Description',
+    'Drying method',
+    'Edit',
+    'Edit certification',
+    'Edit country',
+    'External URL (certification body or programme page).',
+    'External archive identifier (e.g., Silva GT-047).',
+    'Family farm',
+    'Fermentation days',
+    'Fermentation duration in days (nullable).',
+    'Fermentation method',
+    'Fermentation organization type.',
+    'Fermentation type',
+    'Free-text drying method description.',
+    'Free-text fermentation method description.',
+    'Full/official certification name.',
+    'Leave blank if not applicable — the line is hidden when missing.',
+    'New certification name',
+    'New country name',
+    'No certifications found.',
+    'No countries found.',
+    'No rich content page exists. Click to create one.',
+    'Number of producers (nullable).',
+    'Producer',
+    'Producer count',
+    'Producer organization type.',
+    'Producer type',
+    'Search certifications',
+    'Search countries',
+    'Short free-text description (e.g., "3-tier cascade wooden boxes").',
+    'Short free-text description (e.g., "Sun-dried on raised beds").',
+    'Single estate',
+    'Slugs this origin had before (order lines keep the old one).',
+    'Smallholders',
+    'Social enterprise',
+    'Stored for future use — not yet rendered on the frontend.',
+    'Taxonomy general name' . "\x04" . 'Certifications',
+    'Taxonomy general name' . "\x04" . 'Countries',
+    'Taxonomy singular name' . "\x04" . 'Certification',
+    'Taxonomy singular name' . "\x04" . 'Country',
+    'Unit',
+    'Update certification',
+    'Update country',
+    'Variety',
+    'View certification',
+    'View country',
+    'sold period month' . "\x04" . 'M Y',
+    '— Select —',
+);
+$kas_domain = 'kaupang-attribute-suite';
+$kas_norsk  = static function ($s) { return (bool) preg_match('/[æøåÆØÅ]/u', $s); };
+$kas_plural = array();
+foreach ($kas_before as $en => $nb) {
+    if (is_array($nb)) {
+        $kas_plural[$en] = $nb;
+    }
+}
+
+// Every gettext msgid of this domain in the shipped PHP; no Norwegian left in a PHP string literal or inline HTML.
+$kas_msgids = array();
+$kas_files  = array_merge(array(KAUPANG_ATTRIBUTE_SUITE_DIR . 'kaupang-attribute-suite.php'), glob(KAUPANG_ATTRIBUTE_SUITE_DIR . 'includes/*.php'), glob(KAUPANG_ATTRIBUTE_SUITE_DIR . 'includes/*/*.php'), glob(KAUPANG_ATTRIBUTE_SUITE_DIR . 'templates/*.php'), glob(KAUPANG_ATTRIBUTE_SUITE_DIR . 'templates/*/*.php'));
+$kas_q      = "'((?:[^'\\\\]|\\\\.)*)'";
+foreach ($kas_files as $file) {
+    $src = (string) file_get_contents($file);
+    preg_match_all("#\b(?:__|_e|esc_html__|esc_html_e|esc_attr__|esc_attr_e)\(\s*{$kas_q}\s*,\s*'{$kas_domain}'#", $src, $mm);
+    $kas_msgids = array_merge($kas_msgids, array_map('stripslashes', $mm[1]));
+    preg_match_all("#\b(?:_x|_ex|esc_html_x|esc_attr_x)\(\s*{$kas_q}\s*,\s*{$kas_q}\s*,\s*'{$kas_domain}'#", $src, $mm, PREG_SET_ORDER);
+    foreach ($mm as $m) {
+        $kas_msgids[] = stripslashes($m[2]) . "\x04" . stripslashes($m[1]);
+    }
+    preg_match_all("#\b_n\(\s*{$kas_q}\s*,\s*{$kas_q}\s*,[^;]*?'{$kas_domain}'#s", $src, $mm, PREG_SET_ORDER);
+    foreach ($mm as $m) {
+        $kas_msgids[] = stripslashes($m[1]);
+        kas_check("_n «{$m[1]}» has the plural of the table", isset($kas_plural[stripslashes($m[1])]) || in_array(stripslashes($m[1]), $kas_english, true));
+    }
+    foreach (token_get_all($src) as $t) {
+        if (is_array($t) && in_array($t[0], array(T_CONSTANT_ENCAPSED_STRING, T_INLINE_HTML, T_ENCAPSED_AND_WHITESPACE), true) && $kas_norsk($t[1])) {
+            kas_check(basename($file) . ":{$t[2]} has no Norwegian in the code", false, trim($t[1]));
+        }
+    }
+}
+$kas_loose = array_diff(array_unique($kas_msgids), array_keys($kas_before), $kas_english);
+kas_check('every gettext string in the code is in the before-list or English already', array() === $kas_loose, implode(' | ', $kas_loose));
+
+// The JS: no Norwegian in its code (comments aside); its strings come from PHP, its fallbacks are the English sources.
+foreach (glob(KAUPANG_ATTRIBUTE_SUITE_DIR . 'assets/js/*.js') as $file) {
+    $code = preg_replace('#/\*.*?\*/|(?<![:\'"`\\\\])//[^\n]*#s', '', (string) file_get_contents($file));
+    $left = array();
+    foreach ($kas_before as $en => $nb) {
+        foreach ((array) $nb as $one) {
+            if ($one !== $en && $one !== 'Region' && preg_match('#[\'"`]' . preg_quote($one, '#') . '[\'"`]#u', $code)) {
+                $left[] = $one;
+            }
+        }
+    }
+    kas_check(basename($file) . ' has no Norwegian in its code', !$kas_norsk($code) && !$left, implode(' | ', $left));
+}
+
+// The compiled catalogues say what the table says, and translate nothing else.
+$kas_lang = KAUPANG_ATTRIBUTE_SUITE_DIR . 'languages/' . $kas_domain . '-nb_NO';
+$kas_mo   = new MO();
+$kas_php  = is_readable("{$kas_lang}.l10n.php") ? (include "{$kas_lang}.l10n.php") : array();
+kas_check('languages/ holds the .pot and the nb_NO .po, .mo and .l10n.php', $kas_mo->import_from_file("{$kas_lang}.mo") && is_readable("{$kas_lang}.po") && is_readable(KAUPANG_ATTRIBUTE_SUITE_DIR . "languages/{$kas_domain}.pot"));
+$kas_wrong = array();
+foreach ($kas_before as $en => $nb) {
+    $from_mo  = isset($kas_mo->entries[$en]) ? $kas_mo->entries[$en]->translations : array();
+    $from_php = isset($kas_php['messages'][$en]) ? explode("\0", $kas_php['messages'][$en]) : array();
+    if ($from_mo !== (array) $nb || $from_php !== (array) $nb) {
+        $kas_wrong[] = str_replace("\x04", ' | ', $en);
+    }
+}
+kas_check('the nb_NO .mo and .l10n.php translate every string of the table as the table says', array() === $kas_wrong, implode(' / ', $kas_wrong));
+$kas_extra = array_diff(array_keys(array_filter(isset($kas_php['messages']) ? $kas_php['messages'] : array())), array_keys($kas_before));
+kas_check('the catalogue translates nothing that is not in the table', array() === $kas_extra, implode(' | ', $kas_extra));
+
+/** What a request in $locale shows: the table, and the labels as the code builds them. */
+foreach (array('includes/origin/origin-render.php', 'includes/origin/origin-frontend.php') as $kas_f) {
+    require_once KAUPANG_ATTRIBUTE_SUITE_DIR . $kas_f;
+}
+$kas_shows = static function ($locale) use ($kas_before, $kas_domain) {
+    switch_to_locale($locale);
+    $out = array();
+    foreach ($kas_before as $en => $nb) {
+        if (is_array($nb)) {
+            $out["_n( {$en}, 1 )"] = _n($en, $en . '/plural', 1, $kas_domain);
+            continue;
+        }
+        if (strpos($en, "\x04") !== false) {
+            list($ctx, $msg) = explode("\x04", $en, 2);
+            $out["_x( {$msg}, {$ctx} )"] = _x($msg, $ctx, $kas_domain);
+            continue;
+        }
+        $out["__( {$en} )"] = __($en, $kas_domain);
+    }
+    foreach (kaupang_attribute_suite_taste_axes() as $key => $label) {
+        $out["taste axis {$key}"] = $label;
+    }
+    foreach (kaupang_attribute_suite_fermentation_types() as $key => $label) {
+        $out["fermentation type {$key}"] = $label;
+    }
+    $out['altitude suffix']  = trim(str_replace('1200', '', kaupang_attribute_suite_format_altitude(array('min' => 1200, 'unit' => 'm'))));
+    $out['origin index title'] = kaupang_attribute_suite_origin_index_title('', 'attribute_page');
+    $out['fermentation days'] = str_replace('1', '%d', kaupang_attribute_suite_format_fermentation_value('', 1));
+    restore_current_locale();
+    return $out;
+};
+$kas_flat = array();
+foreach ($kas_before as $en => $nb) {
+    $kas_flat[is_array($nb) ? $en : (strpos($en, "\x04") !== false ? substr($en, strpos($en, "\x04") + 1) : $en)] = is_array($nb) ? $nb[0] : $nb;
+}
+$kas_en  = $kas_shows('en_US');
+$kas_nb  = $kas_shows('nb_NO');
+$kas_bad = array();
+foreach ($kas_nb as $where => $text) {
+    $source = isset($kas_en[$where]) ? $kas_en[$where] : '';
+    if (!isset($kas_flat[$source])) {
+        $kas_bad[] = "{$where}: «{$source}» is not in the before-list";
+    } elseif ($kas_flat[$source] !== $text) {
+        $kas_bad[] = "{$where}: nb_NO «{$text}», before «{$kas_flat[$source]}»";
+    }
+    if ($kas_norsk($source) || ($source === $kas_flat[$source] && $source !== 'Region')) {
+        $kas_bad[] = "{$where}: en_US «{$source}» is Norwegian";
+    }
+}
+// The plurals' second form, under both locales.
+foreach ($kas_plural as $en => $nb) {
+    switch_to_locale('nb_NO');
+    $many = _n($en, 'x', 2, $kas_domain);
+    restore_current_locale();
+    if ($many !== $nb[1]) {
+        $kas_bad[] = "_n( {$en}, 2 ): nb_NO «{$many}», before «{$nb[1]}»";
+    }
+}
+kas_check('under nb_NO all ' . (count($kas_nb) + count($kas_plural)) . ' strings come out as before, under en_US in English', array() === $kas_bad, "\n       " . implode("\n       ", $kas_bad));
 
 // Storefront budget, measured by kaupang-assets' signed guest probe when it is there.
 if (class_exists('WP_CLI') && is_array(WP_CLI::get_runner()->find_command_to_run(array('kaupang-assets', 'audit')))) {

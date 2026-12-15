@@ -90,7 +90,7 @@ $product_count = function_exists('kaupang_attribute_suite_origin_product_count')
                 <?php
                 printf(
                     /* translators: %d: number of chocolates/products using this origin */
-                    esc_html(_n('Brukes i %d sjokolade', 'Brukes i %d sjokolader', $product_count, 'kaupang-attribute-suite')),
+                    esc_html(_n('Used in %d chocolate', 'Used in %d chocolates', $product_count, 'kaupang-attribute-suite')),
                     (int) $product_count
                 );
                 ?>
