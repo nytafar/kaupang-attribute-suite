@@ -3,7 +3,7 @@ Contributors: lassejellum
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.0
+Stable tag: 2.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,18 @@ Kaupang Attribute Suite transforms standard attribute taxonomy pages into rich c
 4. Edit an attribute term to access its rich content page
 
 == Changelog ==
+
+= 2.6.0 – 2026-12-18 =
+
+**Changed**
+* English source strings, the Norwegian from the `nb_NO` catalogue in `languages/` (kaupang-docs#50): the origin pages, modal and cards, the taste axes and fermentation types, the product page's «Lær mer», the admin's archived-variations toggle, certification icon picker, origin meta boxes and the origin starter pattern. The altitude suffix «moh» is a translation of «m a.s.l.»; the legacy variation-meta script (opt-in) gets its labels from PHP. Under `nb_NO` everything reads as before; `tools/check.php` holds every string to the before-list.
+
+**Fixed**
+* `tools/check-origin-schema.php` reads the product's node when a theme turns a variable product into a `ProductGroup` (myrvann's JSON-LD module, priority 30); the three variable-product cases failed on that, not on WooCommerce 11.3. The schema module was right and is unchanged (#8).
+
+**Changed**
+* Requires WooCommerce 9.2 (was 6.0): the GS1 `/01/<GTIN>` links call `wc_get_product_id_by_global_unique_id()`, new in 9.2, unguarded, so an older WooCommerce fatals on such a URL. Tested up to WooCommerce 11.3.
+* `tools/load-budget.php` budgets the new `origin` page type of `wp kaupang-assets audit` (kaupang-assets#1).
 
 = 2.5.0 – 2026-12-04 =
 
