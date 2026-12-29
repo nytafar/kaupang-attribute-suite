@@ -8,7 +8,7 @@
  * Author URI:  https://jellum.net
  * Text Domain: kaupang-attribute-suite
  * Domain Path: /languages
- * Requires PHP: 7.4
+ * Requires PHP: 8.5
  * Requires at least: 6.5
  * Requires Plugins: woocommerce
  * WC requires at least: 9.2

@@ -170,10 +170,10 @@ function kaupang_attribute_suite_variation_status_counts($product_id) {
 class Kaupang_Attribute_Suite_Archived_Variations {
 
     /** POST flag the admin toggle adds to `woocommerce_load_variations`. */
-    const SHOW_PARAM = 'kaupang_attribute_suite_show_archived';
+    const string SHOW_PARAM = 'kaupang_attribute_suite_show_archived';
 
     /** Response header carrying "published,archived" counts back to the panel. */
-    const COUNT_HEADER = 'X-Kaupang-Variation-Counts';
+    const string COUNT_HEADER = 'X-Kaupang-Variation-Counts';
 
     /**
      * Archived count for the product being edited, captured from the count filter for the toolbar toggle.

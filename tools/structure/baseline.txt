@@ -1,5 +1,3 @@
-const-type	includes/archived-variations.php:173	Kaupang_Attribute_Suite_Archived_Variations::SHOW_PARAM has no type
-const-type	includes/archived-variations.php:176	Kaupang_Attribute_Suite_Archived_Variations::COUNT_HEADER has no type
 long	includes/core.php:1	over 600 lines
 sql	includes/archived-variations.php:126	includes/archived-variations.php uses $wpdb
 sql	includes/archived-variations.php:134	includes/archived-variations.php uses $wpdb
