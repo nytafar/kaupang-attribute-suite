@@ -15,145 +15,131 @@ msgstr ""
 "X-Domain: kaupang-attribute-suite\n"
 "X-Loco-Version: 2.7.2; wp-42\n"
 
-#: includes/core.php:300
+#: includes/Registration.php:40
 msgid "Add New"
 msgstr "Legg til ny"
 
-#: includes/core.php:301
+#: includes/Registration.php:41
 msgid "Add New Attribute Page"
 msgstr "Legg til ny attributtside"
 
-#: includes/core.php:299
+#: includes/Registration.php:39
 msgctxt "Add New on Toolbar"
 msgid "Attribute Page"
 msgstr "Attributtside"
 
-#: includes/admin-hooks.php:166
+#: includes/Admin/PageBoxes.php:20
 msgid "Attribute Properties"
 msgstr "Attributtegenskaper"
 
-#: includes/admin-hooks.php:92
+#: includes/Admin/PageList.php:16
 msgid "Attribute Term"
 msgstr "Attributtbegrep"
 
-#: includes/admin-hooks.php:91
+#: includes/Admin/PageList.php:15
 msgid "Attribute Type"
 msgstr "Attributttype"
 
-#: includes/admin-hooks.php:53
+#: includes/Admin/TermScreens.php:101
 msgid "Create Rich Content Page"
 msgstr "Lag en side med rikt innhold"
 
-#: includes/core.php:303
+#: includes/Registration.php:43
 msgid "Edit Attribute Page"
 msgstr "Rediger attributtside"
 
-#: includes/admin-hooks.php:35
+#: includes/Admin/TermScreens.php:101
 msgid "Edit Rich Content"
 msgstr "Rediger rikt innhold"
 
-#: includes/admin-hooks.php:38
+#: includes/Admin/TermScreens.php:103
 msgid "Edit the rich content page for this attribute term using the block editor."
 msgstr "Rediger siden med rikt innhold for denne attributtermen ved hjelp av blokkredigereren."
 
-#: includes/variation-improvements.php:163
-#: includes/variation-improvements.php:245
-#: includes/variation-improvements.php:252
-#: includes/variation-improvements.php:267
-#: templates/parts/variation-description.php:36
+#: includes/Variations/Data.php:58
 msgid "Learn more"
 msgstr "Lær mer"
 
-#: includes/core.php:302
+#: includes/Registration.php:42
 msgid "New Attribute Page"
 msgstr "Ny attributtside"
 
-#: includes/core.php:309
+#: includes/Registration.php:49
 msgid "No attribute pages found in Trash."
 msgstr "Ingen attributtsider funnet i papirkurven."
 
-#: includes/core.php:308
+#: includes/Registration.php:48
 msgid "No attribute pages found."
 msgstr "Ingen attributtsider funnet."
 
-#: includes/admin-hooks.php:56
+#: includes/Admin/TermScreens.php:104
 msgid "No rich content page exists for this attribute term. Click to create one."
 msgstr "Det finnes ingen innholdsrik side for dette attributtermen. Klikk for å opprette en."
 
-#: includes/core.php:310
+#: includes/Registration.php:50
 msgctxt "Overrides the \"Featured Image\" phrase"
 msgid "Attribute Image"
 msgstr "Attributtbilde"
 
-#: includes/core.php:312
+#: includes/Registration.php:52
 msgctxt "Overrides the \"Remove featured image\" phrase"
 msgid "Remove attribute image"
 msgstr "Fjern attributtbilde"
 
-#: includes/core.php:311
+#: includes/Registration.php:51
 msgctxt "Overrides the \"Set featured image\" phrase"
 msgid "Set attribute image"
 msgstr "Angi attributtbilde"
 
-#: includes/core.php:313
+#: includes/Registration.php:53
 msgctxt "Overrides the \"Use as featured image\" phrase"
 msgid "Use as attribute image"
 msgstr "Bruk som attributtbilde"
 
-#: includes/core.php:307
+#: includes/Registration.php:47
 msgid "Parent Attribute Pages:"
 msgstr "Overordnede attributtsider:"
 
-#: includes/core.php:296
+#: includes/Registration.php:36
 msgctxt "Post type general name"
 msgid "Attribute Pages"
 msgstr "Attributtsider"
 
-#: includes/core.php:297
+#: includes/Registration.php:37
 msgctxt "Post type singular name"
 msgid "Attribute Page"
 msgstr "Attributtside"
 
-#: includes/admin-hooks.php:93
-#: includes/admin-hooks.php:190
-#: includes/variation-improvements.php:75
-#: templates/parts/origin-modal.php:125
+#: includes/Admin/PageList.php:17
+#: includes/Origins/Field.php:58
+#: templates/parts/origin-sheet.php:29
 msgid "Region"
 msgstr "Region"
 
-#: includes/core.php:347
-msgid "Region information for the attribute"
-msgstr "Regioninformasjon for attributtet"
-
-#: includes/admin-hooks.php:31
-#: includes/admin-hooks.php:49
-#: includes/admin-hooks.php:266
+#: includes/Admin/TermScreens.php:65
+#: includes/Admin/TermScreens.php:99
 msgid "Rich Content"
 msgstr "Rikt innhold"
 
-#: includes/core.php:306
+#: includes/Registration.php:46
 msgid "Search Attribute Pages"
 msgstr "Søk etter attributtsider"
 
-#: includes/core.php:356
-msgid "Taste profile for the attribute"
-msgstr "Smaksprofil for attributtet"
-
-#: includes/admin-hooks.php:194
+#: includes/Origins/Field.php:75
 msgid "The region for this attribute (e.g., geographical location)"
 msgstr "Regionen for dette attributtet (f.eks. geografisk plassering)"
 
-#: includes/admin-hooks.php:203
+#: includes/Origins/Field.php:76
 msgid "The taste profile for this attribute"
 msgstr "Smaksprofilen for denne egenskapen"
 
-#: includes/core.php:304
+#: includes/Registration.php:44
 msgid "View Attribute Page"
 msgstr "Vis attributtside"
 
 #. Plugin Name of the plugin
 #: kaupang-attribute-suite.php
-#: includes/core.php:1138
+#: includes/Registration.php:162
 msgid "Kaupang Attribute Suite"
 msgstr ""
 
@@ -177,564 +163,497 @@ msgstr ""
 msgid "https://jellum.net"
 msgstr ""
 
-#: includes/admin-hooks.php:95
+#: includes/Admin/PageList.php:19
 msgid "Producer"
 msgstr ""
 
-#: includes/admin-hooks.php:295
+#: includes/Admin/TermScreens.php:81
 msgid "Edit"
 msgstr ""
 
-#: includes/admin-hooks.php:299
+#: includes/Admin/TermScreens.php:79
 msgid "No rich content page exists. Click to create one."
 msgstr ""
 
-#: includes/admin-hooks.php:300
+#: includes/Admin/TermScreens.php:81
 msgid "Create"
 msgstr ""
 
-#: includes/admin-hooks.php:372
+#: includes/Admin/TermScreens.php:89
 msgid "Description"
 msgstr ""
 
-#: includes/core.php:298
+#: includes/Registration.php:38
 msgctxt "Admin Menu text"
 msgid "Attribute Suite"
 msgstr ""
 
-#: includes/core.php:305
+#: includes/Registration.php:45
 msgid "All Pages"
 msgstr ""
 
-#: includes/origin/origin-admin.php:98
+#: includes/Origins/Field.php:60
 msgid "Variety"
 msgstr ""
 
-#: includes/origin/origin-admin.php:103
+#: includes/Origins/Field.php:77
 msgid "Cacao variety, e.g. Chuncho, Criollo, Trinitario."
 msgstr ""
 
-#: includes/origin/origin-admin.php:122
+#: includes/Origins/Field.php:61
 msgid "Producer type"
 msgstr ""
 
-#: includes/origin/origin-admin.php:126
-#: includes/origin/origin-admin.php:167
+#: includes/Admin/PageBoxes.php:143
 msgid "— Select —"
 msgstr ""
 
-#: includes/origin/origin-admin.php:137
+#: includes/Origins/Field.php:62
 msgid "Producer count"
 msgstr ""
 
-#: includes/origin/origin-admin.php:142
+#: includes/Origins/Field.php:78
 msgid "Leave blank if not applicable — the line is hidden when missing."
 msgstr ""
 
-#: includes/origin/origin-admin.php:163
+#: includes/Origins/Field.php:63
 msgid "Fermentation type"
 msgstr ""
 
-#: includes/origin/origin-admin.php:178
+#: includes/Origins/Field.php:64
 msgid "Fermentation days"
 msgstr ""
 
-#: includes/origin/origin-admin.php:187
+#: includes/Origins/Field.php:65
 msgid "Fermentation method"
 msgstr ""
 
-#: includes/origin/origin-admin.php:192
+#: includes/Origins/Field.php:79
 msgid "Short free-text description (e.g., \"3-tier cascade wooden boxes\")."
 msgstr ""
 
-#: includes/origin/origin-admin.php:197
+#: includes/Origins/Field.php:66
 msgid "Drying method"
 msgstr ""
 
-#: includes/origin/origin-admin.php:202
+#: includes/Origins/Field.php:80
 msgid "Short free-text description (e.g., \"Sun-dried on raised beds\")."
 msgstr ""
 
-#: includes/origin/origin-admin.php:266
+#: includes/Admin/PageBoxes.php:81
 msgid "Altitude min"
 msgstr ""
 
-#: includes/origin/origin-admin.php:271
+#: includes/Admin/PageBoxes.php:82
 msgid "Altitude max"
 msgstr ""
 
-#: includes/origin/origin-admin.php:276
+#: includes/Admin/PageBoxes.php:83
 msgid "Unit"
 msgstr ""
 
-#: includes/origin/origin-admin.php:282
-msgid "Stored for future use — not yet rendered on the frontend."
-msgstr ""
-
-#: includes/origin/origin-admin.php:294
+#: includes/Origins/Field.php:67
 msgid "Archive ID"
 msgstr ""
 
-#: includes/core.php:705
-#: includes/origin/origin-admin.php:298
+#: includes/Origins/Field.php:81
 msgid "External archive identifier (e.g., Silva GT-047)."
 msgstr ""
 
-#: includes/core.php:556
+#: includes/Origins/Field.php:108
 msgid "Single estate"
-msgstr ""
+msgstr "Én gård"
 
-#: includes/core.php:557
+#: includes/Origins/Field.php:109
 msgid "Family farm"
-msgstr ""
+msgstr "Familiegård"
 
-#: includes/core.php:558
+#: includes/Origins/Field.php:110
 msgid "Cooperative"
-msgstr ""
+msgstr "Kooperativ"
 
-#: includes/core.php:559
+#: includes/Origins/Field.php:111
 msgid "Social enterprise"
-msgstr ""
+msgstr "Sosial virksomhet"
 
-#: includes/core.php:560
+#: includes/Origins/Field.php:112
 msgid "Smallholders"
-msgstr ""
+msgstr "Småbønder"
 
-#: includes/core.php:610
-msgid "Cacao variety (e.g., Chuncho, Criollo)."
-msgstr ""
-
-#: includes/core.php:619
-msgid "Producer organization type."
-msgstr ""
-
-#: includes/core.php:627
-msgid "Number of producers (nullable)."
-msgstr ""
-
-#: includes/core.php:636
-msgid "Fermentation organization type."
-msgstr ""
-
-#: includes/core.php:644
-msgid "Fermentation duration in days (nullable)."
-msgstr ""
-
-#: includes/core.php:652
-msgid "Free-text fermentation method description."
-msgstr ""
-
-#: includes/core.php:660
-msgid "Free-text drying method description."
-msgstr ""
-
-#: includes/core.php:669
-msgid "8-axis taste profile, values 0–10 per axis."
-msgstr ""
-
-#: includes/core.php:687
-msgid "Altitude range {min, max, unit}."
-msgstr ""
-
-#: includes/core.php:842
+#: includes/Registration.php:82
 msgctxt "Taxonomy general name"
 msgid "Countries"
 msgstr ""
 
-#: includes/core.php:843
+#: includes/Registration.php:83
 msgctxt "Taxonomy singular name"
 msgid "Country"
 msgstr ""
 
-#: includes/core.php:844
+#: includes/Registration.php:84
 msgid "Countries"
 msgstr ""
 
-#: includes/core.php:845
+#: includes/Registration.php:85
 msgid "All countries"
 msgstr ""
 
-#: includes/core.php:846
+#: includes/Registration.php:86
 msgid "Edit country"
 msgstr ""
 
-#: includes/core.php:847
+#: includes/Registration.php:87
 msgid "View country"
 msgstr ""
 
-#: includes/core.php:848
+#: includes/Registration.php:88
 msgid "Update country"
 msgstr ""
 
-#: includes/core.php:849
+#: includes/Registration.php:89
 msgid "Add new country"
 msgstr ""
 
-#: includes/core.php:850
+#: includes/Registration.php:90
 msgid "New country name"
 msgstr ""
 
-#: includes/core.php:851
+#: includes/Registration.php:91
 msgid "Search countries"
 msgstr ""
 
-#: includes/core.php:852
+#: includes/Registration.php:92
 msgid "No countries found."
 msgstr ""
 
-#: includes/core.php:869
+#: includes/Registration.php:109
 msgctxt "Taxonomy general name"
 msgid "Certifications"
 msgstr ""
 
-#: includes/core.php:870
+#: includes/Registration.php:110
 msgctxt "Taxonomy singular name"
 msgid "Certification"
 msgstr ""
 
-#: includes/core.php:871
+#: includes/Registration.php:111
 msgid "Certifications"
 msgstr ""
 
-#: includes/core.php:872
+#: includes/Registration.php:112
 msgid "All certifications"
 msgstr ""
 
-#: includes/core.php:873
+#: includes/Registration.php:113
 msgid "Edit certification"
 msgstr ""
 
-#: includes/core.php:874
+#: includes/Registration.php:114
 msgid "View certification"
 msgstr ""
 
-#: includes/core.php:875
+#: includes/Registration.php:115
 msgid "Update certification"
 msgstr ""
 
-#: includes/core.php:876
+#: includes/Registration.php:116
 msgid "Add new certification"
 msgstr ""
 
-#: includes/core.php:877
+#: includes/Registration.php:117
 msgid "New certification name"
 msgstr ""
 
-#: includes/core.php:878
+#: includes/Registration.php:118
 msgid "Search certifications"
 msgstr ""
 
-#: includes/core.php:879
+#: includes/Registration.php:119
 msgid "No certifications found."
 msgstr ""
 
-#: includes/core.php:896
-msgid "Attachment ID of the certification icon SVG."
-msgstr ""
-
-#: includes/core.php:904
-msgid "Full/official certification name."
-msgstr ""
-
-#: includes/core.php:912
-msgid "External URL (certification body or programme page)."
-msgstr ""
-
-#: includes/core.php:1083
-msgid "Slugs this origin had before (order lines keep the old one)."
-msgstr ""
-
 #. translators: month + year in a sold period, PHP date format
-#: includes/origin/origin-status.php:165
+#: includes/Origins/Status.php:41
 msgctxt "sold period month"
 msgid "M Y"
 msgstr ""
 
-#: includes/admin-hooks.php:94
-#: includes/admin-hooks.php:199
-#: includes/variation-improvements.php:76
+#: includes/Admin/PageList.php:18
+#: includes/Origins/Field.php:59
 msgid "Taste"
 msgstr "Smak"
 
-#: includes/archived-variations.php:414
+#: includes/Admin/VariationsPanel.php:62
 msgid "Enabled"
 msgstr "Aktivert"
 
-#: includes/archived-variations.php:415
+#: includes/Admin/VariationsPanel.php:63
 msgid "Archived"
 msgstr "Arkivert"
 
 #. translators: %d: number of archived (disabled) variations
-#: includes/archived-variations.php:429
-#: includes/archived-variations.php:535
+#: includes/Admin/VariationsPanel.php:116
 #, php-format
 msgid "Hide archived (%d)"
 msgstr "Skjul arkiverte (%d)"
 
 #. translators: %d: number of archived (disabled) variations
-#: includes/archived-variations.php:431
-#: includes/archived-variations.php:533
+#: includes/Admin/VariationsPanel.php:47
+#: includes/Admin/VariationsPanel.php:114
 #, php-format
 msgid "Show archived (%d)"
 msgstr "Vis arkiverte (%d)"
 
-#: includes/core.php:536
+#: includes/Origins/Field.php:130
 msgid "Acidity"
 msgstr "Syre"
 
-#: includes/core.php:537
+#: includes/Origins/Field.php:131
 msgid "Sweetness"
 msgstr "Sødme"
 
-#: includes/core.php:538
+#: includes/Origins/Field.php:132
 msgid "Bitterness"
 msgstr "Bitter"
 
-#: includes/core.php:539
+#: includes/Origins/Field.php:133
 msgid "Body"
 msgstr "Kropp"
 
-#: includes/core.php:540
+#: includes/Origins/Field.php:134
 msgid "Fruit"
 msgstr "Frukt"
 
-#: includes/core.php:541
+#: includes/Origins/Field.php:135
 msgid "Floral"
 msgstr "Blomst"
 
-#: includes/core.php:542
+#: includes/Origins/Field.php:136
 msgid "Earth"
 msgstr "Jord"
 
-#: includes/core.php:543
+#: includes/Origins/Field.php:137
 msgid "Spice"
 msgstr "Krydder"
 
-#: includes/core.php:573
+#: includes/Origins/Field.php:115
 msgid "Centralised"
 msgstr "Sentralisert"
 
-#: includes/core.php:574
+#: includes/Origins/Field.php:116
 msgid "Decentralised"
 msgstr "Desentralisert"
 
-#: includes/core.php:575
+#: includes/Origins/Field.php:117
 msgid "Mixed"
 msgstr "Blandet"
 
-#: includes/core.php:1141
+#: includes/Registration.php:165
 msgid "Origin — 3-column start"
 msgstr "Opprinnelse — 3-kolonne-start"
 
-#: includes/core.php:1142
+#: includes/Registration.php:166
 msgid "Starter template for an origin page: producers, place, craft. Edit freely."
 msgstr "Startmal for opprinnelsesside: produsenter, sted, håndverk. Rediger fritt."
 
 #. translators: %d: number of producers
-#: includes/frontend-hooks.php:171
-#: templates/single-attribute_page.php:128
+#: includes/Origins/Origin.php:68
 #, php-format
 msgid "%d producer"
 msgid_plural "%d producers"
 msgstr[0] "%d produsent"
 msgstr[1] "%d produsenter"
 
-#: includes/origin/origin-admin-certifications.php:42
+#: includes/Admin/Certifications.php:31
 msgid "Choose certification icon"
 msgstr "Velg sertifiserings-ikon"
 
-#: includes/origin/origin-admin-certifications.php:43
+#: includes/Admin/Certifications.php:32
 msgid "Use this icon"
 msgstr "Bruk dette ikonet"
 
-#: includes/origin/origin-admin-certifications.php:44
-#: includes/origin/origin-admin-certifications.php:62
-#: includes/origin/origin-admin-certifications.php:100
+#: includes/Admin/Certifications.php:33
+#: includes/Admin/Certifications.php:51
 msgid "Choose icon"
 msgstr "Velg ikon"
 
-#: includes/origin/origin-admin-certifications.php:45
-#: includes/origin/origin-admin-certifications.php:99
+#: includes/Admin/Certifications.php:34
+#: includes/Admin/Certifications.php:51
 msgid "Change icon"
 msgstr "Bytt ikon"
 
-#: includes/origin/origin-admin-certifications.php:46
-#: includes/origin/origin-admin-certifications.php:65
-#: includes/origin/origin-admin-certifications.php:103
+#: includes/Admin/Certifications.php:35
+#: includes/Admin/Certifications.php:53
 msgid "Remove icon"
 msgstr "Fjern ikon"
 
-#: includes/origin/origin-admin-certifications.php:58
-#: includes/origin/origin-admin-certifications.php:86
+#: includes/Admin/Certifications.php:20
+#: includes/Admin/Certifications.php:23
 msgid "Icon"
 msgstr "Ikon"
 
-#: includes/origin/origin-admin-certifications.php:68
-#: includes/origin/origin-admin-certifications.php:106
+#: includes/Admin/Certifications.php:54
 msgid "SVG recommended. The icon shows in the modal, on the CPT page and on archive cards — not on product cards."
 msgstr "SVG anbefales. Ikonet vises på modal, CPT-side og arkivkort — ikke på produktkort."
 
-#: includes/origin/origin-admin.php:20
+#: includes/Admin/PageBoxes.php:21
 msgid "Origin: Cultivation"
 msgstr "Opprinnelse: Cultivation"
 
-#: includes/origin/origin-admin.php:29
+#: includes/Admin/PageBoxes.php:22
 msgid "Origin: People & Producers"
 msgstr "Opprinnelse: People & Producers"
 
-#: includes/origin/origin-admin.php:38
+#: includes/Admin/PageBoxes.php:23
 msgid "Origin: Post-harvest"
 msgstr "Opprinnelse: Post-harvest"
 
-#: includes/origin/origin-admin.php:47
+#: includes/Admin/PageBoxes.php:28
 msgid "Origin: Flavour"
 msgstr "Opprinnelse: Flavour"
 
-#: includes/origin/origin-admin.php:56
-msgid "Origin: Future"
-msgstr "Opprinnelse: Fremtidig"
-
-#: includes/origin/origin-admin.php:65
+#: includes/Admin/PageBoxes.php:30
 msgid "Origin: References"
 msgstr "Opprinnelse: Referanser"
 
-#: includes/origin/origin-admin.php:240
+#: includes/Admin/PageBoxes.php:67
 msgid "0–10, blank = not rated"
 msgstr "0–10, blank = ikke vurdert"
 
-#: includes/origin/origin-admin.php:247
+#: includes/Admin/PageBoxes.php:70
 msgid "Free-text notes are edited in the \"Taste\" field in the main box above."
 msgstr "Frihåndsnotater redigeres i feltet \"Smak\" i hovedboksen ovenfor."
 
 #. translators: %s: lowest price
-#: includes/origin/origin-frontend.php:406
+#: includes/Origins/Assortment.php:84
 #, php-format
 msgid "from %s"
 msgstr "fra %s"
 
-#: includes/origin/origin-frontend.php:455
-#: templates/parts/origin-modal.php:193
+#: includes/Plugin.php:189
+#: templates/parts/origin-modal.php:45
 msgid "Origins"
 msgstr "Opprinnelser"
 
 #. translators: after an altitude in metres: metres above sea level
-#: includes/origin/origin-render.php:72
+#: includes/Origins/Origin.php:106
 msgid "m a.s.l."
 msgstr "moh"
 
 #. translators: %d: fermentation days
-#: includes/origin/origin-render.php:237
+#: includes/Origins/Origin.php:115
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] "%d dag"
 msgstr[1] "%d dager"
 
-#: includes/origin/pattern-origin-starter.php:13
+#: includes/pattern-origin-starter.php:15
 msgid "The producers"
 msgstr "Produsentene"
 
-#: includes/origin/pattern-origin-starter.php:14
+#: includes/pattern-origin-starter.php:16
 msgid "The place"
 msgstr "Stedet"
 
-#: includes/origin/pattern-origin-starter.php:15
+#: includes/pattern-origin-starter.php:17
 msgid "The craft"
 msgstr "Håndverket"
 
-#: includes/origin/pattern-origin-starter.php:17
+#: includes/pattern-origin-starter.php:19
 msgid "Who grows the cacao? The cooperative, the family, the social enterprise. Write about the people behind the beans."
 msgstr "Hvem dyrker kakaoen? Kooperativet, familien, den sosiale virksomheten. Skriv om menneskene bak bønnene."
 
-#: includes/origin/pattern-origin-starter.php:18
+#: includes/pattern-origin-starter.php:20
 msgid "Where is the origin? Climate, soil, landscape, altitude. The place the flavour comes from."
 msgstr "Hvor ligger opprinnelsen? Klima, jordsmonn, landskap, høyde. Det stedet smaken kommer fra."
 
-#: includes/origin/pattern-origin-starter.php:19
+#: includes/pattern-origin-starter.php:21
 msgid "How are the beans processed? Fermentation, drying, local tradition. What makes this very origin distinct."
 msgstr "Hvordan behandles bønnene? Fermentering, tørking, lokal tradisjon. Det som gjør akkurat denne opprinnelsen distinkt."
 
-#: templates/archive-attribute_page.php:37
+#: templates/archive-attribute_page.php:42
 msgid "In the range"
 msgstr "I sortimentet"
 
-#: templates/archive-attribute_page.php:55
+#: templates/archive-attribute_page.php:58
 msgid "Earlier"
 msgstr "Tidligere"
 
-#: templates/archive-attribute_page.php:83
+#: templates/archive-attribute_page.php:86
 msgid "No origins published yet."
 msgstr "Ingen opprinnelser publisert enda."
 
 #. translators: %d: number of chocolates/products using this origin
-#: templates/parts/origin-card-plain.php:34
-#: templates/parts/origin-card.php:93
-#: templates/parts/origin-products.php:46
+#: templates/parts/origin-card-plain.php:32
+#: templates/parts/origin-card.php:85
+#: templates/parts/origin-products.php:50
 #, php-format
 msgid "Used in %d chocolate"
 msgid_plural "Used in %d chocolates"
 msgstr[0] "Brukes i %d sjokolade"
 msgstr[1] "Brukes i %d sjokolader"
 
-#: templates/parts/origin-modal.php:79
-#: templates/parts/origin-modal.php:84
+#: templates/parts/origin-modal.php:38
+#: templates/parts/origin-modal.php:40
 msgid "Close"
 msgstr "Lukk"
 
 #. translators: origin modal, field label
-#: templates/parts/origin-modal.php:130
+#: templates/parts/origin-sheet.php:31
 msgctxt "origin field label"
 msgid "Variety"
 msgstr "Varietet"
 
-#: templates/parts/origin-modal.php:135
+#: includes/Admin/PageBoxes.php:29
+#: templates/parts/origin-sheet.php:32
 msgid "Altitude"
 msgstr "Høyde"
 
-#: templates/parts/origin-modal.php:140
+#: templates/parts/origin-sheet.php:33
 msgid "Producers"
 msgstr "Produsenter"
 
-#: templates/parts/origin-modal.php:148
-#: templates/single-attribute_page.php:152
+#: templates/parts/origin-sheet.php:37
+#: templates/single-attribute_page.php:137
 msgid "Fermentation"
 msgstr "Fermentering"
 
-#: templates/parts/origin-modal.php:156
-#: templates/single-attribute_page.php:158
+#: templates/parts/origin-sheet.php:41
+#: templates/single-attribute_page.php:138
 msgid "Drying"
 msgstr "Tørking"
 
-#: templates/parts/origin-modal.php:163
+#: templates/parts/origin-sheet.php:90
 msgid "Taste profile"
 msgstr "Smaksprofil"
 
-#: templates/parts/origin-modal.php:181
+#: templates/parts/origin-sheet.php:99
 msgid "See the full page →"
 msgstr "Se hele siden →"
 
 #. translators: %s: period the origin was sold, e.g. "jul 2025 – feb 2026"
-#: templates/parts/origin-products.php:28
+#: templates/parts/origin-products.php:32
 #, php-format
 msgid "Not in the range now · sold %s"
 msgstr "Ikke i sortimentet nå · solgt %s"
 
-#: templates/parts/origin-products.php:29
+#: templates/parts/origin-products.php:33
 msgid "Not in the range now"
 msgstr "Ikke i sortimentet nå"
 
-#: templates/single-attribute_page.php:114
+#: templates/single-attribute_page.php:112
 msgid "Producers and cultivation"
 msgstr "Produsenter og dyrking"
 
-#: templates/single-attribute_page.php:137
+#: templates/single-attribute_page.php:127
 msgid "Variety:"
 msgstr "Varietet:"
 
-#: templates/single-attribute_page.php:166
+#: templates/single-attribute_page.php:144
 msgid "After harvest"
 msgstr "Etter innhøsting"
 
-#: templates/single-attribute_page.php:187
+#: templates/single-attribute_page.php:175
 msgid "Tasting notes"
 msgstr "Smaksnotater"

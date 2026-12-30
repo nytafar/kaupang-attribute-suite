@@ -2,8 +2,7 @@
  * Kaupang Attribute Suite - Inline Variation Description
  * 
  * Injects and updates an inline description row in the variations table.
- * This script works with the inline-variation-description.php class
- * to provide a CLS-free variation description experience.
+ * WooCommerce's own place for the description is left out of its template (templates/variation-no-description.php).
  *
  * @package Kaupang\AttributeSuite
  * @since 1.2.0
@@ -13,8 +12,7 @@
 
     var config = window.wcRasInlineDesc || {
         animationDuration: 200,
-        targetAttribute: '',
-        autoDetect: true
+        targetAttribute: ''
     };
 
     var duration = config.animationDuration;
@@ -284,7 +282,6 @@
     function updateDescription(row, container, variation) {
         var description = variation.variation_description || '';
         if (!description) {
-            lastDescription = '';
             hideDescription(row, container);
             return;
         }
@@ -320,6 +317,7 @@
      * Hide the description row
      */
     function hideDescription(row, container) {
+        lastDescription = ''; // choosing the same variation again shows it again
         if (row.style.display !== 'none') {
             slideUp(row, duration, function() {
                 container.innerHTML = '';

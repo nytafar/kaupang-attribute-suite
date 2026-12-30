@@ -6,6 +6,6 @@
 return [
     'ns'             => 'Kaupang\\AttributeSuite\\',
     'scope'          => ['includes', 'templates', 'kaupang-attribute-suite.php'],
-    'sql_homes'      => [],
+    'sql_homes'      => ['includes/Store/'],
     'error_log_home' => [],
 ];

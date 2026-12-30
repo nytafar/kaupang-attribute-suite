@@ -223,14 +223,6 @@
     overflow-wrap: anywhere;
 }
 
-/* A cell with nothing visible in it disappears, even when the JS group
-   toggle has not run (server render, older hydration); so does the whole
-   list when no cell is left. */
-.wc-ras-origin-modal__fact:not(:has([data-field]:not([hidden]))),
-.wc-ras-origin-modal__facts:not(:has(.wc-ras-origin-modal__fact:not([hidden]) [data-field]:not([hidden]))) {
-    display: none;
-}
-
 .wc-ras-origin-modal__fact--wide {
     grid-column: 1 / -1;
 }

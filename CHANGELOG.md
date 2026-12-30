@@ -8,7 +8,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- Requires PHP 8.5. Every class constant has its type.
+- Requires PHP 8.5. The inside is namespaced classes that load with their hooks; the functions themes and other plugins call
+  are in `includes/functions.php` and work as before.
+- An origin's card is drawn on the server only, once per origin, and the script moves the chosen one into the sheet. The
+  variations no longer carry every origin's facts: `wc_ras_origin` in WooCommerce's variation data is now `slug` and `name`.
+  A theme that overrides `parts/origin-modal.php` must take the new one, or override `parts/origin-sheet.php`.
+- The facts about an origin are one list (`Origins\Field`) that registration, the edit screen and the page share.
+- The producer types have Norwegian names. The box for altitude is called that, and no longer says it isn't shown.
+
+### Fixed
+- An origin page that is a draft or private no longer lends its texts, or a dead link, to product pages, structured data and
+  kaupang-trace's batch pages; neither does an image that happens to have the origin's slug.
+- A renamed or trashed origin page is gone from the shop at once, not after an hour.
+- Quick Edit on an attribute term saved the shortened text from the list, or the words "no description", as the description,
+  and could lose either change since two saves ran at once. It is now one save, of the text as it is stored.
+- Choosing a variation, clearing the choice and choosing the same again shows its description again.
+- In the origin sheet, producers and fermentation show under the same conditions however it is opened, and an origin's link
+  to its page always shows. Choosing an origin that isn't sold in the chosen size shows that origin.
+- The index uses a theme's own `parts/origin-card.php`.
+
+### Removed
+- Mix and Match: no site runs it. Filters `enable_mnm_description_support` and `combine_all_term_descriptions`.
+- The pages that should have been made for every new attribute term and never were, the region and taste lines under the
+  price (filter `enable_variation_meta_display`), and the functions behind them.
 
 ## [2.6.0] - 2026-12-18
 

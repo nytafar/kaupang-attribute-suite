@@ -1,28 +1,13 @@
 /**
- * Kaupang Attribute Suite — origin modal.
+ * Kaupang Attribute Suite — the sheet about an origin.
  *
- * Model:
- *   One native <dialog>, one hydratable card. The card's content always
- *   mirrors the current pa_opprinnelse selection. The origin strip along
- *   the bottom (one tile per origin with a rich page, built here from the
- *   preloaded variations), arrow keys and swipe all commit a new selection
- *   through the same code path an attribute click uses — there is no
- *   local modal state; the strip's selected tile is the position indicator.
+ * One native <dialog> with one card. The server has drawn what each origin says, in a <template data-origin-card> of its
+ * own; show() puts the chosen one in the card. With a variations form the card follows the form's choice: the strip, the
+ * arrow keys and a swipe all make a choice in the form, as a click on an attribute does, and the form's event brings the
+ * card. Without one (a package's links) they show the origin directly.
  *
- * Loading: an ES module, imported on the first CTA click by origin-modal-opener.js (the only script that loads with
- * the page), which calls toggle(form, lastEvent). The first call sets the form up and replays the last variation
- * event the opener saw, so the card matches the current selection.
- *
- * Pipeline:
- *   CTA click → open dialog (mobile showModal / desktop show, capped to
- *     the gallery's main image box).
- *   found_variation/show_variation → hydrateCard(origin) → updateStrip.
- *   strip tile/arrow/swipe → selectOrigin(slug) → WC fires
- *     found_variation → hydrateCard runs again.
- *
- * jQuery is used only as a bridge for WC variation events and for the
- * canonical .val().trigger('change') commit. All other DOM work is
- * vanilla.
+ * An ES module, imported the first time somebody opens the sheet (origin-modal-opener.js). jQuery only for WooCommerce's
+ * variation events and for telling its form that a choice changed.
  *
  * @package Kaupang\AttributeSuite
  */
@@ -30,90 +15,58 @@
     var SWIPE_THRESHOLD = 50;
 
     var contexts = new WeakMap();
+    var listCtx = null;
 
     /**
-     * Open or close the dialog for a form, setting the form up on first use.
+     * Open or close the sheet for a variations form, on the origin the form has now.
      *
      * @param {HTMLFormElement} form
-     * @param {{type:string, variation:Object|null}} [last] Last variation event on the form, from the opener.
      */
-    export function toggle(form, last) {
+    export function toggle(form) {
         var ctx = contexts.get(form);
         if (!ctx) {
-            ctx = setupForm(form);
+            ctx = setup(form);
             if (!ctx) {
                 return;
             }
             contexts.set(form, ctx);
-            if (last && (last.type === 'found_variation' || last.type === 'show_variation')) {
-                if (last.variation && last.variation.wc_ras_origin) {
-                    hydrateCard(ctx, last.variation.wc_ras_origin);
-                }
-            } else if (last) {
-                hideAllGroups(ctx.card);
-            }
         }
         if (ctx.dialog.open) {
             ctx.dialog.close();
-        } else {
+            return;
+        }
+        if (show(ctx, chosenOrigin(form)) || ctx.slug) {
             openDialog(ctx);
         }
     }
 
-    var listCtx = null;
-
     /**
-     * Open the dialog on one origin of a fixed list: Mix and Match rows, where no variations form drives the card.
-     * The strip, arrows and swipe step through the list directly. Clicking the open origin's CTA again closes.
+     * Open the sheet on one origin, with no form behind it. The link of the origin on show closes it.
      *
      * @param {string} slug
-     * @param {Array<Object>} origins wc_ras_origin structs, in row order.
      */
-    export function openOrigin(slug, origins) {
+    export function openOrigin(slug) {
+        listCtx = listCtx || setup(null);
         if (!listCtx) {
-            listCtx = setupForm(null, origins);
-            if (!listCtx) {
-                return;
-            }
-        }
-        var origin = findOrigin(listCtx, slug);
-        if (!origin) {
             return;
         }
-        if (listCtx.dialog.open && listCtx.card.getAttribute('data-current-slug') === slug) {
+        if (listCtx.dialog.open && listCtx.slug === slug) {
             listCtx.dialog.close();
             return;
         }
-        hydrateCard(listCtx, origin);
-        if (!listCtx.dialog.open) {
+        if (show(listCtx, slug) && !listCtx.dialog.open) {
             openDialog(listCtx);
         }
     }
 
-    function findOrigin(ctx, slug) {
-        for (var i = 0; i < ctx.origins.length; i++) {
-            if (ctx.origins[i].slug === slug) {
-                return ctx.origins[i];
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Wire up a dialog for a variations form, or (form null) for a fixed origin list.
-     */
-    function setupForm(form, list) {
+    function setup(form) {
         var dialog = document.querySelector('[data-wc-ras-origin-modal]');
-        if (!dialog) {
-            return null;
-        }
-
-        var card = dialog.querySelector('[data-origin-modal-card]');
+        var card = dialog && dialog.querySelector('[data-origin-modal-card]');
         if (!card) {
             return null;
         }
 
-        // PHP can only render the dialog inside .woocommerce-product-gallery__wrapper
+        // PHP can only print the dialog inside .woocommerce-product-gallery__wrapper
         // (the one in-gallery filter). FlexSlider turns that wrapper into a
         // translated, overflow-hidden slide track and the main image paints over
         // it, so hoist the dialog to the gallery root (position:relative in WC
@@ -127,32 +80,25 @@
             form: form,
             dialog: dialog,
             card: card,
-            origins: form ? readOrigins(form) : (Array.isArray(list) ? list : []),
+            body: card.querySelector('.wc-ras-origin-modal__body'),
+            slug: '', // the origin on show
+            origins: originsOf(dialog, form),
             gallery: gallery,
             lastMode: null
         };
 
         buildStrip(ctx);
 
-        // CTA clicks: the opener calls toggle().
-
-        // WC variation events → hydrate
         if (form && window.jQuery) {
             window.jQuery(form).on('found_variation show_variation', function (_event, variation) {
                 var origin = variation && variation.wc_ras_origin;
-                if (origin) {
-                    hydrateCard(ctx, origin);
-                    if (dialog.open) {
-                        sizeToImage(ctx); // another origin, another height
-                    }
-                } else if (dialog.open) {
-                    // Selected origin has no rich page: nothing to mirror, so
-                    // close rather than keep showing the previous origin.
-                    dialog.close();
+                if (!show(ctx, origin ? origin.slug : '') && dialog.open) {
+                    dialog.close(); // the chosen origin has no page: nothing to say about it
                 }
             });
+            // A choice with no variation behind it (this origin, but not in that size): the sheet is about the origin.
             window.jQuery(form).on('reset_data hide_variation', function () {
-                hideAllGroups(ctx.card);
+                show(ctx, chosenOrigin(form));
             });
         }
 
@@ -208,12 +154,10 @@
                 return;
             }
             if (!form) {
-                // List mode: back to the row of the origin last shown.
-                var slug = card.getAttribute('data-current-slug') || '';
-                var cta = slug ? document.querySelector('[data-open-origin-modal][data-origin-slug="' + slug + '"]') : null;
-                var row = cta && (cta.closest('.mnm_item') || cta);
-                if (row && typeof row.scrollIntoView === 'function') {
-                    row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                // No form: back to the link of the origin last shown.
+                var link = linkOf(ctx.slug);
+                if (link) {
+                    link.scrollIntoView({ block: 'center', behavior: 'smooth' });
                 }
                 return;
             }
@@ -226,7 +170,7 @@
                 }
             }
             target = target || ctrl.select;
-            if (target && typeof target.scrollIntoView === 'function') {
+            if (target) {
                 target.scrollIntoView({ block: 'center', behavior: 'smooth' });
             }
         });
@@ -253,46 +197,53 @@
         return ctx;
     }
 
-    // ── Data helpers ────────────────────────────────────────────
+    // ── The origins ─────────────────────────────────────────────
+
+    function templates(dialog) {
+        return Array.prototype.slice.call(dialog.querySelectorAll('template[data-origin-card]'));
+    }
 
     /**
-     * Read the preloaded variation list and dedupe on origin slug.
+     * The origins the strip steps through: those with a card, in the order the server gave them. With a form, only those
+     * it can choose and has a variation for. A variation can carry an origin the product doesn't list; WooCommerce leaves
+     * it out of the select, and choosing it there would blank the choice.
      *
-     * @return {Array<{slug:string,[key:string]:any}>}
+     * @return {Array<{slug: string, name: string}>}
      */
-    function readOrigins(form) {
-        var raw = form.dataset.product_variations;
-        if (!raw) {
-            return [];
-        }
-        var variations;
+    function originsOf(dialog, form) {
+        var offered = form ? offeredOrigins(form) : null;
+        return templates(dialog).map(function (template) {
+            return { slug: template.dataset.originCard, name: template.dataset.originName };
+        }).filter(function (origin) {
+            return !offered || offered.has(origin.slug);
+        });
+    }
+
+    /** @return {Set<string>} */
+    function offeredOrigins(form) {
+        var variations = [];
         try {
-            variations = JSON.parse(raw);
-        } catch (e) {
-            return [];
+            variations = JSON.parse(form.dataset.product_variations || '[]') || [];
+        } catch (_err) {
+            // WooCommerce writes it: nothing offered
         }
-        if (!Array.isArray(variations)) {
-            return [];
-        }
-        // Only origins the form can select. A variation can carry an origin
-        // the parent product doesn't list among its attribute terms; Woo then
-        // leaves it out of the select, and committing it there blanks the
-        // selection (reset_data → empty card under the old title).
-        var selectable = selectableOrigins(form);
-        var seen = {};
-        var out = [];
-        for (var i = 0; i < variations.length; i++) {
-            var v = variations[i];
-            var origin = v && v.wc_ras_origin;
-            if (selectable && origin && origin.slug && !selectable[origin.slug]) {
-                continue;
-            }
-            if (origin && origin.slug && !seen[origin.slug]) {
-                seen[origin.slug] = true;
-                out.push(origin);
-            }
-        }
-        return out;
+        var sold = new Set(variations.map(function (variation) {
+            return variation.wc_ras_origin ? variation.wc_ras_origin.slug : '';
+        }));
+        var ctrl = findOriginControl(form);
+        var listed = Array.prototype.map.call(ctrl.select ? ctrl.select.options : [], function (option) {
+            return option.value;
+        }).concat(ctrl.radios.map(function (radio) {
+            return radio.value;
+        }));
+        return new Set(listed.filter(function (slug) {
+            return sold.has(slug);
+        }));
+    }
+
+    /** The link that opens the sheet on an origin. */
+    function linkOf(slug) {
+        return slug ? document.querySelector('[data-open-origin-modal][data-origin-slug="' + CSS.escape(slug) + '"]') : null;
     }
 
     /**
@@ -312,123 +263,52 @@
         return { select: select, radios: radios };
     }
 
-    /**
-     * The origin values the form offers, as a set, or null when the form has
-     * no origin control (nothing to filter against).
-     *
-     * @return {Object<string, true>|null}
-     */
-    function selectableOrigins(form) {
+    /** The origin the form has chosen, '' when it has none. */
+    function chosenOrigin(form) {
         var ctrl = findOriginControl(form);
-        var values = [];
-        if (ctrl.select) {
-            for (var i = 0; i < ctrl.select.options.length; i++) {
-                values.push(ctrl.select.options[i].value);
-            }
-        }
-        ctrl.radios.forEach(function (radio) {
-            values.push(radio.value);
-        });
-        if (!values.length) {
-            return null;
-        }
-        var set = {};
-        values.forEach(function (value) {
-            if (value) {
-                set[value] = true;
-            }
-        });
-        return set;
-    }
-
-    function currentOriginSlug(ctx) {
-        if (!ctx.form) {
-            return ctx.card.getAttribute('data-current-slug') || '';
-        }
-        var ctrl = findOriginControl(ctx.form);
-        if (ctrl.select && ctrl.select.value) {
-            return ctrl.select.value;
-        }
-        for (var i = 0; i < ctrl.radios.length; i++) {
-            if (ctrl.radios[i].checked) {
-                return ctrl.radios[i].value;
-            }
-        }
-        // Fallback: the card's currently hydrated slug.
-        return ctx.card.getAttribute('data-current-slug') || '';
+        var checked = ctrl.radios.filter(function (radio) {
+            return radio.checked;
+        })[0];
+        return (ctrl.select && ctrl.select.value) || (checked ? checked.value : '');
     }
 
     /**
-     * Commit a new origin choice through the WC variation pipeline.
-     * found_variation will fire and hydrateCard runs.
+     * Choose another origin: in the form, whose events bring the card, or straight on the card without one.
      */
     function selectOrigin(ctx, slug) {
-        if (!slug) {
+        if (!ctx.form) {
+            show(ctx, slug);
             return;
         }
-        if (!ctx.form) {
-            var origin = findOrigin(ctx, slug);
-            if (origin) {
-                hydrateCard(ctx, origin);
-                if (ctx.dialog.open) {
-                    sizeToImage(ctx);
-                }
-            }
+        if (slug === chosenOrigin(ctx.form)) {
             return;
         }
         var ctrl = findOriginControl(ctx.form);
-
-        // Radios: find the specific input with this value, check it, fire change.
+        var control = ctrl.select;
         if (ctrl.radios.length) {
-            var target = null;
-            for (var i = 0; i < ctrl.radios.length; i++) {
-                if (ctrl.radios[i].value === slug) {
-                    target = ctrl.radios[i];
-                    break;
-                }
+            control = ctrl.radios.filter(function (radio) {
+                return radio.value === slug;
+            })[0];
+            if (control) {
+                control.checked = true;
             }
-            if (!target || target.checked) {
-                return;
-            }
-            target.checked = true;
-            if (window.jQuery) {
-                window.jQuery(target).trigger('change');
-            } else {
-                target.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-            return;
+        } else if (control) {
+            control.value = slug;
         }
-
-        // Select: canonical WC path. Setting a value the select has no option
-        // for blanks it, so only commit one it offers.
-        var offered = ctrl.select && Array.prototype.some.call(ctrl.select.options, function (option) {
-            return option.value === slug;
-        });
-        if (offered && ctrl.select.value !== slug) {
-            ctrl.select.value = slug;
-            if (window.jQuery) {
-                window.jQuery(ctrl.select).trigger('change');
-            } else {
-                ctrl.select.dispatchEvent(new Event('change', { bubbles: true }));
-            }
+        if (control) {
+            window.jQuery(control).trigger('change');
         }
     }
 
     function stepSelection(ctx, dir) {
-        var origins = ctx.origins;
-        if (!origins.length || origins.length <= 1) {
+        var count = ctx.origins.length;
+        if (count < 2) {
             return;
         }
-        var current = currentOriginSlug(ctx);
-        var idx = 0;
-        for (var i = 0; i < origins.length; i++) {
-            if (origins[i].slug === current) {
-                idx = i;
-                break;
-            }
-        }
-        var nextIdx = (idx + dir + origins.length) % origins.length;
-        selectOrigin(ctx, origins[nextIdx].slug);
+        var now = ctx.origins.findIndex(function (origin) {
+            return origin.slug === ctx.slug;
+        });
+        selectOrigin(ctx, ctx.origins[(Math.max(now, 0) + dir + count) % count].slug);
     }
 
     // ── Open / close ────────────────────────────────────────────
@@ -458,7 +338,7 @@
             window.scrollTo(scrollX, scrollY);
         }
         sizeToImage(ctx);
-        updateStrip(ctx, currentOriginSlug(ctx));
+        markTile(ctx);
     }
 
     /**
@@ -504,7 +384,7 @@
     /**
      * The element the desktop sheet lines up with: the row of the form's
      * origin control (a table row in WC's markup), else the CTA of the
-     * origin shown (Mix and Match rows), else the first CTA.
+     * origin shown, else the first CTA.
      *
      * @return {Element|null}
      */
@@ -516,213 +396,64 @@
                 return control.closest('tr') || control;
             }
         }
-        var slug = ctx.card.getAttribute('data-current-slug') || '';
-        return (slug && document.querySelector('[data-open-origin-modal][data-origin-slug="' + slug + '"]')) ||
-            document.querySelector('[data-open-origin-modal]');
+        return linkOf(ctx.slug) || document.querySelector('[data-open-origin-modal]');
     }
 
-    // ── Hydration ───────────────────────────────────────────────
+    // ── The card and the strip ──────────────────────────────────
 
     /**
-     * Set the text content / attribute of a [data-field] element and
-     * hide it when the value is empty.
+     * Put an origin's card in the sheet.
      *
-     * @param {HTMLElement} card
-     * @param {string} field
-     * @param {string} value
-     * @param {'text'|'src'|'href'|'alt'} [mode='text']
+     * @return {boolean} false when the origin has none; the card stays as it was
      */
-    function setField(card, field, value, mode) {
-        var el = card.querySelector('[data-field="' + field + '"]');
-        if (!el) {
-            return;
+    function show(ctx, slug) {
+        var template = templates(ctx.dialog).filter(function (candidate) {
+            return candidate.dataset.originCard === slug;
+        })[0];
+        if (!template) {
+            return false;
         }
-        var hasValue = value !== null && value !== undefined && value !== '';
-        if (!hasValue) {
-            el.hidden = true;
-            return;
-        }
-        if (mode === 'src') {
-            el.setAttribute('src', value);
-        } else if (mode === 'href') {
-            el.setAttribute('href', value);
-        } else if (mode === 'alt') {
-            el.setAttribute('alt', value);
-        } else {
-            el.textContent = value;
-        }
-        el.hidden = false;
-    }
-
-    function setGroup(card, groupName, visible) {
-        var el = card.querySelector('[data-field-group="' + groupName + '"]');
-        if (!el) {
-            return;
-        }
-        el.hidden = !visible;
-    }
-
-    function s(v) {
-        return (v === null || v === undefined) ? '' : String(v);
-    }
-
-    function hydrateCard(ctx, origin) {
-        var card = ctx.card;
-
-        // Track current slug so nav math works without relying on the
-        // select's state (some themes swap select for buttons).
-        if (origin.slug) {
-            card.setAttribute('data-current-slug', origin.slug);
-        }
-
-        // Hero
-        setField(card, 'name', s(origin.name));
-
-        // Country stamp: flag + country name.
-        var country = s(origin.country);
-        var flagUrl = s(origin.country_flag_url);
-        setGroup(card, 'flag', country !== '');
-        var flagImgEl = card.querySelector('[data-field="flag-image"]');
-        if (flagImgEl) {
-            if (flagUrl) {
-                flagImgEl.setAttribute('src', flagUrl);
-                flagImgEl.hidden = false;
-            } else {
-                flagImgEl.hidden = true;
+        if (ctx.slug !== slug) {
+            ctx.slug = slug;
+            ctx.body.replaceChildren(template.content.cloneNode(true));
+            ctx.body.scrollTop = 0;
+            markTile(ctx);
+            if (ctx.dialog.open) {
+                sizeToImage(ctx); // another origin, another height
             }
         }
-        setField(card, 'country', country);
-
-        // Facts — a cell hides when it has nothing to say. The theme hides
-        // the "more" cells (region, count, method, drying) on the phone.
-        var region = s(origin.region);
-        var variety = s(origin.variety);
-        var altitude = s(origin.altitude_label);
-        var producerType = s(origin.producer_type_label);
-        var producerCount = s(origin.producer_count_label);
-        var fermValue = s(origin.fermentation_value);
-        var fermMethod = s(origin.fermentation_method);
-        var drying = s(origin.drying_method);
-
-        setField(card, 'region', region);
-        setGroup(card, 'region', region !== '');
-        setField(card, 'variety', variety);
-        setGroup(card, 'variety', variety !== '');
-        setField(card, 'altitude', altitude);
-        setGroup(card, 'altitude', altitude !== '');
-        setField(card, 'producer-type', producerType);
-        setField(card, 'producer-count', producerCount);
-        setGroup(card, 'producers', producerType !== '' || producerCount !== '');
-        setField(card, 'fermentation-value', fermValue);
-        setField(card, 'fermentation-method', fermMethod);
-        setGroup(card, 'fermentation', fermValue !== '' || fermMethod !== '');
-        setField(card, 'drying-method', drying);
-        setGroup(card, 'drying', drying !== '');
-
-        // Flavour
-        var radarEl = card.querySelector('[data-field="radar"]');
-        var radarSvg = '';
-        if (origin.taste_profile && window.WcRasOriginRadar && typeof window.WcRasOriginRadar.render === 'function') {
-            radarSvg = window.WcRasOriginRadar.render(origin.taste_profile) || '';
-        }
-        if (radarEl) {
-            if (radarSvg) {
-                radarEl.innerHTML = radarSvg;
-                radarEl.hidden = false;
-            } else {
-                radarEl.innerHTML = '';
-                radarEl.hidden = true;
-            }
-        }
-        var flavourLabel = card.querySelector('[data-field="flavour-label"]');
-        if (flavourLabel) {
-            flavourLabel.hidden = radarSvg === '';
-        }
-        setField(card, 'taste-notes', s(origin.taste_notes));
-
-        // Certification stamps
-        renderCertifications(card, Array.isArray(origin.certifications) ? origin.certifications : []);
-
-        setField(card, 'permalink', s(origin.permalink), 'href');
-
-        updateStrip(ctx, origin.slug);
+        return true;
     }
 
-    /**
-     * Certification stamps: one stamp per certification with an icon.
-     */
-    function renderCertifications(card, certs) {
-        var wrap = card.querySelector('[data-field="certifications"]');
-        if (!wrap) {
-            return;
-        }
-        wrap.innerHTML = '';
-        certs.forEach(function (cert) {
-            if (!cert.icon_url) {
-                return;
-            }
-            var stamp = document.createElement('span');
-            stamp.className = 'wc-ras-origin-modal__stamp wc-ras-origin-modal__stamp--cert';
-            if (cert.slug) {
-                stamp.setAttribute('data-cert-slug', cert.slug);
-            }
-            stamp.setAttribute('title', cert.name || '');
-            var img = document.createElement('img');
-            img.setAttribute('src', cert.icon_url);
-            img.setAttribute('alt', cert.name || '');
-            stamp.appendChild(img);
-            wrap.appendChild(stamp);
-        });
-        wrap.hidden = wrap.childNodes.length === 0;
-    }
-
-    function hideAllGroups(card) {
-        var rows = card.querySelectorAll('[data-field-group]');
-        for (var i = 0; i < rows.length; i++) {
-            rows[i].hidden = true;
-        }
-    }
-
-    // ── Origin strip ────────────────────────────────────────────
-
-    /**
-     * One tile per origin with a rich page. Hidden when there is nothing
-     * to switch to.
-     */
+    /** One tile per origin. Hidden when there is nothing to switch to. */
     function buildStrip(ctx) {
         var strip = ctx.dialog.querySelector('[data-origin-modal-strip]');
         if (!strip) {
             return;
         }
-        strip.innerHTML = '';
-        ctx.origins.forEach(function (origin) {
+        strip.replaceChildren.apply(strip, ctx.origins.map(function (origin) {
             var tile = document.createElement('button');
             tile.type = 'button';
             tile.className = 'wc-ras-origin-modal__tile';
             tile.setAttribute('data-origin-modal-select', origin.slug);
             tile.textContent = origin.name || origin.slug;
-            strip.appendChild(tile);
-        });
-        strip.hidden = ctx.origins.length <= 1;
+            return tile;
+        }));
+        strip.hidden = ctx.origins.length < 2;
     }
 
-    /**
-     * Mark the current origin's tile and keep it in view on a strip that
-     * scrolls horizontally.
-     */
-    function updateStrip(ctx, slug) {
-        var tiles = ctx.dialog.querySelectorAll('[data-origin-modal-select]');
-        for (var i = 0; i < tiles.length; i++) {
-            var current = tiles[i].getAttribute('data-origin-modal-select') === slug;
-            if (current) {
-                tiles[i].setAttribute('aria-current', 'true');
-                if (ctx.dialog.open && typeof tiles[i].scrollIntoView === 'function') {
-                    tiles[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-                }
-            } else {
-                tiles[i].removeAttribute('aria-current');
+    /** The tile of the origin on show, kept in view on a strip that scrolls sideways. */
+    function markTile(ctx) {
+        ctx.dialog.querySelectorAll('[data-origin-modal-select]').forEach(function (tile) {
+            if (tile.getAttribute('data-origin-modal-select') !== ctx.slug) {
+                tile.removeAttribute('aria-current');
+                return;
             }
-        }
+            tile.setAttribute('aria-current', 'true');
+            if (ctx.dialog.open) {
+                tile.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            }
+        });
     }
 
     // ── Swipe ───────────────────────────────────────────────────
@@ -776,13 +507,12 @@
      * horizontal, so scrolling and the origin swipe keep working.
      */
     function wireDragToClose(ctx) {
-        var body = ctx.card.querySelector('.wc-ras-origin-modal__body');
         var startX = null;
         var startY = null;
         var dy = 0;
 
         function start(e) {
-            if (!e.touches || e.touches.length !== 1 || !ctx.dialog.matches(':modal') || (body && body.scrollTop > 0)) {
+            if (!e.touches || e.touches.length !== 1 || !ctx.dialog.matches(':modal') || ctx.body.scrollTop > 0) {
                 startY = null;
                 return;
             }

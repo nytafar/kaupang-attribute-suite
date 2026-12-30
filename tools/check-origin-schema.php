@@ -19,7 +19,7 @@ $check = function ($ok, $msg) use (&$fail) {
     $fail |= !$ok;
 };
 
-if (!function_exists('kaupang_attribute_suite_lazy_origin_schema')) {
+if (!class_exists('Kaupang\AttributeSuite\Plugin', false)) {
     echo "FAIL core gate missing (plugin inactive or < 2.4)\n";
     exit(1);
 }
@@ -72,10 +72,7 @@ try {
         $slug = "kas-schema-{$o}-{$sfx}";
         $t    = wp_insert_term("Kas schema {$o} {$sfx}", 'pa_opprinnelse', array('slug' => $slug));
         $terms[$o] = $t['term_id'];
-        $page      = get_page_by_path($slug, OBJECT, 'attribute_page'); // auto-created on term create
-        if (!$page) {
-            $page = get_post(wp_insert_post(array('post_type' => 'attribute_page', 'post_name' => $slug, 'post_title' => $slug, 'post_status' => 'publish')));
-        }
+        $page      = get_post(wp_insert_post(array('post_type' => 'attribute_page', 'post_name' => $slug, 'post_title' => $slug, 'post_status' => 'publish')));
         $pages[] = $page->ID;
         if ($c) {
             wp_set_object_terms($page->ID, $country[$c], 'origin_country');
@@ -151,14 +148,12 @@ try {
     $check(!apply_filters('kaupang/attribute-suite/enable_origin_schema', false), 'flag off by default');
     $check(!isset($woo($single)['countryOfOrigin']), 'flag off: Woo Product node unchanged');
     $check($rank_math($single) === array('@type' => 'Product'), 'flag off: Rank Math entity unchanged');
-    $check(!function_exists('kaupang_attribute_suite_origin_schema_add')
-        && !in_array(KAUPANG_ATTRIBUTE_SUITE_DIR . 'includes/origin/origin-schema.php', get_included_files(), true), 'flag off: module not loaded');
+    $check(!class_exists('Kaupang\AttributeSuite\Front\Schema', false), 'flag off: its class not loaded');
 
     // 2. Flag on.
     add_filter('kaupang/attribute-suite/enable_origin_schema', $flag_on);
     $node = $woo($single);
     $check(isset($node['countryOfOrigin']) && $node['countryOfOrigin'] === $name('X'), 'Woo: two origins, one country → single Country object');
-    $check(function_exists('kaupang_attribute_suite_origin_schema_add'), 'flag on: module loaded by the gate');
     $node = $woo($multi);
     $check(isset($node['countryOfOrigin']) && $node['countryOfOrigin'] === array($name('X'), $name('Y')), 'Woo: two countries → array of Country objects');
     $check(!isset($woo($partial)['countryOfOrigin']), 'Woo: one unresolved origin → nothing emitted');

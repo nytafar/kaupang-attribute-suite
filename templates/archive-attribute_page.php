@@ -2,7 +2,7 @@
 /**
  * Origin index, /opprinnelser/ (the attribute_page CPT's archive URL).
  *
- * Built from the pa_opprinnelse terms, not the CPT query (kaupang_attribute_suite_origin_index(); kaupang-docs
+ * Built from the pa_opprinnelse terms, not the CPT query (Origins\Status::index(); kaupang-docs
  * kaupang-attribute-suite/origins-architecture-2026-11-20.md §5):
  *   «I sortimentet»: every active origin as a card. With a published page: parts/origin-card.php; without one:
  *     parts/origin-card-plain.php (name, product count, link to the term archive).
@@ -15,9 +15,14 @@
  * @package Kaupang\AttributeSuite
  */
 
+declare(strict_types=1);
+
+use Kaupang\AttributeSuite\Front\Template;
+use Kaupang\AttributeSuite\Origins\Status;
+
 defined('ABSPATH') || exit;
 
-$index = kaupang_attribute_suite_origin_index();
+$index = Status::index();
 
 get_header();
 ?>
@@ -38,12 +43,10 @@ get_header();
             <div class="grid">
                 <?php
                 foreach ($index['active'] as $entry) {
-                    if ($entry['origin']) {
-                        $card_origin = $entry['origin'];
-                        include KAUPANG_ATTRIBUTE_SUITE_DIR . 'templates/parts/origin-card.php';
-                    } else {
-                        echo kaupang_attribute_suite_load_template('parts/origin-card-plain', array('entry' => $entry)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the part
-                    }
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the parts
+                    echo $entry['origin']
+                        ? Template::load('parts/origin-card', ['card_origin' => $entry['origin']])
+                        : Template::load('parts/origin-card-plain', ['entry' => $entry]);
                 }
                 ?>
             </div>
@@ -58,7 +61,7 @@ get_header();
                     <?php
                     $name    = $entry['origin'] ? $entry['origin']['name'] : $entry['term']->name;
                     $country = $entry['origin'] ? (string) $entry['origin']['country'] : '';
-                    $period  = kaupang_attribute_suite_format_sold_period($entry['status']);
+                    $period  = Status::period($entry['status']);
                     ?>
                     <li>
                         <?php if ($entry['page']) : ?>

@@ -19,6 +19,17 @@
 PHP_SAPI === 'cli' || exit;
 defined('ABSPATH') || exit;
 
+use Kaupang\AttributeSuite\Front\OriginPages;
+use Kaupang\AttributeSuite\Origins\Assortment;
+use Kaupang\AttributeSuite\Origins\Field;
+use Kaupang\AttributeSuite\Origins\Origin;
+use Kaupang\AttributeSuite\Origins\Pages;
+use Kaupang\AttributeSuite\Origins\Slugs;
+use Kaupang\AttributeSuite\Origins\Status;
+use Kaupang\AttributeSuite\Plugin;
+use Kaupang\AttributeSuite\Rewrites;
+use Kaupang\AttributeSuite\Store\Sales;
+
 $GLOBALS['kas_check_fails'] = 0;
 $GLOBALS['kas_check_count'] = 0;
 
@@ -40,38 +51,21 @@ function kas_check_included() {
     return $out;
 }
 
-/** Callbacks on a hook that belong to this plugin (kaupang_attribute_suite_* functions, Kaupang_Attribute_Suite_* classes). */
-function kas_check_own_callbacks($hook) {
-    $own = array();
-    foreach (isset($GLOBALS['wp_filter'][$hook]) ? $GLOBALS['wp_filter'][$hook]->callbacks : array() as $cbs) {
-        foreach ($cbs as $cb) {
-            $fn   = $cb['function'];
-            $name = is_array($fn) ? (is_object($fn[0]) ? get_class($fn[0]) : (string) $fn[0]) : (is_string($fn) ? $fn : '');
-            if (stripos($name, 'kaupang_attribute_suite') === 0) {
-                $own[] = $fn;
-            }
-        }
-    }
-    return $own;
-}
-
 echo "Kaupang Attribute Suite check\n";
 
-if (!function_exists('kaupang_attribute_suite_load')) {
-    echo "  FAIL core not loaded (plugin inactive, WooCommerce missing, or < 2.4)\n";
+if (!class_exists('Kaupang\AttributeSuite\Plugin', false)) {
+    echo "  FAIL not booted (plugin inactive, or WooCommerce missing)\n";
     exit(1);
 }
 
-// ── Boot: core everywhere; CLI adds only the render/GTIN API. Runs first: later checks load modules. ──
+// ── Boot: what registers, and nothing else. Runs first: later checks load the rest. ──
 $included = kas_check_included();
-$on_demand = array('includes/variation-improvements.php', 'includes/inline-variation-description.php', 'includes/archived-variations.php',
-    'includes/variation-gallery-transition.php', 'includes/admin-hooks.php', 'includes/origin/origin-admin.php', 'includes/origin/origin-admin-certifications.php',
-    'includes/origin/origin-schema.php');
-kas_check('core loaded', in_array('includes/core.php', $included, true));
-kas_check('outside wp-admin, no variation/admin module at boot', array_intersect($on_demand, $included) === array(), implode(', ', array_intersect($on_demand, $included)));
-kas_check('CLI has the public API kaupang-trace calls', function_exists('kaupang_attribute_suite_render_origin_sheet') && function_exists('kaupang_attribute_suite_build_origin_struct') && function_exists('kaupang_attribute_suite_load_template') && function_exists('kaupang_attribute_suite_gtin14'));
-kas_check('storefront predicate false outside a product page', kaupang_attribute_suite_is_variable_product_page() === false);
-kas_check('storefront gate on wp', has_action('wp', 'kaupang_attribute_suite_route_front') !== false);
+$kas_boot = array('kaupang-attribute-suite.php', 'includes/functions.php', 'includes/Plugin.php', 'includes/Registration.php', 'includes/Origins/Field.php', 'languages/kaupang-attribute-suite-nb_NO.l10n.php');
+$kas_more = array_diff($included, $kas_boot, array('tools/check.php'));
+kas_check('boot loads the front, the hooks and what registers', $kas_more === array(), implode(', ', $kas_more));
+$kas_missing = array_filter(array('origin', 'get_attribute_page', 'get_cached_attribute_page', 'build_origin_struct', 'origin_status', 'format_sold_period', 'render_origin_sheet',
+    'enqueue_origin_sheet_assets', 'render_origin_products', 'load_template', 'gtin14', 'gtin_target'), static function ($name) { return !function_exists('kaupang_attribute_suite_' . $name); });
+kas_check('the functions other code calls are there', $kas_missing === array(), implode(', ', $kas_missing));
 
 // ── Registration on init, every context ──
 kas_check('attribute_page CPT + origin taxonomies registered', post_type_exists('attribute_page') && taxonomy_exists('origin_country') && taxonomy_exists('certification'));
@@ -99,18 +93,14 @@ do_action('rest_api_init');
 kas_check('REST: attribute_page route registered', isset(rest_get_server()->get_routes()['/wp/v2/attribute_page']));
 
 // ── Cross-context events: registered in every context ──
-$pa = wc_get_attribute_taxonomy_names();
-kas_check('term create → attribute page sync, per pa_* taxonomy', $pa && has_action('created_' . $pa[0], 'kaupang_attribute_suite_sync_attribute_pages_on_term_create') !== false);
-kas_check('attribute page cache invalidation (save, delete, origin terms)', has_action('save_post_attribute_page', 'kaupang_attribute_suite_invalidate_attribute_page_cache') !== false
-    && has_action('deleted_post', 'kaupang_attribute_suite_invalidate_attribute_page_cache') !== false
-    && has_action('set_object_terms', 'kaupang_attribute_suite_invalidate_origin_terms_cache') !== false);
-kas_check('term link saved on REST saves too', has_action('save_post_attribute_page', 'kaupang_attribute_suite_save_attribute_page_term_link') !== false);
-kas_check('origin count flush on product/variation changes', has_action('woocommerce_update_product', 'kaupang_attribute_suite_flush_origin_counts') !== false
-    && has_action('woocommerce_update_product_variation', 'kaupang_attribute_suite_flush_origin_counts') !== false);
-kas_check('rewrite flush on wp_loaded; attribute changes queue it', has_action('wp_loaded', 'kaupang_attribute_suite_maybe_flush_rewrite_rules') !== false
-    && has_action('woocommerce_attribute_updated', 'kaupang_attribute_suite_queue_rewrite_flush') !== false);
-kas_check('version check never on a storefront hook', has_action('wp_loaded', 'kaupang_attribute_suite_check_rewrite_rules_version') === false
-    && has_action('init', 'kaupang_attribute_suite_check_rewrite_rules_version') === false);
+foreach (array(
+    array('wp_loaded', 'Plugin', 'flushRewrites'), array('woocommerce_attribute_updated', 'Rewrites', 'queue'),
+    array('woocommerce_update_product', 'Origins\Assortment', 'flush'), array('woocommerce_update_product_variation', 'Origins\Assortment', 'flush'),
+    array('transition_post_status', 'Origins\Assortment', 'onStatus'), array('set_object_terms', 'Origins\Assortment', 'onTerms'), array('edited_term', 'Origins\Slugs', 'record'),
+) as list($hook, $class, $method)) {
+    kas_check("{$hook} reaches {$class}::{$method}() from any context", has_action($hook, array('Kaupang\AttributeSuite\\' . $class, $method)) !== false);
+}
+kas_check('version check never on a storefront hook', has_action('wp_loaded', array(Rewrites::class, 'onVersion')) === false && has_action('init', array(Rewrites::class, 'onVersion')) === false);
 
 // ── Autoload: the version marker's migration, rolled back ──
 $wpdb   = $GLOBALS['wpdb'];
@@ -125,7 +115,7 @@ echo '  info ' . $option . ' autoload now: ' . var_export($now, true) . " (a pre
 $wpdb->query('START TRANSACTION');
 $wpdb->replace($wpdb->options, array('option_name' => $option, 'option_value' => KAUPANG_ATTRIBUTE_SUITE_VERSION, 'autoload' => 'on'));
 $flush_caches();
-kaupang_attribute_suite_check_rewrite_rules_version();
+Rewrites::onVersion();
 $migrated = $wpdb->get_var($wpdb->prepare("SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", $option));
 $wpdb->query('ROLLBACK');
 $flush_caches();
@@ -142,7 +132,7 @@ if ($terms && !is_wp_error($terms)) {
     $GLOBALS['wp']->parse_request();
     $GLOBALS['wp']->query_posts();
     kas_check('archived: loads on an attribute term archive main query and filters it (' . $_SERVER['REQUEST_URI'] . ')',
-        is_tax('pa_opprinnelse') && class_exists('Kaupang_Attribute_Suite_Archived_Variations', false) && strpos($GLOBALS['wp_query']->request, 'kasv') !== false);
+        is_tax('pa_opprinnelse') && strpos($GLOBALS['wp_query']->request, 'kasv') !== false);
 } else {
     echo "  skip attribute term archive: pa_opprinnelse has no archives on this site\n";
 }
@@ -151,14 +141,13 @@ $query = new WP_Query(array(
     'kaupang_attribute_suite_active_term' => array('pa_opprinnelse', 'kaupang-check-none'),
 ));
 kas_check('archived: a query with the active-term var is filtered (origin product counts)', strpos($query->request, 'kasv') !== false);
-kas_check('variations module still not loaded', !class_exists('Kaupang_Attribute_Suite_Variation_Improvements', false));
 
 $fixture = null;
 foreach (wc_get_products(array('type' => 'variable', 'status' => 'publish', 'limit' => 50)) as $candidate) {
     $attrs = $candidate->get_variation_attributes();
     if (!empty($attrs['pa_opprinnelse'])) {
         foreach ($candidate->get_children() as $child) {
-            if (kaupang_attribute_suite_get_attribute_page_for_variation($child)) {
+            if (Pages::published((string) get_post_meta($child, 'attribute_pa_opprinnelse', true))) {
                 $fixture = $candidate;
                 break 2;
             }
@@ -169,56 +158,52 @@ if ($fixture) {
     // Same filter WC_AJAX::get_variation (wc-ajax=get_variation) and quick views run.
     $data   = $fixture->get_available_variations();
     $origin = array_filter($data, static function ($v) { return !empty($v['wc_ras_origin']['slug']); });
-    kas_check('variations: woocommerce_available_variation loads the module', class_exists('Kaupang_Attribute_Suite_Variation_Improvements', false));
-    kas_check('variations: wc_ras_origin struct on ' . $fixture->get_slug(), $origin !== array());
-    if (apply_filters('kaupang/attribute-suite/enable_inline_variation_description', false)) {
-        kas_check('variations: callbacks added mid-hook ran (inline flag, priority 15)', !empty($data[0]['kaupang_attribute_suite_inline_description']));
-    }
+    kas_check('variations: the origin is named, for its card, on ' . $fixture->get_slug(), $origin !== array() && array_keys(reset($origin)['wc_ras_origin']) === array('slug', 'name'));
+    kas_check('variations: every one is described', array_filter($data, static function ($v) { return trim((string) $v['variation_description']) === ''; }) === array());
     kas_check('variations: threshold keeps origin products client-side', apply_filters('woocommerce_ajax_variation_threshold', 1, $fixture) >= count($fixture->get_children()));
 } else {
     echo "  skip variation data: no published variable product with a pa_opprinnelse attribute page\n";
 }
-kas_check('variation JS template swap only for the variation template', kaupang_attribute_suite_variation_template('x', 'cart/cart.php') === 'x'
+kas_check('variation JS template swap only for the variation template', Plugin::variationTemplate('x', 'cart/cart.php') === 'x'
     && (!apply_filters('kaupang/attribute-suite/enable_inline_variation_description', false)
-        || kaupang_attribute_suite_variation_template('x', 'single-product/add-to-cart/variation.php') === KAUPANG_ATTRIBUTE_SUITE_DIR . 'templates/variation-no-description.php'));
+        || Plugin::variationTemplate('x', 'single-product/add-to-cart/variation.php') === KAUPANG_ATTRIBUTE_SUITE_DIR . 'templates/variation-no-description.php'));
 
 // ── Origins: status, canonical URL, index, strip, purge (kaupang-docs origins-architecture-2026-11-20.md §9) ──
 if (taxonomy_exists('pa_opprinnelse')) {
-    kaupang_attribute_suite_flush_origin_sales();
-    $kas_sales  = kaupang_attribute_suite_origin_sales();
+    Sales::forget();
+    $kas_sales  = Sales::all();
     $kas_terms  = get_terms(array('taxonomy' => 'pa_opprinnelse', 'hide_empty' => false));
     $kas_by     = array('active' => array(), 'former' => array(), 'unsold' => array());
     $kas_wrong  = array();
     foreach ($kas_terms as $kas_term) {
-        $kas_status = kaupang_attribute_suite_origin_status($kas_term->slug);
-        $kas_want   = kaupang_attribute_suite_origin_product_count($kas_term->slug) > 0 ? 'active' : (isset($kas_sales[$kas_term->slug]) ? 'former' : 'unsold');
+        $kas_status = Status::of($kas_term->slug);
+        $kas_want   = Assortment::count($kas_term->slug) > 0 ? 'active' : (isset($kas_sales[$kas_term->slug]) ? 'former' : 'unsold');
         if ($kas_status['state'] !== $kas_want) {
             $kas_wrong[] = "{$kas_term->slug}={$kas_status['state']}";
         }
         $kas_by[$kas_status['state']][] = $kas_term;
     }
     kas_check('origin status follows the rule for every term (active = products, former = sold before)', $kas_wrong === array(), implode(', ', $kas_wrong));
-    $kas_unsold = kaupang_attribute_suite_origin_status('kaupang-check-none');
+    $kas_unsold = Status::of('kaupang-check-none');
     kas_check('unsold: an origin with no products and no sales', 'unsold' === $kas_unsold['state'] && null === $kas_unsold['last_sold']);
     if ($kas_by['former']) {
-        $kas_f = kaupang_attribute_suite_origin_status($kas_by['former'][0]->slug);
-        kas_check('former: ' . $kas_by['former'][0]->slug . ' has a sold period (' . kaupang_attribute_suite_format_sold_period($kas_f) . ')',
-            $kas_f['first_sold'] && $kas_f['last_sold'] >= $kas_f['first_sold'] && kaupang_attribute_suite_format_sold_period($kas_f) !== '');
+        $kas_f = Status::of($kas_by['former'][0]->slug);
+        kas_check('former: ' . $kas_by['former'][0]->slug . ' has a sold period (' . Status::period($kas_f) . ')',
+            $kas_f['first_sold'] && $kas_f['last_sold'] >= $kas_f['first_sold'] && Status::period($kas_f) !== '');
     } else {
         echo "  skip former origin: none on this site\n";
     }
-    foreach (kaupang_attribute_suite_origin_previous_slug_map() as $kas_old => $kas_new) {
+    foreach (Slugs::now() as $kas_old => $kas_new) {
         kas_check("previous slug {$kas_old} folds into {$kas_new}", !isset($kas_sales[$kas_old]));
     }
     $kas_page_of = static function ($term) {
-        $page = kaupang_attribute_suite_get_cached_attribute_page($term->slug);
-        return $page && 'publish' === $page->post_status ? $page : null;
+        return Pages::published($term->slug);
     };
 
     // Term archive: 301 to a published page; former without one → index; otherwise stays.
     $kas_cases = array('page' => null, 'former-nopage' => null, 'active-nopage' => null);
     foreach ($kas_terms as $kas_term) {
-        $kas_state = kaupang_attribute_suite_origin_status($kas_term->slug)['state'];
+        $kas_state = Status::of($kas_term->slug)['state'];
         $kas_key   = $kas_page_of($kas_term) ? 'page' : $kas_state . '-nopage';
         if (array_key_exists($kas_key, $kas_cases) && null === $kas_cases[$kas_key]) {
             $kas_cases[$kas_key] = $kas_term;
@@ -234,13 +219,13 @@ if (taxonomy_exists('pa_opprinnelse')) {
             echo "  skip term archive redirect ({$kas_key}): no such origin here\n";
             continue;
         }
-        $kas_url = kaupang_attribute_suite_origin_term_redirect_url($kas_term);
+        $kas_url = OriginPages::home($kas_term->slug);
         kas_check("term archive {$kas_term->slug} ({$kas_key}) → " . ($kas_url === '' ? 'stays (200)' : $kas_url), $kas_url === (string) $kas_want[$kas_key]($kas_term));
     }
-    kas_check('term archive redirect on template_redirect', has_action('template_redirect', 'kaupang_attribute_suite_origin_term_redirect') !== false);
+    kas_check('term archive redirect on template_redirect', has_action('template_redirect', array(Plugin::class, 'redirect')) !== false);
 
     // Index: active as cards, former newest first, unsold never.
-    $kas_index  = kaupang_attribute_suite_origin_index();
+    $kas_index  = Status::index();
     $kas_slugs  = static function ($entries) { return array_map(static function ($e) { return $e['term']->slug; }, $entries); };
     $kas_bySlug = static function ($terms) { return array_map(static function ($t) { return $t->slug; }, $terms); };
     kas_check('index «I sortimentet» = the active origins (' . count($kas_index['active']) . ')', $kas_slugs($kas_index['active']) === $kas_bySlug($kas_by['active']));
@@ -258,22 +243,22 @@ if (taxonomy_exists('pa_opprinnelse')) {
     // Strip: exactly the counted products, each linking with the origin preselected on variable products.
     if ($kas_by['active']) {
         $kas_slug  = $kas_by['active'][0]->slug;
-        $kas_items = kaupang_attribute_suite_origin_strip_items($kas_slug);
+        $kas_items = Assortment::strip($kas_slug);
         $kas_links = array_filter($kas_items, static function ($i) use ($kas_slug) {
             return !$i['product'] instanceof WC_Product_Variable || strpos($i['url'], 'attribute_pa_opprinnelse=' . $kas_slug) !== false;
         });
         kas_check("strip for {$kas_slug} lists exactly origin_product_count() products (" . count($kas_items) . ')',
-            count($kas_items) === kaupang_attribute_suite_origin_product_count($kas_slug) && count($kas_links) === count($kas_items));
+            count($kas_items) === Assortment::count($kas_slug) && count($kas_links) === count($kas_items));
         $kas_hidden = array_filter($kas_items, static function ($i) { return 'hidden' === $i['product']->get_catalog_visibility() || 'search' === $i['product']->get_catalog_visibility(); });
         kas_check('strip and count leave catalog-hidden products out', $kas_hidden === array());
         ob_start();
-        kaupang_attribute_suite_render_origin_products(array('slug' => $kas_slug, 'status' => kaupang_attribute_suite_origin_status($kas_slug)));
+        kaupang_attribute_suite_render_origin_products(array('slug' => $kas_slug, 'status' => Status::of($kas_slug)));
         $kas_html = ob_get_clean();
         kas_check('active origin page renders the product strip', preg_match_all('/<li[\s>]/', $kas_html) === count($kas_items) && strpos($kas_html, 'wc-ras-origin-products') !== false);
     }
     if ($kas_by['former']) {
         ob_start();
-        kaupang_attribute_suite_render_origin_products(array('slug' => $kas_by['former'][0]->slug, 'status' => kaupang_attribute_suite_origin_status($kas_by['former'][0]->slug)));
+        kaupang_attribute_suite_render_origin_products(array('slug' => $kas_by['former'][0]->slug, 'status' => Status::of($kas_by['former'][0]->slug)));
         $kas_html = ob_get_clean();
         kas_check('former origin page renders the status line, no strip', strpos($kas_html, 'wc-ras-origin-status former') !== false && strpos($kas_html, '<li>') === false);
     }
@@ -284,14 +269,22 @@ if (taxonomy_exists('pa_opprinnelse')) {
 
     // Page cache: a count flush queues the origin; its page, term archive and the index purge at shutdown.
     if ($kas_cases['page']) {
-        kaupang_attribute_suite_flush_origin_counts(0, array($kas_cases['page']->slug));
-        $kas_urls = kaupang_attribute_suite_origin_purge_urls(array($kas_cases['page']->slug));
-        kas_check('count flush queues a purge at shutdown of page + index' . (is_taxonomy_viewable('pa_opprinnelse') ? ' + term archive' : ''),
-            has_action('shutdown', 'kaupang_attribute_suite_purge_origin_pages') !== false
-            && in_array(get_permalink($kas_page_of($kas_cases['page'])), $kas_urls, true)
-            && in_array(get_post_type_archive_link('attribute_page'), $kas_urls, true)
-            && (!is_taxonomy_viewable('pa_opprinnelse') || in_array(get_term_link($kas_cases['page']), $kas_urls, true)));
-        $GLOBALS['kaupang_attribute_suite_purge_queue'] = array(); // the check purges nothing
+        $kas_slug = $kas_cases['page']->slug;
+        $kas_urls = array();
+        $kas_purged = static function ($urls) use (&$kas_urls) { $kas_urls = $urls; };
+        $kas_nginx = $GLOBALS['nginx_purger'] ?? null;
+        $GLOBALS['nginx_purger'] = null; // the check clears nothing
+        add_action('kaupang/attribute-suite/purge_origin_urls', $kas_purged);
+        Assortment::flush(0, array($kas_slug, $kas_slug));
+        $kas_waits = $kas_urls === array() && has_action('shutdown', array(Assortment::class, 'purge')) !== false;
+        Assortment::purge();
+        remove_action('kaupang/attribute-suite/purge_origin_urls', $kas_purged);
+        $GLOBALS['nginx_purger'] = $kas_nginx;
+        $kas_want = array(get_post_type_archive_link('attribute_page'), get_permalink($kas_page_of($kas_cases['page'])));
+        if (is_taxonomy_viewable('pa_opprinnelse')) {
+            $kas_want[] = get_term_link($kas_cases['page']);
+        }
+        kas_check('a changed product clears its origin\'s addresses once, when the request ends', $kas_waits && $kas_urls === $kas_want, wp_json_encode($kas_urls));
     }
 
     // Previous slugs: a rename records the old slug, renaming back takes it off. Writes a term: not on production.
@@ -316,36 +309,88 @@ if (taxonomy_exists('pa_opprinnelse')) {
     echo "  skip origins: pa_opprinnelse doesn't exist here\n";
 }
 
-// ── Admin: own screens only (Pattern E). CLI is not wp-admin: load the module by hand, call only this plugin's callbacks. ──
-kaupang_attribute_suite_load('admin');
-Kaupang_Attribute_Suite_Archived_Variations::instance()->register_admin_hooks();
-require_once ABSPATH . 'wp-admin/includes/class-wp-screen.php';
-require_once ABSPATH . 'wp-admin/includes/screen.php';
-set_current_screen('dashboard');
-$GLOBALS['pagenow'] = 'index.php';
-foreach (kas_check_own_callbacks('admin_enqueue_scripts') as $fn) {
-    call_user_func($fn, 'index.php');
-}
-ob_start();
-foreach (array('admin_head', 'admin_footer') as $hook) {
-    foreach (kas_check_own_callbacks($hook) as $fn) {
-        call_user_func($fn);
+// ── What a page says once it is out, and only then; the edit screen; Quick Edit. Writes a page and a term: not on production. ──
+if ('production' === wp_get_environment_type()) {
+    echo "  skip page and term fixtures: environment is production\n";
+} else {
+    $kas_uid  = get_current_user_id();
+    $kas_slug = 'kaupang-check-side';
+    wp_set_current_user((int) (get_users(array('role' => 'administrator', 'number' => 1, 'fields' => 'ID'))[0] ?? 0));
+    $kas_term = wp_insert_term('kaupang check side', 'pa_opprinnelse', array('slug' => $kas_slug));
+    $kas_id   = (int) ($kas_term['term_id'] ?? 0);
+    $kas_page = wp_insert_post(array('post_type' => 'attribute_page', 'post_title' => 'Check', 'post_name' => $kas_slug, 'post_status' => 'draft'));
+    try {
+        $kas_find = static function ($slug = null) use ($kas_slug) { return array((bool) kaupang_attribute_suite_origin($slug ?? $kas_slug), (bool) Pages::any($slug ?? $kas_slug)); };
+        $kas_seen = array('draft' => $kas_find());
+        wp_update_post(array('ID' => $kas_page, 'post_status' => 'publish'));
+        $kas_seen['published'] = $kas_find();
+        wp_update_post(array('ID' => $kas_page, 'post_name' => $kas_slug . '-2'));
+        $kas_seen['the old slug'] = $kas_find();
+        $kas_seen['the new slug'] = $kas_find($kas_slug . '-2');
+        wp_update_post(array('ID' => $kas_page, 'post_name' => $kas_slug, 'post_status' => 'private'));
+        $kas_seen['private'] = $kas_find();
+        wp_trash_post($kas_page);
+        $kas_seen['trash'] = $kas_find();
+        kas_check('an origin has a page while it is published, under the slug it has now', $kas_seen === array('draft' => array(false, true), 'published' => array(true, true), 'the old slug' => array(false, false),
+            'the new slug' => array(true, true), 'private' => array(false, true), 'trash' => array(false, false)), wp_json_encode($kas_seen));
+        $kas_image = wp_insert_post(array('post_type' => 'attachment', 'post_title' => 'Check', 'post_name' => $kas_slug, 'post_status' => 'inherit', 'post_mime_type' => 'image/png'));
+        kas_check('an image with the slug is no page', $kas_find() === array(false, false));
+        wp_delete_post($kas_image, true);
+
+        // The edit screen: what each input sends is what is stored, and an emptied one is taken away.
+        wp_untrash_post($kas_page);
+        Plugin::admin(); // CLI is not wp-admin
+        require_once ABSPATH . 'wp-admin/includes/admin.php';
+        ob_start();
+        do_action('add_meta_boxes_attribute_page', get_post($kas_page));
+        do_action('edit_form_after_title', get_post($kas_page));
+        foreach (array('normal', 'side') as $kas_context) {
+            do_meta_boxes('attribute_page', $kas_context, get_post($kas_page));
+        }
+        $kas_html = ob_get_clean();
+        preg_match_all('/name="kaupang_attribute_suite_origin\[([a-z_]+)\]/', $kas_html, $kas_names);
+        $kas_fields = array_map(static function ($f) { return $f->value; }, Field::cases());
+        kas_check('every fact has its input on the edit screen', array_diff($kas_fields, $kas_names[1]) === array(), implode(', ', array_diff($kas_fields, $kas_names[1])));
+        preg_match('/name="kaupang_attribute_suite_origin_meta_nonce" value="(\w+)"/', $kas_html, $kas_nonce);
+        $kas_send = static function (array $sent) use ($kas_page, $kas_nonce) {
+            $_POST = wp_slash(array('kaupang_attribute_suite_origin' => $sent, 'kaupang_attribute_suite_origin_meta_nonce' => $kas_nonce[1] ?? ''));
+            wp_update_post(array('ID' => $kas_page));
+            $_POST = array();
+            return array_filter(array_map(static function ($f) use ($kas_page) { return get_post_meta($kas_page, $f->value, true); }, array_combine(array_column(Field::cases(), 'value'), Field::cases())), static function ($v) { return $v !== ''; });
+        };
+        $kas_full = array('region' => 'A "b" \\ c', 'smak' => 'Mango', 'variety' => 'Criollo', 'producer_type' => 'cooperative', 'producer_count' => '45', 'fermentation_type' => 'mixed', 'fermentation_days' => '6',
+            'fermentation_method' => 'Trays', 'drying_method' => 'Sun', 'taste_profile' => array('acidity' => '6', 'sweetness' => '', 'body' => '99'), 'altitude' => array('min' => '1200', 'max' => '', 'unit' => 'm'), 'id_archivo' => 'GT-1');
+        $kas_got = $kas_send($kas_full);
+        kas_check('the edit screen stores each fact, cleaned', $kas_got == array_replace($kas_full, array('taste_profile' => array('acidity' => 6, 'body' => 10), 'altitude' => array('min' => 1200, 'unit' => 'm'))), wp_json_encode($kas_got));
+        $kas_got = $kas_send(array('producer_type' => 'nonsense') + array_map(static function ($v) { return is_array($v) ? array_fill_keys(array_keys($v), '') : ''; }, $kas_full));
+        kas_check('an emptied fact is taken away', $kas_got === array(), wp_json_encode($kas_got));
+
+        // Quick Edit through WordPress' own handler. The list shows a description without its tags.
+        wp_update_term($kas_id, 'pa_opprinnelse', array('description' => 'Kept <em>as</em> written'));
+        $kas_quick = static function (array $sent) use ($kas_id) {
+            $_POST = $_REQUEST = array('action' => 'inline-save-tax', 'taxonomy' => 'pa_opprinnelse', 'tax_ID' => $kas_id, 'name' => 'kaupang check side', 'slug' => 'kaupang-check-side', '_inline_edit' => wp_create_nonce('taxinlineeditnonce')) + $sent;
+            $die = static function () { return static function () { throw new RuntimeException('die'); }; };
+            add_filter('wp_die_ajax_handler', $die, 99); add_filter('wp_die_handler', $die, 99);
+            ob_start();
+            try { do_action('wp_ajax_inline-save-tax'); } catch (RuntimeException $e) { unset($e); }
+            remove_filter('wp_die_ajax_handler', $die, 99); remove_filter('wp_die_handler', $die, 99); remove_all_filters('pre_term_description', 1);
+            $_POST = $_REQUEST = array();
+            return array(get_term($kas_id)->description, ob_get_clean());
+        };
+        require_once ABSPATH . 'wp-admin/includes/ajax-actions.php';
+        add_action('wp_ajax_inline-save-tax', 'wp_ajax_inline_save_tax', 1);
+        list($kas_text, $kas_row) = $kas_quick(array());
+        kas_check('Quick Edit without the field leaves the description', $kas_text === 'Kept <em>as</em> written', $kas_text);
+        kas_check('the row holds the description as it is stored', strpos($kas_row, 'data-term-description="' . esc_attr('Kept <em>as</em> written') . '"') !== false, substr($kas_row, 0, 200));
+        list($kas_text) = $kas_quick(array('kaupang_attribute_suite_description' => wp_slash("New \"text\" & <strong>more</strong>")));
+        kas_check('Quick Edit saves the description from the form', html_entity_decode($kas_text) === 'New "text" & <strong>more</strong>', $kas_text);
+    } finally {
+        $_POST = $_REQUEST = array();
+        wp_delete_post($kas_page, true);
+        wp_delete_term($kas_id, 'pa_opprinnelse');
+        wp_set_current_user($kas_uid);
     }
 }
-$printed = ob_get_clean();
-$leaked  = array_filter(array_merge(wp_scripts()->queue, wp_styles()->queue), static function ($h) {
-    return strpos($h, 'kaupang-attribute-suite') === 0 || strpos($h, 'wc-ras') === 0;
-});
-kas_check('no admin assets on a foreign screen (index.php)', $leaked === array(), implode(', ', $leaked));
-kas_check('no nonce or inline script on a foreign screen', trim($printed) === '', substr(trim($printed), 0, 80));
-$GLOBALS['pagenow'] = 'edit-tags.php';
-$_GET['taxonomy']   = 'pa_opprinnelse';
-ob_start();
-kaupang_attribute_suite_add_description_save_nonce();
-$nonce = ob_get_clean();
-unset($_GET['taxonomy']);
-kas_check('description nonce prints on the pa_* term list', strpos($nonce, 'wcRasDescNonce') !== false);
-kas_check('term-description AJAX handler registered with the admin module', has_action('wp_ajax_kaupang_attribute_suite_save_term_description') !== false);
 
 // ── i18n (kaupang-docs#50): English in the code, the Norwegian from languages/ ───────────────────────────────────
 // The before-list: every string the plugin showed in Norwegian before its source became English, English source
@@ -369,6 +414,11 @@ $kas_before = array(
     'Spice'                                                                                                             => 'Krydder',
     'Centralised'                                                                                                       => 'Sentralisert',
     'Decentralised'                                                                                                     => 'Desentralisert',
+    'Single estate'                                                                                                     => 'Én gård',
+    'Family farm'                                                                                                       => 'Familiegård',
+    'Cooperative'                                                                                                       => 'Kooperativ',
+    'Social enterprise'                                                                                                 => 'Sosial virksomhet',
+    'Smallholders'                                                                                                      => 'Småbønder',
     'Mixed'                                                                                                             => 'Blandet',
     'Origin — 3-column start'                                                                                           => 'Opprinnelse — 3-kolonne-start',
     'Starter template for an origin page: producers, place, craft. Edit freely.'                                        => 'Startmal for opprinnelsesside: produsenter, sted, håndverk. Rediger fritt.',
@@ -383,7 +433,6 @@ $kas_before = array(
     'Origin: People & Producers'                                                                                        => 'Opprinnelse: People & Producers',
     'Origin: Post-harvest'                                                                                              => 'Opprinnelse: Post-harvest',
     'Origin: Flavour'                                                                                                   => 'Opprinnelse: Flavour',
-    'Origin: Future'                                                                                                    => 'Opprinnelse: Fremtidig',
     'Origin: References'                                                                                                => 'Opprinnelse: Referanser',
     '0–10, blank = not rated'                                                                                           => '0–10, blank = ikke vurdert',
     'Free-text notes are edited in the "Taste" field in the main box above.'                                            => 'Frihåndsnotater redigeres i feltet "Smak" i hovedboksen ovenfor.',
@@ -439,10 +488,8 @@ $kas_before = array(
     'Post type general name' . "\x04" . 'Attribute Pages'                                                               => 'Attributtsider',
     'Post type singular name' . "\x04" . 'Attribute Page'                                                               => 'Attributtside',
     'Region'                                                                                                            => 'Region',
-    'Region information for the attribute'                                                                              => 'Regioninformasjon for attributtet',
     'Rich Content'                                                                                                      => 'Rikt innhold',
     'Search Attribute Pages'                                                                                            => 'Søk etter attributtsider',
-    'Taste profile for the attribute'                                                                                   => 'Smaksprofil for attributtet',
     'The region for this attribute (e.g., geographical location)'                                                       => 'Regionen for dette attributtet (f.eks. geografisk plassering)',
     'The taste profile for this attribute'                                                                              => 'Smaksprofilen for denne egenskapen',
     'View Attribute Page'                                                                                               => 'Vis attributtside',
@@ -451,7 +498,6 @@ $kas_before = array(
 // table, and not translated.
 $kas_english = array(
     'Kaupang Attribute Suite',
-    '8-axis taste profile, values 0–10 per axis.',
     'Add new certification',
     'Add new country',
     'Admin Menu text' . "\x04" . 'Attribute Suite',
@@ -460,13 +506,9 @@ $kas_english = array(
     'All countries',
     'Altitude max',
     'Altitude min',
-    'Altitude range {min, max, unit}.',
     'Archive ID',
-    'Attachment ID of the certification icon SVG.',
-    'Cacao variety (e.g., Chuncho, Criollo).',
     'Cacao variety, e.g. Chuncho, Criollo, Trinitario.',
     'Certifications',
-    'Cooperative',
     'Countries',
     'Create',
     'Description',
@@ -474,37 +516,23 @@ $kas_english = array(
     'Edit',
     'Edit certification',
     'Edit country',
-    'External URL (certification body or programme page).',
     'External archive identifier (e.g., Silva GT-047).',
-    'Family farm',
     'Fermentation days',
-    'Fermentation duration in days (nullable).',
     'Fermentation method',
-    'Fermentation organization type.',
     'Fermentation type',
-    'Free-text drying method description.',
-    'Free-text fermentation method description.',
-    'Full/official certification name.',
     'Leave blank if not applicable — the line is hidden when missing.',
     'New certification name',
     'New country name',
     'No certifications found.',
     'No countries found.',
     'No rich content page exists. Click to create one.',
-    'Number of producers (nullable).',
     'Producer',
     'Producer count',
-    'Producer organization type.',
     'Producer type',
     'Search certifications',
     'Search countries',
     'Short free-text description (e.g., "3-tier cascade wooden boxes").',
     'Short free-text description (e.g., "Sun-dried on raised beds").',
-    'Single estate',
-    'Slugs this origin had before (order lines keep the old one).',
-    'Smallholders',
-    'Social enterprise',
-    'Stored for future use — not yet rendered on the frontend.',
     'Taxonomy general name' . "\x04" . 'Certifications',
     'Taxonomy general name' . "\x04" . 'Countries',
     'Taxonomy singular name' . "\x04" . 'Certification',
@@ -585,9 +613,6 @@ $kas_extra = array_diff(array_keys(array_filter(isset($kas_php['messages']) ? $k
 kas_check('the catalogue translates nothing that is not in the table', array() === $kas_extra, implode(' | ', $kas_extra));
 
 /** What a request in $locale shows: the table, and the labels as the code builds them. */
-foreach (array('includes/origin/origin-render.php', 'includes/origin/origin-frontend.php') as $kas_f) {
-    require_once KAUPANG_ATTRIBUTE_SUITE_DIR . $kas_f;
-}
 $kas_shows = static function ($locale) use ($kas_before, $kas_domain) {
     switch_to_locale($locale);
     $out = array();
@@ -603,15 +628,15 @@ $kas_shows = static function ($locale) use ($kas_before, $kas_domain) {
         }
         $out["__( {$en} )"] = __($en, $kas_domain);
     }
-    foreach (kaupang_attribute_suite_taste_axes() as $key => $label) {
+    foreach (Field::axes() as $key => $label) {
         $out["taste axis {$key}"] = $label;
     }
-    foreach (kaupang_attribute_suite_fermentation_types() as $key => $label) {
+    foreach (Field::FermentationType->choices() as $key => $label) {
         $out["fermentation type {$key}"] = $label;
     }
-    $out['altitude suffix']  = trim(str_replace('1200', '', kaupang_attribute_suite_format_altitude(array('min' => 1200, 'unit' => 'm'))));
-    $out['origin index title'] = kaupang_attribute_suite_origin_index_title('', 'attribute_page');
-    $out['fermentation days'] = str_replace('1', '%d', kaupang_attribute_suite_format_fermentation_value('', 1));
+    $out['altitude suffix']  = trim(str_replace('1200', '', Origin::altitude(array('min' => 1200, 'unit' => 'm'))));
+    $out['origin index title'] = Plugin::indexTitle('', 'attribute_page');
+    $out['fermentation days'] = str_replace('1', '%d', Origin::fermentation(null, 1));
     restore_current_locale();
     return $out;
 };

@@ -14,6 +14,8 @@
  * Based on WooCommerce template version 9.3.0
  */
 
+declare(strict_types=1);
+
 defined( 'ABSPATH' ) || exit;
 
 ?>

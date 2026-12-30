@@ -28,6 +28,13 @@
  * @package Kaupang\AttributeSuite
  */
 
+declare(strict_types=1);
+
+use Kaupang\AttributeSuite\Front\Radar;
+use Kaupang\AttributeSuite\Front\Template;
+use Kaupang\AttributeSuite\Origins\Field;
+use Kaupang\AttributeSuite\Origins\Origin;
+
 defined('ABSPATH') || exit;
 
 get_header();
@@ -37,14 +44,9 @@ get_header();
 while (have_posts()) :
     the_post();
 
-    $origin = kaupang_attribute_suite_build_origin_struct(get_post());
-    if (!$origin) {
-        continue;
-    }
-
-    $region_label = implode(', ', array_filter(array($origin['country'], $origin['region'])));
-    $alt_str      = $origin['altitude'] ? kaupang_attribute_suite_format_altitude($origin['altitude']) : '';
-    $producer_types = function_exists('kaupang_attribute_suite_producer_types') ? kaupang_attribute_suite_producer_types() : array();
+    $origin       = Origin::struct(get_post());
+    $region_label = $origin['region_label'];
+    $alt_str      = $origin['altitude_label'];
     ?>
     <article <?php post_class('wc-ras-origin-single'); ?>>
         <?php /* <div> i stedet for <header> — Ousia (og mange WP-temaer)
@@ -90,7 +92,7 @@ while (have_posts()) :
 
                         <?php if ($alt_str !== '') : ?>
                             <span class="pill altitude">
-                                <?php echo kaupang_attribute_suite_origin_icon('altitude'); ?>
+                                <?php echo Template::icon('altitude'); ?>
                                 <span><?php echo esc_html($alt_str); ?></span>
                             </span>
                         <?php endif; ?>
@@ -100,13 +102,9 @@ while (have_posts()) :
 
             <?php
             // ─── Producers & Cultivation ───
-            $producer_type_label = $origin['producer_type'] && isset($producer_types[$origin['producer_type']])
-                ? $producer_types[$origin['producer_type']]
-                : null;
-
-            $show_producer_line = (bool) $producer_type_label;
+            $show_producer_line = $origin['producer_type_label'] !== '';
             $show_count_line    = $origin['producer_count'] !== null;
-            $show_variety       = (bool) $origin['variety'];
+            $show_variety       = $origin['variety'] !== null;
 
             if ($show_producer_line || $show_count_line || $show_variety) :
                 ?>
@@ -115,21 +113,13 @@ while (have_posts()) :
 
                     <?php if ($show_producer_line) : ?>
                         <p class="producer-line">
-                            <?php echo kaupang_attribute_suite_origin_icon('producer'); ?>
-                            <span><?php echo esc_html($producer_type_label); ?></span>
+                            <?php echo Template::icon('producer'); ?>
+                            <span><?php echo esc_html($origin['producer_type_label']); ?></span>
                         </p>
                     <?php endif; ?>
 
                     <?php if ($show_count_line) : ?>
-                        <p class="producer-count">
-                            <?php
-                            printf(
-                                /* translators: %d: number of producers */
-                                esc_html(_n('%d producer', '%d producers', (int) $origin['producer_count'], 'kaupang-attribute-suite')),
-                                (int) $origin['producer_count']
-                            );
-                            ?>
-                        </p>
+                        <p class="producer-count"><?php echo esc_html($origin['producer_count_label']); ?></p>
                     <?php endif; ?>
 
                     <?php if ($show_variety) : ?>
@@ -143,37 +133,35 @@ while (have_posts()) :
 
             <?php
             // ─── Post-harvest ───
-            $fermentation_value = kaupang_attribute_suite_format_fermentation_value(
-                $origin['fermentation_type'],
-                $origin['fermentation_days']
-            );
-            $ferm_item = kaupang_attribute_suite_render_postharvest_item(
-                'fermentation',
-                __('Fermentation', 'kaupang-attribute-suite'),
-                $fermentation_value,
-                (string) ($origin['fermentation_method'] ?? '')
-            );
-            $dry_item = kaupang_attribute_suite_render_postharvest_item(
-                'drying',
-                __('Drying', 'kaupang-attribute-suite'),
-                '',
-                (string) ($origin['drying_method'] ?? '')
-            );
+            $harvest = array_filter([
+                ['fermentation', __('Fermentation', 'kaupang-attribute-suite'), $origin['fermentation_value'], (string) $origin['fermentation_method']],
+                ['drying', __('Drying', 'kaupang-attribute-suite'), '', (string) $origin['drying_method']],
+            ], static fn (array $item): bool => $item[2] . $item[3] !== '');
 
-            if ($ferm_item || $dry_item) :
+            if ($harvest) :
                 ?>
                 <div class="section postharvest">
                     <h2><?php esc_html_e('After harvest', 'kaupang-attribute-suite'); ?></h2>
-                    <?php
-                    echo $ferm_item; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped inside helper
-                    echo $dry_item;  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- pre-escaped inside helper
-                    ?>
+                    <?php foreach ($harvest as [$icon, $label, $value, $freetext]) : ?>
+                        <div class="postharvest-item">
+                            <div class="icon"><?php echo Template::icon($icon); ?></div>
+                            <div class="body">
+                                <div class="label"><?php echo esc_html($label); ?></div>
+                                <?php if ($value !== '') : ?>
+                                    <div class="value"><?php echo esc_html($value); ?></div>
+                                <?php endif; ?>
+                                <?php if ($freetext !== '') : ?>
+                                    <div class="freetext"><?php echo esc_html($freetext); ?></div>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
             <?php endif; ?>
 
             <?php
             // ─── Flavour ───
-            $radar_svg = kaupang_attribute_suite_render_taste_radar_svg($origin['taste_profile']);
+            $radar_svg = Radar::svg($origin['taste_profile'], Field::axes());
             $has_notes = !empty($origin['taste_notes']);
 
             if ($radar_svg || $has_notes) :
@@ -202,7 +190,7 @@ while (have_posts()) :
 
         <?php
         // ─── Products or status ───
-        // Active: the product strip; former: a status line; unsold: nothing (origin-frontend.php). Themes move or
+        // Active: the product strip; former: a status line; unsold: nothing (Front\OriginPages). Themes move or
         // remove it through the hook.
         do_action('kaupang/attribute-suite/origin_single_before_content', $origin);
 

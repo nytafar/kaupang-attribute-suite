@@ -2,15 +2,19 @@
 /**
  * Origin page: the product strip (active origin) or the status line (former origin).
  *
- * Expected variables (kaupang_attribute_suite_render_origin_products()):
+ * Expected variables (Front\OriginPages::products()):
  *   $origin (array) — origin struct.
- *   $status (array) — kaupang_attribute_suite_origin_status(): state 'active' | 'former'.
- *   $items  (array) — kaupang_attribute_suite_origin_strip_items(), empty unless active.
+ *   $status (array) — Origins\Status::of(): state 'active' | 'former'.
+ *   $items  (array) — Origins\Assortment::strip(), empty unless active.
  *
  * Theme override: {theme}/kaupang-attribute-suite/parts/origin-products.php.
  *
  * @package Kaupang\AttributeSuite
  */
+
+declare(strict_types=1);
+
+use Kaupang\AttributeSuite\Origins\Status;
 
 defined('ABSPATH') || exit;
 
@@ -19,7 +23,7 @@ defined('ABSPATH') || exit;
 /** @var array $items */
 
 if ('former' === $status['state']) {
-    $period = kaupang_attribute_suite_format_sold_period($status);
+    $period = Status::period($status);
     ?>
     <p class="wc-ras-origin-status former">
         <?php

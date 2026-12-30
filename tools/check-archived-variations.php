@@ -8,17 +8,18 @@
 
 PHP_SAPI === 'cli' || exit; // a check, never a web page (conventions.md: tests and tools)
 
+use Kaupang\AttributeSuite\Admin\VariationsPanel;
+use Kaupang\AttributeSuite\Origins\Assortment;
+use Kaupang\AttributeSuite\Plugin;
+
 $fail  = 0;
 $check = function ($ok, $msg) use (&$fail) {
     echo ($ok ? 'ok   ' : 'FAIL ') . $msg . "\n";
     $fail |= !$ok;
 };
 
-if (function_exists('kaupang_attribute_suite_load')) {
-    kaupang_attribute_suite_load('archived'); // loaded on demand since 2.4 (core.php)
-}
-if (!function_exists('kaupang_attribute_suite_archived_variation_allowed_values')) {
-    echo "FAIL archived variations not loaded (plugin inactive or enable_archived_variations off)\n";
+if (!class_exists('Kaupang\AttributeSuite\Plugin', false)) {
+    echo "FAIL the plugin is not running\n";
     exit(1);
 }
 
@@ -158,7 +159,7 @@ try {
     foreach (get_terms(array('taxonomy' => 'pa_opprinnelse', 'hide_empty' => false)) as $origin) {
         wp_cache_delete('origin_active_product_ids_' . md5($origin->slug), 'kaupang_attribute_suite_origin');
         $listed  = count($archive('pa_opprinnelse', $origin->slug, array('publish')));
-        $counted = kaupang_attribute_suite_origin_product_count($origin->slug);
+        $counted = Assortment::count($origin->slug);
         $check($listed === $counted, "origin {$origin->slug}: count {$counted} = archive {$listed}");
     }
 
@@ -167,7 +168,7 @@ try {
     // products, alive for a moment only.
     $origin_slug = 'peru-nativo-blanco';
     $origin_term = get_term_by('slug', $origin_slug, 'pa_opprinnelse');
-    $baseline    = $origin_term ? kaupang_attribute_suite_origin_product_count($origin_slug) : -1;
+    $baseline    = $origin_term ? Assortment::count($origin_slug) : -1;
     if ('production' === wp_get_environment_type()) {
         // A published product, however briefly, reaches Fiken, feeds and webhooks on a live store.
         echo "skip count-cache fixture: environment is production (it publishes a product)\n";
@@ -191,9 +192,9 @@ try {
         $live = wc_get_product($live_id);
         $live->set_status('publish');
         $live->save();
-        $before = kaupang_attribute_suite_origin_product_count($origin_slug); // caches 1
+        $before = Assortment::count($origin_slug); // caches 1
         $only->delete(true);
-        $after = kaupang_attribute_suite_origin_product_count($origin_slug);
+        $after = Assortment::count($origin_slug);
         wp_delete_post($live_id, true);
         $check(1 === $before && 0 === $after, "origin count drops when its only published variation is deleted ({$before} → {$after}, no manual flush)");
     } else {
@@ -203,14 +204,13 @@ try {
     // 4. Admin panel query: published only by default, archived on the toggle, nothing else narrowed.
     $admins = get_users(array('role' => 'administrator', 'number' => 1, 'fields' => 'ID'));
     wp_set_current_user($admins ? (int) $admins[0] : 0);
-    $panel = Kaupang_Attribute_Suite_Archived_Variations::instance();
-    $panel->register_admin_hooks(); // is_admin() is false under WP-CLI
+    Plugin::admin(); // is_admin() is false under WP-CLI
     // Loaded by wp-admin, not WP-CLI; the variation rows need them.
     require_once WC_ABSPATH . 'includes/admin/wc-admin-functions.php';
     require_once WC_ABSPATH . 'includes/admin/wc-meta-box-functions.php';
-    $show  = Kaupang_Attribute_Suite_Archived_Variations::SHOW_PARAM;
+    $show  = VariationsPanel::SHOW;
 
-    $count = $panel->filter_variations_count(3, $parent_id);
+    $count = VariationsPanel::count(3, $parent_id);
     $check(2 === $count, "panel count = published only (got {$count}, want 2)");
 
     // Drive Woo's real AJAX handlers (WC_AJAX::load_variations / bulk_edit_variations): if Woo changes their

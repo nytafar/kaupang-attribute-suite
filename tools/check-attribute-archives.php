@@ -14,11 +14,7 @@ $check = function ($ok, $msg) use (&$fail) {
     $fail |= !$ok;
 };
 
-if (function_exists('kaupang_attribute_suite_load')) {
-    kaupang_attribute_suite_load('variations'); // learn-more links: loaded on demand since 2.4 (core.php)
-}
-
-$flush = 'kaupang_attribute_suite_maybe_flush_rewrite_rules';
+$flush = array('Kaupang\\AttributeSuite\\Plugin', 'flushRewrites');
 $check(has_action('init', $flush) === false && has_action('wp_loaded', $flush) !== false, 'rewrite flush runs on wp_loaded, not init (an exit between them used to lose it)');
 $check(!get_option('kaupang_attribute_suite_flush_rewrite_rules'), 'no rewrite flush left pending after wp_loaded');
 
@@ -64,17 +60,6 @@ foreach (wc_get_attribute_taxonomies() as $attribute) {
             "{$taxonomy} archives on: /{$prefix}{$terms[0]->slug}/ resolves to its term archive");
     } else {
         $check(!isset($vars[$taxonomy]), "{$taxonomy} archives off: /{$prefix}{$terms[0]->slug}/ does not route to the term");
-    }
-
-    // "Learn more" for a term without a rich page: its archive when on, no link when off.
-    foreach ($terms as $term) {
-        if (kaupang_attribute_suite_get_cached_attribute_page($term->slug)) {
-            continue;
-        }
-        $url  = kaupang_attribute_suite_get_learn_more_url($term);
-        $want = $on ? get_term_link($term) : '';
-        $check($url === $want, "{$taxonomy} archives {$state}: learn-more link for {$term->slug} = " . ($url === '' ? "'' (none)" : $url));
-        break;
     }
 }
 

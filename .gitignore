@@ -1,5 +1,4 @@
 *backup*
 .gstack/
-assets/css/origin.css
 docs/sandbox/*
 .claude/settings.local.json

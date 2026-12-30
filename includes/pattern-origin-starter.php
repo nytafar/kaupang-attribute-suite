@@ -8,6 +8,8 @@
  * @package Kaupang\AttributeSuite
  */
 
+declare(strict_types=1);
+
 defined('ABSPATH') || exit;
 
 $h_producers = esc_html__('The producers', 'kaupang-attribute-suite');

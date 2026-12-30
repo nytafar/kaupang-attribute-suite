@@ -3,8 +3,9 @@
  * Origin card (used on archive grid and anywhere else we list origins).
  *
  * Expected variable:
- *   $card_origin (array) — origin struct from kaupang_attribute_suite_build_origin_struct().
- *                          Caller is responsible for building it.
+ *   $card_origin (array) — Origin::struct().
+ *
+ * Theme override: {theme}/kaupang-attribute-suite/parts/origin-card.php
  *
  * Entire card is link-covered: the overlay <a> makes the whole card
  * clickable while keeping semantic elements (heading, etc.) in the source
@@ -13,28 +14,23 @@
  * @package Kaupang\AttributeSuite
  */
 
+declare(strict_types=1);
+
+use Kaupang\AttributeSuite\Front\Template;
+use Kaupang\AttributeSuite\Origins\Assortment;
+
 defined('ABSPATH') || exit;
 
-/** @var array|null $card_origin */
-if (empty($card_origin) || !is_array($card_origin)) {
-    return;
-}
-
-$country       = $card_origin['country']  ?? null;
-$region        = $card_origin['region']   ?? null;
-$variety       = $card_origin['variety']  ?? null;
-$flag_url      = $card_origin['country_flag_url'] ?? null;
-$alt_str       = $card_origin['altitude'] ? kaupang_attribute_suite_format_altitude($card_origin['altitude']) : '';
-$tagline       = $card_origin['excerpt']  ?? '';
-$producer_type = $card_origin['producer_type'] ?? null;
-$permalink     = $card_origin['permalink'] ?? '#';
-$name          = $card_origin['name']     ?? '';
-$img           = $card_origin['featured_image_url'] ?? null;
-
-$region_label = implode(', ', array_filter(array($country, $region)));
-$product_count = function_exists('kaupang_attribute_suite_origin_product_count') && !empty($card_origin['slug'])
-    ? kaupang_attribute_suite_origin_product_count($card_origin['slug'])
-    : 0;
+/** @var array $card_origin */
+$region_label  = $card_origin['region_label'];
+$variety       = $card_origin['variety'];
+$flag_url      = $card_origin['country_flag_url'];
+$alt_str       = $card_origin['altitude_label'];
+$tagline       = $card_origin['excerpt'];
+$producer      = $card_origin['producer_type_label'];
+$name          = $card_origin['name'];
+$img           = $card_origin['featured_image_url'];
+$product_count = Assortment::count($card_origin['slug']);
 ?>
 <article class="wc-ras-origin-card">
     <?php if ($img) : ?>
@@ -63,7 +59,7 @@ $product_count = function_exists('kaupang_attribute_suite_origin_product_count')
 
                 <?php if ($alt_str !== '') : ?>
                     <span class="pill altitude">
-                        <?php echo kaupang_attribute_suite_origin_icon('altitude'); ?>
+                        <?php echo Template::icon('altitude'); ?>
                         <span><?php echo esc_html($alt_str); ?></span>
                     </span>
                 <?php endif; ?>
@@ -74,14 +70,10 @@ $product_count = function_exists('kaupang_attribute_suite_origin_product_count')
             <p class="tagline"><?php echo esc_html($tagline); ?></p>
         <?php endif; ?>
 
-        <?php if ($producer_type) : ?>
+        <?php if ($producer !== '') : ?>
             <div class="producer">
-                <?php echo kaupang_attribute_suite_origin_icon('producer'); ?>
-                <?php
-                $types = function_exists('kaupang_attribute_suite_producer_types') ? kaupang_attribute_suite_producer_types() : array();
-                $producer_label = isset($types[$producer_type]) ? $types[$producer_type] : $producer_type;
-                ?>
-                <span><?php echo esc_html($producer_label); ?></span>
+                <?php echo Template::icon('producer'); ?>
+                <span><?php echo esc_html($producer); ?></span>
             </div>
         <?php endif; ?>
 
@@ -98,7 +90,7 @@ $product_count = function_exists('kaupang_attribute_suite_origin_product_count')
         <?php endif; ?>
     </div>
 
-    <a class="link" href="<?php echo esc_url($permalink); ?>" aria-label="<?php echo esc_attr($name); ?>">
+    <a class="link" href="<?php echo esc_url($card_origin['permalink']); ?>" aria-label="<?php echo esc_attr($name); ?>">
         <?php echo esc_html($name); ?>
     </a>
 </article>

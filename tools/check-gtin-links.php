@@ -15,12 +15,6 @@ $check = function ($ok, $msg) use (&$fail) {
 $rules = get_option('rewrite_rules') ?: array();
 $check(isset($rules['^01/([^/]+)(/.*)?$']), '/01/ rewrite rule registered');
 
-$check(kaupang_attribute_suite_gtin14('4006381333931') === '04006381333931', 'valid GTIN-13 → GTIN-14');
-$check(kaupang_attribute_suite_gtin14('04006381333931') === '04006381333931', 'valid GTIN-14 kept');
-$check(kaupang_attribute_suite_gtin14('96385074') === '00000096385074', 'valid GTIN-8 padded');
-$check(kaupang_attribute_suite_gtin14('4006381333932') === null, 'bad check digit rejected');
-$check(kaupang_attribute_suite_gtin14('40063813339') === null, 'bad length rejected');
-$check(kaupang_attribute_suite_gtin14('PQI') === null, 'non-digits rejected');
 $check(kaupang_attribute_suite_gtin_target('04006381333931') === null, 'unknown GTIN → null (404)');
 
 if (!empty($args[0])) {

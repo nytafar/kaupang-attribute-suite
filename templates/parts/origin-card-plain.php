@@ -3,7 +3,7 @@
  * Plain origin card: an active origin without a published page (index «I sortimentet»).
  *
  * Expected variable:
- *   $entry (array) — one entry of kaupang_attribute_suite_origin_index(): term, status, page (null), origin (null).
+ *   $entry (array) — one entry of Status::index(): term, status, page (null), origin (null).
  *
  * Name and product count, linked to the term archive when the attribute has archives. Same overlay link as
  * parts/origin-card.php. Theme override: {theme}/kaupang-attribute-suite/parts/origin-card-plain.php.
@@ -11,13 +11,11 @@
  * @package Kaupang\AttributeSuite
  */
 
+declare(strict_types=1);
+
 defined('ABSPATH') || exit;
 
-/** @var array|null $entry */
-if (empty($entry['term']) || !$entry['term'] instanceof WP_Term) {
-    return;
-}
-
+/** @var array $entry */
 $term  = $entry['term'];
 $count = (int) $entry['status']['active_products'];
 $link  = is_taxonomy_viewable($term->taxonomy) ? get_term_link($term) : '';
