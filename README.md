@@ -280,4 +280,4 @@ CHANGELOG.md, then release with `sudo -u myrvann tools/release patch|minor|major
 
 ## 📄 License
 
-This project is licensed under the GPL v2 or later - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the GPL v2 or later.
