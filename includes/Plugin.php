@@ -9,7 +9,6 @@ use Kaupang\AttributeSuite\Admin\PageList;
 use Kaupang\AttributeSuite\Admin\PageBoxes;
 use Kaupang\AttributeSuite\Admin\TermScreens;
 use Kaupang\AttributeSuite\Admin\VariationsPanel;
-use Kaupang\AttributeSuite\Front\Gtin;
 use Kaupang\AttributeSuite\Front\OriginPages;
 use Kaupang\AttributeSuite\Front\ProductPage;
 use Kaupang\AttributeSuite\Front\Schema;
@@ -38,7 +37,6 @@ final class Plugin {
     public static function boot(): void {
         // Priority 9: the origin taxonomies' rewrite rules must come before the post type's (Registration).
         \add_action('init', [Registration::class, 'register'], 9);
-        \add_filter('query_vars', static fn (array $vars): array => [...$vars, 'kaupang_gtin']);
         \add_action('wp_loaded', [self::class, 'flushRewrites'], 99);
         foreach (['added', 'updated', 'deleted'] as $event) {
             \add_action("woocommerce_attribute_{$event}", [Rewrites::class, 'queue'], 10, 0);
@@ -130,9 +128,6 @@ final class Plugin {
         } elseif (\is_singular(self::PAGE) || \is_post_type_archive(self::PAGE) || \is_tax(['origin_country', 'certification'])) {
             \add_action('wp_enqueue_scripts', [OriginPages::class, 'assets']);
             \add_filter('template_include', [OriginPages::class, 'template'], 20);
-        }
-        if ((string) \get_query_var('kaupang_gtin') !== '') {
-            \add_action('template_redirect', [Gtin::class, 'answer'], 1); // before redirect_canonical (10), which would add a slash first
         }
     }
 

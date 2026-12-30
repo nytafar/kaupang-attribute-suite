@@ -8,7 +8,6 @@
 
 declare(strict_types=1);
 
-use Kaupang\AttributeSuite\Front\Gtin;
 use Kaupang\AttributeSuite\Front\OriginPages;
 use Kaupang\AttributeSuite\Front\OriginSheet;
 use Kaupang\AttributeSuite\Front\Template;
@@ -68,14 +67,4 @@ function kaupang_attribute_suite_render_origin_products(array $origin): void {
 /** One of the plugin's parts, or the theme's version of it. */
 function kaupang_attribute_suite_load_template(string $part, array $args = []): string {
     return Template::load($part, $args);
-}
-
-/** A GTIN as 14 digits, or null when its length or check digit is wrong. */
-function kaupang_attribute_suite_gtin14(string $raw): ?string {
-    return Gtin::fourteen($raw);
-}
-
-/** The address of the product with this 14-digit GTIN, or null. */
-function kaupang_attribute_suite_gtin_target(string $gtin14): ?string {
-    return Gtin::target($gtin14);
 }

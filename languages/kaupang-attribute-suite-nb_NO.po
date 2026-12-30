@@ -15,15 +15,15 @@ msgstr ""
 "X-Domain: kaupang-attribute-suite\n"
 "X-Loco-Version: 2.7.2; wp-42\n"
 
-#: includes/Registration.php:40
+#: includes/Registration.php:38
 msgid "Add New"
 msgstr "Legg til ny"
 
-#: includes/Registration.php:41
+#: includes/Registration.php:39
 msgid "Add New Attribute Page"
 msgstr "Legg til ny attributtside"
 
-#: includes/Registration.php:39
+#: includes/Registration.php:37
 msgctxt "Add New on Toolbar"
 msgid "Attribute Page"
 msgstr "Attributtside"
@@ -44,7 +44,7 @@ msgstr "Attributttype"
 msgid "Create Rich Content Page"
 msgstr "Lag en side med rikt innhold"
 
-#: includes/Registration.php:43
+#: includes/Registration.php:41
 msgid "Edit Attribute Page"
 msgstr "Rediger attributtside"
 
@@ -60,15 +60,15 @@ msgstr "Rediger siden med rikt innhold for denne attributtermen ved hjelp av blo
 msgid "Learn more"
 msgstr "Lær mer"
 
-#: includes/Registration.php:42
+#: includes/Registration.php:40
 msgid "New Attribute Page"
 msgstr "Ny attributtside"
 
-#: includes/Registration.php:49
+#: includes/Registration.php:47
 msgid "No attribute pages found in Trash."
 msgstr "Ingen attributtsider funnet i papirkurven."
 
-#: includes/Registration.php:48
+#: includes/Registration.php:46
 msgid "No attribute pages found."
 msgstr "Ingen attributtsider funnet."
 
@@ -76,36 +76,36 @@ msgstr "Ingen attributtsider funnet."
 msgid "No rich content page exists for this attribute term. Click to create one."
 msgstr "Det finnes ingen innholdsrik side for dette attributtermen. Klikk for å opprette en."
 
-#: includes/Registration.php:50
+#: includes/Registration.php:48
 msgctxt "Overrides the \"Featured Image\" phrase"
 msgid "Attribute Image"
 msgstr "Attributtbilde"
 
-#: includes/Registration.php:52
+#: includes/Registration.php:50
 msgctxt "Overrides the \"Remove featured image\" phrase"
 msgid "Remove attribute image"
 msgstr "Fjern attributtbilde"
 
-#: includes/Registration.php:51
+#: includes/Registration.php:49
 msgctxt "Overrides the \"Set featured image\" phrase"
 msgid "Set attribute image"
 msgstr "Angi attributtbilde"
 
-#: includes/Registration.php:53
+#: includes/Registration.php:51
 msgctxt "Overrides the \"Use as featured image\" phrase"
 msgid "Use as attribute image"
 msgstr "Bruk som attributtbilde"
 
-#: includes/Registration.php:47
+#: includes/Registration.php:45
 msgid "Parent Attribute Pages:"
 msgstr "Overordnede attributtsider:"
 
-#: includes/Registration.php:36
+#: includes/Registration.php:34
 msgctxt "Post type general name"
 msgid "Attribute Pages"
 msgstr "Attributtsider"
 
-#: includes/Registration.php:37
+#: includes/Registration.php:35
 msgctxt "Post type singular name"
 msgid "Attribute Page"
 msgstr "Attributtside"
@@ -121,7 +121,7 @@ msgstr "Region"
 msgid "Rich Content"
 msgstr "Rikt innhold"
 
-#: includes/Registration.php:46
+#: includes/Registration.php:44
 msgid "Search Attribute Pages"
 msgstr "Søk etter attributtsider"
 
@@ -133,13 +133,13 @@ msgstr "Regionen for dette attributtet (f.eks. geografisk plassering)"
 msgid "The taste profile for this attribute"
 msgstr "Smaksprofilen for denne egenskapen"
 
-#: includes/Registration.php:44
+#: includes/Registration.php:42
 msgid "View Attribute Page"
 msgstr "Vis attributtside"
 
 #. Plugin Name of the plugin
 #: kaupang-attribute-suite.php
-#: includes/Registration.php:162
+#: includes/Registration.php:160
 msgid "Kaupang Attribute Suite"
 msgstr ""
 
@@ -183,12 +183,12 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: includes/Registration.php:38
+#: includes/Registration.php:36
 msgctxt "Admin Menu text"
 msgid "Attribute Suite"
 msgstr ""
 
-#: includes/Registration.php:45
+#: includes/Registration.php:43
 msgid "All Pages"
 msgstr ""
 
@@ -204,7 +204,7 @@ msgstr ""
 msgid "Producer type"
 msgstr ""
 
-#: includes/Admin/PageBoxes.php:143
+#: includes/Admin/PageBoxes.php:142
 msgid "— Select —"
 msgstr ""
 
@@ -240,15 +240,15 @@ msgstr ""
 msgid "Short free-text description (e.g., \"Sun-dried on raised beds\")."
 msgstr ""
 
-#: includes/Admin/PageBoxes.php:81
+#: includes/Admin/PageBoxes.php:80
 msgid "Altitude min"
 msgstr ""
 
-#: includes/Admin/PageBoxes.php:82
+#: includes/Admin/PageBoxes.php:81
 msgid "Altitude max"
 msgstr ""
 
-#: includes/Admin/PageBoxes.php:83
+#: includes/Admin/PageBoxes.php:82
 msgid "Unit"
 msgstr ""
 
@@ -280,95 +280,95 @@ msgstr "Sosial virksomhet"
 msgid "Smallholders"
 msgstr "Småbønder"
 
-#: includes/Registration.php:82
+#: includes/Registration.php:80
 msgctxt "Taxonomy general name"
 msgid "Countries"
 msgstr ""
 
-#: includes/Registration.php:83
+#: includes/Registration.php:81
 msgctxt "Taxonomy singular name"
 msgid "Country"
 msgstr ""
 
-#: includes/Registration.php:84
+#: includes/Registration.php:82
 msgid "Countries"
 msgstr ""
 
-#: includes/Registration.php:85
+#: includes/Registration.php:83
 msgid "All countries"
 msgstr ""
 
-#: includes/Registration.php:86
+#: includes/Registration.php:84
 msgid "Edit country"
 msgstr ""
 
-#: includes/Registration.php:87
+#: includes/Registration.php:85
 msgid "View country"
 msgstr ""
 
-#: includes/Registration.php:88
+#: includes/Registration.php:86
 msgid "Update country"
 msgstr ""
 
-#: includes/Registration.php:89
+#: includes/Registration.php:87
 msgid "Add new country"
 msgstr ""
 
-#: includes/Registration.php:90
+#: includes/Registration.php:88
 msgid "New country name"
 msgstr ""
 
-#: includes/Registration.php:91
+#: includes/Registration.php:89
 msgid "Search countries"
 msgstr ""
 
-#: includes/Registration.php:92
+#: includes/Registration.php:90
 msgid "No countries found."
 msgstr ""
 
-#: includes/Registration.php:109
+#: includes/Registration.php:107
 msgctxt "Taxonomy general name"
 msgid "Certifications"
 msgstr ""
 
-#: includes/Registration.php:110
+#: includes/Registration.php:108
 msgctxt "Taxonomy singular name"
 msgid "Certification"
 msgstr ""
 
-#: includes/Registration.php:111
+#: includes/Registration.php:109
 msgid "Certifications"
 msgstr ""
 
-#: includes/Registration.php:112
+#: includes/Registration.php:110
 msgid "All certifications"
 msgstr ""
 
-#: includes/Registration.php:113
+#: includes/Registration.php:111
 msgid "Edit certification"
 msgstr ""
 
-#: includes/Registration.php:114
+#: includes/Registration.php:112
 msgid "View certification"
 msgstr ""
 
-#: includes/Registration.php:115
+#: includes/Registration.php:113
 msgid "Update certification"
 msgstr ""
 
-#: includes/Registration.php:116
+#: includes/Registration.php:114
 msgid "Add new certification"
 msgstr ""
 
-#: includes/Registration.php:117
+#: includes/Registration.php:115
 msgid "New certification name"
 msgstr ""
 
-#: includes/Registration.php:118
+#: includes/Registration.php:116
 msgid "Search certifications"
 msgstr ""
 
-#: includes/Registration.php:119
+#: includes/Registration.php:117
 msgid "No certifications found."
 msgstr ""
 
@@ -448,11 +448,11 @@ msgstr "Desentralisert"
 msgid "Mixed"
 msgstr "Blandet"
 
-#: includes/Registration.php:165
+#: includes/Registration.php:163
 msgid "Origin — 3-column start"
 msgstr "Opprinnelse — 3-kolonne-start"
 
-#: includes/Registration.php:166
+#: includes/Registration.php:164
 msgid "Starter template for an origin page: producers, place, craft. Edit freely."
 msgstr "Startmal for opprinnelsesside: produsenter, sted, håndverk. Rediger fritt."
 
@@ -516,11 +516,11 @@ msgstr "Opprinnelse: Flavour"
 msgid "Origin: References"
 msgstr "Opprinnelse: Referanser"
 
-#: includes/Admin/PageBoxes.php:67
+#: includes/Admin/PageBoxes.php:66
 msgid "0–10, blank = not rated"
 msgstr "0–10, blank = ikke vurdert"
 
-#: includes/Admin/PageBoxes.php:70
+#: includes/Admin/PageBoxes.php:69
 msgid "Free-text notes are edited in the \"Taste\" field in the main box above."
 msgstr "Frihåndsnotater redigeres i feltet \"Smak\" i hovedboksen ovenfor."
 
@@ -530,7 +530,7 @@ msgstr "Frihåndsnotater redigeres i feltet \"Smak\" i hovedboksen ovenfor."
 msgid "from %s"
 msgstr "fra %s"
 
-#: includes/Plugin.php:189
+#: includes/Plugin.php:184
 #: templates/parts/origin-modal.php:45
 msgid "Origins"
 msgstr "Opprinnelser"

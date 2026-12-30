@@ -19,7 +19,7 @@ $check(has_action('init', $flush) === false && has_action('wp_loaded', $flush) !
 $check(!get_option('kaupang_attribute_suite_flush_rewrite_rules'), 'no rewrite flush left pending after wp_loaded');
 
 $rules = get_option('rewrite_rules') ?: array();
-$check(isset($rules['^01/([^/]+)(/.*)?$']) && (bool) preg_grep('#^opprinnelser/#', array_keys($rules)), 'plugin rules present (/01/ GTIN, /opprinnelser/ pages)');
+$check((bool) preg_grep('#^opprinnelser/#', array_keys($rules)), 'the origin pages\' rules are present');
 
 // Route a path the way a request would: the global WP knows the registered query vars.
 $route = function ($path) {

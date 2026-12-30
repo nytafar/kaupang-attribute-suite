@@ -8,7 +8,7 @@ use Kaupang\AttributeSuite\Origins\Field;
 defined('ABSPATH') || exit;
 
 /**
- * What WordPress must know on every request: the post type, its taxonomies and fields, the block pattern and the /01/ rule.
+ * What WordPress must know on every request: the post type, its taxonomies and fields, and the block pattern.
  *
  * WordPress writes rewrite rules in the order things register, and the post type's catch-all
  * `opprinnelser/[^/]+/([^/]+)/?$` (an attachment) takes /opprinnelser/land/peru/ unless the taxonomies come first (#6).
@@ -27,8 +27,6 @@ final class Registration {
             'sanitize_callback' => 'sanitize_title',
         ]);
         self::pattern();
-        // GS1 Digital Link /01/<GTIN>… (Front\Gtin).
-        \add_rewrite_rule('^01/([^/]+)(/.*)?$', 'index.php?kaupang_gtin=$matches[1]', 'top');
     }
 
     private static function postType(): void {

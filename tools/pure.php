@@ -24,7 +24,6 @@ function absint(mixed $n): int { return abs((int) $n); }
 function sanitize_text_field(string $text): string { return trim(strip_tags($text)); }
 function esc_html(string $text): string { return htmlspecialchars($text); }
 
-use Kaupang\AttributeSuite\Front\Gtin;
 use Kaupang\AttributeSuite\Front\Radar;
 use Kaupang\AttributeSuite\Origins\Field;
 use Kaupang\AttributeSuite\Origins\Origin;
@@ -65,10 +64,6 @@ $is('one score is a dot, two a line, three a shape', [$count(['a' => 5]), $count
 $svg = Radar::svg(['a' => 5, 'b' => 10, 'c' => 10], $axes);
 $is('the highest are marked, and a label is text', [substr_count($svg, 'label--peak'), str_contains($svg, 'A &amp; B')], [2, true]);
 $is('a label stands clear of its side', preg_match_all('/text-anchor="(\w+)"/', Radar::svg(['a' => 1, 'b' => 1, 'c' => 1, 'd' => 1], $axes), $m) ? $m[1] : [], ['middle', 'start', 'middle', 'end']);
-
-echo "Gtin\n";
-$is('8, 13 and 14 digits become 14', array_map(Gtin::fourteen(...), ['96385074', '4006381333931', '04006381333931']), ['00000096385074', '04006381333931', '04006381333931']);
-$is('a wrong check digit, a wrong length, letters and a line break are none', array_map(Gtin::fourteen(...), ['4006381333932', '40063813339', 'PQI', "4006381333931\n"]), [null, null, null, null]);
 
 echo $failed === 0 ? "\nall {$n} passed\n" : "\n{$failed} of {$n} FAILED\n";
 exit($failed === 0 ? 0 : 1);

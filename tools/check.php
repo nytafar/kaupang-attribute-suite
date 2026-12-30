@@ -7,7 +7,7 @@
  *   sudo -u <sysuser> wp --path=/var/www/<site>/htdocs \
  *     eval-file wp-content/plugins/kaupang-attribute-suite/tools/check.php
  *
- * Feature checks stay separate: tools/check-attribute-archives.php, check-gtin-links.php, check-archived-variations.php, check-origin-schema.php
+ * Feature checks stay separate: tools/check-attribute-archives.php, check-archived-variations.php, check-origin-schema.php
  * (staging only, writes a fixture product).
  *
  * i18n (kaupang-docs#50): the source is English and the Norwegian comes from languages/; under nb_NO every string
@@ -64,7 +64,7 @@ $kas_boot = array('kaupang-attribute-suite.php', 'includes/functions.php', 'incl
 $kas_more = array_diff($included, $kas_boot, array('tools/check.php'));
 kas_check('boot loads the front, the hooks and what registers', $kas_more === array(), implode(', ', $kas_more));
 $kas_missing = array_filter(array('origin', 'get_attribute_page', 'get_cached_attribute_page', 'build_origin_struct', 'origin_status', 'format_sold_period', 'render_origin_sheet',
-    'enqueue_origin_sheet_assets', 'render_origin_products', 'load_template', 'gtin14', 'gtin_target'), static function ($name) { return !function_exists('kaupang_attribute_suite_' . $name); });
+    'enqueue_origin_sheet_assets', 'render_origin_products', 'load_template'), static function ($name) { return !function_exists('kaupang_attribute_suite_' . $name); });
 kas_check('the functions other code calls are there', $kas_missing === array(), implode(', ', $kas_missing));
 
 // ── Registration on init, every context ──

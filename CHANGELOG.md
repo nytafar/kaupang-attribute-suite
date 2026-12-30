@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The index uses a theme's own `parts/origin-card.php`.
 
 ### Removed
+- The addresses in label codes, `/01/<GTIN>`: kaupang-trace answers all of them now. A site that prints such codes needs it.
 - Mix and Match: no site runs it. Filters `enable_mnm_description_support` and `combine_all_term_descriptions`.
 - The pages that should have been made for every new attribute term and never were, the region and taste lines under the
   price (filter `enable_variation_meta_display`), and the functions behind them.

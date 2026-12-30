@@ -27,7 +27,6 @@ Kaupang Attribute Suite transforms standard attribute taxonomy pages into rich c
 - **Origin taxonomies**: `origin_country` (`/opprinnelser/land/<country>/`, with flags under `assets/flags/`) and `certification` (`/opprinnelser/sertifiseringer/<slug>/`, icon per term) on attribute pages
 - **Archived variations**: a disabled (private) variation is archived: its options leave the storefront and the admin Variations list (with a "Vis arkiverte (N)" toggle), its order history stays. Check: `tools/check-archived-variations.php`
 - **Variation image crossfade**: switching variation fades from the image on screen to the variation's image; it skips the fade when that image is already showing
-- **GS1 Digital Link** for label QR codes: `/01/<GTIN>[/10/<lot>][/21/<serial>]` 307-redirects to the product with the variation preselected (GTIN = WooCommerce's "GTIN, UPC, EAN or ISBN" field); a bad GTIN gives 400, an unknown one 404. Check: `tools/check-gtin-links.php`
 - **Term List Enhancements**: Description and Rich Content columns in attribute term list tables
 - **Quick Edit Description**: Edit term descriptions directly from the term list using Quick Edit
 
@@ -52,7 +51,7 @@ Kaupang Attribute Suite transforms standard attribute taxonomy pages into rich c
 ## 📋 Requirements
 
 - WordPress 6.5 or newer (block editor enabled; `Requires Plugins` enforces WooCommerce)
-- WooCommerce 9.2 or newer (the GS1 `/01/<GTIN>` links look products up with `wc_get_product_id_by_global_unique_id()`, new in 9.2)
+- WooCommerce 9.2 or newer
 - PHP 8.5 or newer
 - Object cache (optional, but performance boost)
 
@@ -145,7 +144,6 @@ add_filter('kaupang/attribute-suite/inline_description_animation_duration', func
 | `kaupang_attribute_suite_render_origin_sheet($origin)`, `…_enqueue_origin_sheet_assets()` | The product page's card, without the dialog, for any page; its stylesheet, to be called before `wp_head` |
 | `kaupang_attribute_suite_render_origin_products($origin)` | The strip of products on an origin's page (a hook callback a theme can remove) |
 | `kaupang_attribute_suite_load_template($part, $args)` | One of the plugin's parts, or the theme's version of it |
-| `kaupang_attribute_suite_gtin14($raw)`, `…_gtin_target($gtin14)` | A GTIN as 14 digits; the product's address |
 
 ```php
 kaupang_attribute_suite_enqueue_origin_sheet_assets(); // before wp_head; the next call loads it too, as a fallback
@@ -228,7 +226,7 @@ from the current post); a country set by hand in Rank Math wins. Check (staging,
 ## Load map
 
 `Plugin::boot()` says which hook belongs to which class, and a class loads when its hook fires. Every request loads six
-files: the main file, `functions.php`, `Plugin`, `Registration` (post type, taxonomies, pattern, the `/01/` rule),
+files: the main file, `functions.php`, `Plugin`, `Registration` (post type, taxonomies, pattern),
 `Origins\Field` (the facts' registration) and the nb_NO catalogue, since the types' labels are translated on `init`.
 
 | Context | Classes beyond those | Assets | Autoloaded options |
@@ -240,7 +238,6 @@ files: the main file, `functions.php`, `Plugin`, `Registration` (post type, taxo
 | Product with origins that have a page | + `Origins\*`, `Store\Sales`, `Front\{Template,OriginSheet,Radar}` and the parts | + `wc-ras-origin-modal`: the stylesheet and a 2 KB deferred opener. `origin-modal.js` (an ES module) is imported on the first click of an origin link (started on hover/focus) | none |
 | Attribute term archive (`/opprinnelse/<slug>/`, where "Enable archives" is on) | `Variations\Archived` (its `posts_where` filters the main query); for `pa_opprinnelse` `Front\OriginPages`, which 301s to the origin's page or the index | none | none |
 | `/opprinnelser/`, an origin's page, the `origin_country` and `certification` archives | `Front\OriginPages` and the origins | `wc-ras-origin` | none |
-| `/01/<GTIN>…` (GS1 link) | `Front\Gtin`; kaupang-trace's batch page calls the front | `wc-ras-origin-modal`'s stylesheet when trace draws the card | none |
 | Variation data elsewhere (`wc-ajax=get_variation`, quick views, REST, CLI) | `Variations\Data` when it is built, `Variations\Archived` for option lists | none | none |
 | Product structured data (Woo's and Rank Math's), only with `enable_origin_schema` on | `Front\Schema` | none | none |
 | wp-admin | `Admin\Menu` and `Rewrites` on every screen; the other `Admin\*` on their own: an attribute's terms, certifications, attribute pages, the product's Variations panel | on those screens only | none |
