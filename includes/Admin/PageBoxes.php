@@ -123,6 +123,10 @@ final class PageBoxes {
         if (!$term instanceof \WP_Term || !\taxonomy_is_product_attribute($term->taxonomy)) {
             return;
         }
+        // Pressed before and left: that empty draft would hold the slug, and this page would be published as `<slug>-2`.
+        foreach (\get_posts(['post_type' => Plugin::PAGE, 'post_status' => 'auto-draft', 'name' => $term->slug, 'author' => \get_current_user_id(), 'fields' => 'ids', 'numberposts' => -1]) as $left) {
+            \wp_delete_post($left, true);
+        }
         \add_filter('wp_insert_post_data', static fn (array $data): array => $data['post_type'] === Plugin::PAGE && $data['post_status'] === 'auto-draft'
             ? ['post_name' => $term->slug] + $data
             : $data);

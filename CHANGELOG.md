@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The producer types have Norwegian names. The box for altitude is called that, and no longer says it isn't shown.
 
 ### Fixed
+- "Create" pressed, left and pressed again gave the origin's page the address `<slug>-2`, so the origin still had no page.
 - An origin page that is a draft or private no longer lends its texts, or a dead link, to product pages, structured data and
   kaupang-trace's batch pages; neither does an image that happens to have the origin's slug.
 - A renamed or trashed origin page is gone from the shop at once, not after an hour.
