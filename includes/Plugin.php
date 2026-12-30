@@ -13,6 +13,7 @@ use Kaupang\AttributeSuite\Front\OriginPages;
 use Kaupang\AttributeSuite\Front\ProductPage;
 use Kaupang\AttributeSuite\Front\Schema;
 use Kaupang\AttributeSuite\Origins\Assortment;
+use Kaupang\AttributeSuite\Origins\Field;
 use Kaupang\AttributeSuite\Origins\Slugs;
 use Kaupang\AttributeSuite\Variations\Archived;
 use Kaupang\AttributeSuite\Variations\Data;
@@ -50,6 +51,9 @@ final class Plugin {
         \add_action('set_object_terms', [Assortment::class, 'onTerms'], 10, 6);
         \add_action('edit_terms', [Slugs::class, 'remember'], 10, 2);
         \add_action('edited_term', [Slugs::class, 'record'], 10, 3);
+
+        // What of an origin is text to translate (kaupang-languages; nothing asks without it).
+        \add_filter('kaupang/languages/fields', [Field::class, 'translated'], 10, 2);
 
         // Variation data is built anywhere: product pages, wc-ajax, quick views, REST.
         \add_filter('woocommerce_available_variation', [Data::class, 'add'], 10, 3);

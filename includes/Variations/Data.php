@@ -61,8 +61,13 @@ final class Data {
 
     /** The term's own description, else the start of its page. */
     private static function text(\WP_Term $term): string {
-        $text = trim($term->description);
+        // On a translated page both are the translation's (kaupang-languages).
+        $text = trim((string) \apply_filters('kaupang/languages/text', $term->description, $term, 'content'));
         $page = $text === '' ? Pages::published($term->slug) : null;
-        return $page === null ? $text : \wp_trim_words($page->post_excerpt ?: $page->post_content, 30, '...');
+        return $page === null ? $text : \wp_trim_words(
+            (string) \apply_filters('kaupang/languages/text', $page->post_excerpt, $page, 'excerpt') ?: (string) \apply_filters('kaupang/languages/text', $page->post_content, $page, 'content'),
+            30,
+            '...'
+        );
     }
 }

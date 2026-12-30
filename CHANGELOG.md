@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- An origin's name, region, variety, taste, fermentation method and drying method, and the description of an attribute's
+  value, are shown in the language of the page where kaupang-languages is active.
+
 ### Changed
 - Requires PHP 8.5. The inside is namespaced classes that load with their hooks; the functions themes and other plugins call
   are in `includes/functions.php` and work as before.

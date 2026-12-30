@@ -44,6 +44,15 @@ enum Field: string {
         \do_action('kaupang/attribute-suite/register_attribute_page_meta_fields', Plugin::PAGE);
     }
 
+    /**
+     * The facts that are written in words, for kaupang-languages (`kaupang/languages/fields`). The rest are numbers, choices
+     * and names.
+     */
+    public static function translated(mixed $fields, mixed $kind = ''): array {
+        $texts = [self::Region, self::Variety, self::Taste, self::FermentationMethod, self::DryingMethod];
+        return [...(is_array($fields) ? $fields : []), ...($kind === Plugin::PAGE ? array_map(static fn (self $f): string => 'meta:' . $f->value, $texts) : [])];
+    }
+
     public function type(): string {
         return match ($this) {
             self::ProducerCount, self::FermentationDays => 'integer',

@@ -46,7 +46,7 @@ final class Origin {
         $height  = Field::Altitude->read($id);
 
         $struct = [
-            'name'                 => $page->post_title,
+            'name'                 => (string) \apply_filters('kaupang/languages/text', $page->post_title, $page, 'title'),
             'slug'                 => $page->post_name,
             // Only a tagline somebody wrote: the automatic one is 55 words of the text and the theme's read-more link.
             'excerpt'              => \has_excerpt($page) ? \wp_strip_all_tags(\get_the_excerpt($page)) : '',
