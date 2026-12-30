@@ -1043,6 +1043,9 @@ function kaupang_attribute_suite_purge_origin_pages() {
 // Anything that changes which products an origin counts: status (incl. trash/untrash), deletion, a variation's
 // attributes, the parent's save (type), and its origin terms (old and new).
 add_action('transition_post_status', function ($new_status, $old_status, $post) {
+    if (!$post instanceof WP_Post) {
+        return; // deleted by somebody else meanwhile
+    }
     if ($new_status !== $old_status && in_array($post->post_type, array('product', 'product_variation'), true)) {
         kaupang_attribute_suite_flush_origin_counts($post->ID);
     }
